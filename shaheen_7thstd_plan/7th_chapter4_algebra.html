@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Algebra Quest — NCERT Class 7 | Simple Equations & Expressions</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fefce8;
+      --surface: #ffffff;
+      --panel: #faf9f0;
+      --ink: #1c1917;
+      --teal: #0d9488;
+      --rose: #e11d48;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --text: #292524;
+      --muted: #78716c;
+      --border: #e7e5e4;
+      --soft-v: rgba(124, 58, 237, .09);
+      --soft-t: rgba(13, 148, 136, .08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 40% at 80% 15%, rgba(124, 58, 237, .06) 0, transparent 55%), radial-gradient(ellipse 50% 35% at 15% 85%, rgba(13, 148, 136, .06) 0, transparent 55%);
+      pointer-events: none
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 44px
+    }
+
+    .hdr {
+      text-align: center;
+      padding: 22px 0 12px
+    }
+
+    .hdr h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      color: var(--ink);
+      margin-bottom: 5px;
+      line-height: 1.05
+    }
+
+    .hdr h1 em {
+      color: var(--violet);
+      font-style: italic
+    }
+
+    .hdr p {
+      color: var(--muted);
+      font-size: .85rem;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    /* concept strip */
+    .concept-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch
+    }
+
+    .c-chip {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: .75rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: default;
+      background: white;
+    }
+
+    .cc-var {
+      background: rgba(124, 58, 237, .1);
+      border-color: rgba(124, 58, 237, .25);
+      color: var(--violet)
+    }
+
+    .cc-const {
+      background: rgba(13, 148, 136, .1);
+      border-color: rgba(13, 148, 136, .25);
+      color: var(--teal)
+    }
+
+    .cc-coeff {
+      background: rgba(217, 119, 6, .1);
+      border-color: rgba(217, 119, 6, .25);
+      color: var(--amber)
+    }
+
+    .cc-eq {
+      background: rgba(225, 29, 72, .1);
+      border-color: rgba(225, 29, 72, .25);
+      color: var(--rose)
+    }
+
+    /* modes tabs */
+    .modes {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 8px 0 14px
+    }
+
+    .mode-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+      letter-spacing: -.2px;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--violet);
+      color: var(--violet)
+    }
+
+    .mode-btn.active {
+      border-color: var(--violet);
+      color: var(--violet);
+      background: var(--soft-v)
+    }
+
+    /* scorebar */
+    .scorebar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px
+    }
+
+    .scard {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: center
+    }
+
+    .scard-l {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px
+    }
+
+    .scard-v {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1
+    }
+
+    /* progress */
+    .prog-wrap {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: .68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 6px
+    }
+
+    .prog-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--violet), var(--teal));
+      transition: width .5s
+    }
+
+    /* game area */
+    .game-area {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      min-height: 380px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, .04)
+    }
+
+    .game-area::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--violet), var(--teal), var(--rose))
+    }
+
+    /* cards */
+    .expr-card {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 700;
+      text-align: center;
+      padding: 18px 24px;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      line-height: 1.4
+    }
+
+    .expr-card .var {
+      color: var(--violet);
+      font-style: italic
+    }
+
+    .coeff {
+      color: var(--amber);
+      font-weight: 800;
+    }
+
+    .choices {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .c-btn {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .2s;
+      min-width: 90px;
+      text-align: center
+    }
+
+    .c-btn:hover {
+      border-color: var(--violet);
+      background: var(--soft-v);
+      color: var(--violet);
+      transform: translateY(-2px)
+    }
+
+    .c-btn.correct {
+      border-color: var(--green);
+      background: rgba(22, 163, 74, .1);
+      color: var(--green)
+    }
+
+    .c-btn.wrong {
+      border-color: var(--rose);
+      background: rgba(225, 29, 72, .08);
+      color: var(--rose)
+    }
+
+    .sub-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0
+    }
+
+    .sub-val-badge {
+      background: rgba(217, 119, 6, .12);
+      border: 1.5px solid rgba(217, 119, 6, .3);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--amber)
+    }
+
+    .feedback {
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      text-align: center;
+      min-height: 24px;
+      margin-top: 8px;
+    }
+
+    .feedback.correct {
+      color: var(--green)
+    }
+
+    .feedback.wrong {
+      color: var(--rose)
+    }
+
+    .hint-t {
+      font-size: .8rem;
+      color: var(--violet);
+      text-align: center;
+      min-height: 18px;
+      margin-top: 8px;
+      line-height: 1.5;
+      background: rgba(124, 58, 237, .05);
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .q-text {
+      font-size: .95rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .step-nav {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .step-badge {
+      background: var(--soft-v);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    /* controls */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .btn-start {
+      background: var(--violet);
+      color: white
+    }
+
+    .btn-start:hover {
+      background: #6d28d9;
+      transform: translateY(-1px)
+    }
+
+    .btn-next {
+      background: rgba(13, 148, 136, .1);
+      color: var(--teal);
+      border-color: rgba(13, 148, 136, .3)
+    }
+
+    .btn-next:hover {
+      background: rgba(13, 148, 136, .18)
+    }
+
+    .btn-reset {
+      background: rgba(0, 0, 0, .04);
+      color: var(--muted);
+      border-color: var(--border)
+    }
+
+    .btn:disabled {
+      opacity: .3;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: .85rem;
+      font-weight: 700;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all .3s
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0)
+    }
+
+    .toast.correct {
+      background: rgba(22, 163, 74, .12);
+      border: 1px solid rgba(22, 163, 74, .4);
+      color: var(--green)
+    }
+
+    .toast.wrong {
+      background: rgba(225, 29, 72, .08);
+      border: 1px solid rgba(225, 29, 72, .4);
+      color: var(--rose)
+    }
+
+    .gameover {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 20px
+    }
+
+    .go-score {
+      font-family: 'Fraunces', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--violet)
+    }
+
+    .go-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px
+    }
+
+    .go-stat {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center
+    }
+
+    .go-stat-l {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted)
+    }
+
+    .go-stat-v {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 4px
+    }
+
+    .go-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.7;
+      max-width: 380px
+    }
+
+    @media(max-width:580px) {
+      .scorebar {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <h1>Algebra <em>Quest</em></h1>
+      <p>NCERT Class 7 · Chapter 4: Simple Equations & Expressions</p>
+    </div>
+
+    <div class="concept-strip">
+      <div class="c-chip cc-var">Variable — unknown letter (x, y, n)</div>
+      <div class="c-chip cc-const">Constant — fixed number</div>
+      <div class="c-chip cc-coeff">Coefficient — number × variable</div>
+      <div class="c-chip cc-var">Equation — LHS = RHS</div>
+      <div class="c-chip cc-eq">Transposing — balance method</div>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn active" data-m="identify">🔍 Identify Terms</button>
+      <button class="mode-btn" data-m="substitute">🔢 Substitute</button>
+      <button class="mode-btn" data-m="simplify">✂ Simplify</button>
+      <button class="mode-btn" data-m="formulate">✍ Formulate</button>
+      <button class="mode-btn" data-m="solve">⚖ Solve Equation</button>
+      <button class="mode-btn" data-m="wordtoeq">📖 Word to Equation</button>
+    </div>
+
+    <div class="scorebar">
+      <div class="scard">
+        <div class="scard-l">Score</div>
+        <div class="scard-v" id="sv" style="color:var(--violet)">0</div>
+      </div>
+      <div class="scard">
+        <div class="scard-l">Correct</div>
+        <div class="scard-v" id="cv" style="color:var(--green)">0</div>
+      </div>
+      <div class="scard">
+        <div class="scard-l">Streak</div>
+        <div class="scard-v" id="stk" style="color:var(--amber)">0</div>
+      </div>
+      <div class="scard">
+        <div class="scard-l">Left</div>
+        <div class="scard-v" id="lv" style="color:var(--blue)">10</div>
+      </div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-top"><span>Progress</span><span id="prog-pct">0%</span></div>
+      <div class="prog-bar">
+        <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="game-area" id="game-area"></div>
+
+    <div class="controls">
+      <button class="btn btn-start" id="start-btn">▶ Start</button>
+      <button class="btn btn-next" id="next-btn" disabled>Next →</button>
+      <button class="btn btn-reset" id="reset-btn">↺ Reset</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TOTAL = 10;
+    let state = { score: 0, correct: 0, streak: 0, q: 0, active: false, answered: false };
+    let currentMode = 'identify';
+    let currentQ = {};
+    function rand(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a }
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - .5) }
+
+    // ---------- QUESTION BANKS (NCERT aligned) ----------
+    const identifyQs = [
+      { expr: '3x + 5', q: 'How many terms does this expression have?', answer: '2', opts: ['1', '2', '3', '4'], hint: 'Terms are separated by + or − signs' },
+      { expr: '2y − 7 + 4z', q: 'How many variables are in this expression?', answer: '2', opts: ['1', '2', '3', '4'], hint: 'y and z are variables; 7 is constant' },
+      { expr: '5a + 3', q: 'What is the coefficient of a?', answer: '5', opts: ['3', '5', 'a', '53'], hint: 'The number multiplied by variable' },
+      { expr: 'x + y + 12', q: 'What is the constant in this expression?', answer: '12', opts: ['x', 'y', '12', '1'], hint: 'Constant has no variable' },
+      { expr: '4m − 9n + 6', q: 'What is the coefficient of n?', answer: '−9', opts: ['9', '−9', '4', '6'], hint: 'Pay attention to sign before 9n' },
+      { expr: '7p', q: 'What type of expression is this?', answer: 'Monomial', opts: ['Monomial', 'Binomial', 'Trinomial', 'Polynomial'], hint: 'Mono = one term' },
+      { expr: 'x² + 2x + 1', q: 'How many terms does this trinomial have?', answer: '3', opts: ['2', '3', '4', '1'], hint: 'Three terms' },
+      { expr: '6 + 3y − 2x + 5', q: 'How many terms are there?', answer: '4', opts: ['3', '4', '5', '2'], hint: 'Count +/− separators' },
+      { expr: '9k + 0', q: 'What simplifies to?', answer: '9k', opts: ['9k', '0', '9', 'k'], hint: 'Adding zero does nothing' },
+      { expr: '−4t + t', q: 'What is the coefficient of t after combining?', answer: '−3', opts: ['−3', '−4', '1', '5'], hint: '−4t + 1t = −3t' },
+    ];
+
+    const substituteQs = [
+      { expr: '3x + 2', vars: { x: 4 }, answer: '14', opts: ['14', '10', '16', '12'], hint: '3(4)+2 = 12+2' },
+      { expr: '2a − b', vars: { a: 5, b: 3 }, answer: '7', opts: ['7', '13', '4', '8'], hint: '10−3 = 7' },
+      { expr: 'x² + 1', vars: { x: 3 }, answer: '10', opts: ['10', '7', '4', '16'], hint: '9+1=10' },
+      { expr: '4m + 3n', vars: { m: 2, n: 5 }, answer: '23', opts: ['23', '20', '25', '18'], hint: '8+15=23' },
+      { expr: '5p − 2q + 1', vars: { p: 3, q: 4 }, answer: '8', opts: ['8', '14', '10', '6'], hint: '15−8+1=8' },
+      { expr: 'a² + b²', vars: { a: 3, b: 4 }, answer: '25', opts: ['25', '49', '12', '7'], hint: '9+16=25' },
+      { expr: '2(x + y)', vars: { x: 4, y: 3 }, answer: '14', opts: ['14', '10', '16', '11'], hint: '2(7)=14' },
+      { expr: 'n³', vars: { n: 2 }, answer: '8', opts: ['8', '6', '4', '9'], hint: '2×2×2=8' },
+      { expr: '10 − 3k', vars: { k: 2 }, answer: '4', opts: ['4', '16', '7', '−4'], hint: '10−6=4' }
+    ];
+
+    const simplifyQs = [
+      { expr: '3x + 2x', answer: '5x', opts: ['5x', '6x²', '5', '3x+2'], hint: 'Add coefficients: 3+2=5x' },
+      { expr: '7y − 3y + 2', answer: '4y + 2', opts: ['4y+2', '10y+2', '7y', '4y−2'], hint: 'y terms: 7-3=4' },
+      { expr: '5a + 3b − 2a', answer: '3a + 3b', opts: ['3a+3b', '6ab', '5a+b', '3a−3b'], hint: '5a−2a=3a' },
+      { expr: '4x + x', answer: '5x', opts: ['5x', '4x²', '4x+1', '5'], hint: 'x has coeff 1' },
+      { expr: '6m − m + 4n − n', answer: '5m + 3n', opts: ['5m+3n', '6m+4n', '5m−3n', '7mn'], hint: 'm:5, n:3' },
+      { expr: '2p + 3q + p', answer: '3p + 3q', opts: ['3p+3q', '6pq', '2p+3', '5pq'], hint: '2p+p=3p' },
+      { expr: '8 + 3t − 5', answer: '3t + 3', opts: ['3t+3', '3t−3', '8t', '11t'], hint: 'constants: 8−5=3' },
+      { expr: '5x + 2y − x − y', answer: '4x + y', opts: ['4x+y', '6x+y', '4x−y', '5x+y'], hint: 'x:5−1=4; y:2−1=1' }
+    ];
+
+    const formulateQs = [
+      { story: 'A number n is multiplied by 5 and then 3 is added.', answer: '5n + 3', opts: ['5n+3', '5+3n', '5n−3', 'n+3×5'], hint: '5×n then +3' },
+      { story: 'Twice a number x minus 7.', answer: '2x − 7', opts: ['2x−7', '2x+7', 'x−7', '7−2x'], hint: '2×x − 7' },
+      { story: 'The sum of three consecutive numbers starting from n.', answer: '3n + 3', opts: ['3n+3', 'n+1+2', '3n', 'n+n+n'], hint: 'n+(n+1)+(n+2)=3n+3' },
+      { story: 'Meera is y years old. Her brother is 4 years older.', answer: 'y + 4', opts: ['y+4', 'y−4', '4y', 'y×4'], hint: 'older = add' },
+      { story: 'A box has k chocolates. If 5 are eaten, left?', answer: 'k − 5', opts: ['k−5', 'k+5', '5k', '5−k'], hint: 'subtract eaten' },
+      { story: 'Perimeter of a square with side s.', answer: '4s', opts: ['4s', 's+4', 's²', '4+s'], hint: '4 × side' },
+      { story: 'Ravi earns ₹p per day. Amount in 7 days?', answer: '7p', opts: ['7p', 'p+7', '7+p', 'p÷7'], hint: '7 × p' }
+    ];
+
+    // NEW: Solve Equation mode (NCERT focus)
+    const solveEqQs = [
+      { eq: 'x + 5 = 12', answer: '7', opts: ['7', '17', '5', '12'], hint: 'Subtract 5 from both sides' },
+      { eq: '3y = 15', answer: '5', opts: ['5', '3', '15', '12'], hint: 'Divide both sides by 3' },
+      { eq: 'a − 4 = 9', answer: '13', opts: ['13', '5', '9', '4'], hint: 'Add 4 to both sides' },
+      { eq: '2x + 3 = 11', answer: '4', opts: ['4', '8', '5', '7'], hint: 'First subtract 3, then divide by 2' },
+      { eq: 'm/4 = 7', answer: '28', opts: ['28', '11', '3', '7'], hint: 'Multiply both sides by 4' },
+      { eq: '5p − 2 = 13', answer: '3', opts: ['3', '5', '15', '6'], hint: 'Add 2 then divide by 5' },
+      { eq: '4x + 1 = 3x + 6', answer: '5', opts: ['5', '6', '1', '4'], hint: 'Bring variable terms together: 4x−3x=6−1' },
+      { eq: '2(y + 3) = 12', answer: '3', opts: ['3', '6', '9', '12'], hint: 'Divide by 2 first: y+3=6' },
+      { eq: 'n/3 + 4 = 10', answer: '18', opts: ['18', '6', '12', '24'], hint: 'Subtract 4, then multiply by 3' },
+      { eq: '7 = 2x − 3', answer: '5', opts: ['5', '2', '10', '4'], hint: 'Add 3 then divide by 2' }
+    ];
+
+    // Word to Equation mode (NCERT word problems)
+    const wordEqQs = [
+      { story: "The sum of a number x and 8 is 15.", answer: "x + 8 = 15", opts: ["x+8=15", "x−8=15", "8x=15", "x/8=15"], hint: "sum means +" },
+      { story: "If you subtract 4 from twice a number y, you get 10.", answer: "2y − 4 = 10", opts: ["2y−4=10", "4−2y=10", "2y+4=10", "2(y−4)=10"], hint: "twice = 2y, subtract 4 → 2y−4" },
+      { story: "A number p divided by 5 gives 6.", answer: "p/5 = 6", opts: ["p/5=6", "5p=6", "p−5=6", "p+5=6"], hint: "division → p/5" },
+      { story: "Three times a number increased by 7 is 22.", answer: "3x + 7 = 22", opts: ["3x+7=22", "3(x+7)=22", "3x−7=22", "x+7=22"], hint: "increased = +" },
+      { story: "The perimeter of a regular pentagon with side s is 45 cm.", answer: "5s = 45", opts: ["5s=45", "s+5=45", "5+s=45", "s/5=45"], hint: "Perimeter = 5 × side" },
+      { story: "Renu's age after 5 years will be 20. (Let current age = a)", answer: "a + 5 = 20", opts: ["a+5=20", "a−5=20", "5a=20", "a/5=20"], hint: "after 5 years = a+5" }
+    ];
+
+    function getBank() {
+      if (currentMode === 'identify') return identifyQs;
+      if (currentMode === 'substitute') return substituteQs;
+      if (currentMode === 'simplify') return simplifyQs;
+      if (currentMode === 'formulate') return formulateQs;
+      if (currentMode === 'solve') return solveEqQs;
+      return wordEqQs;
+    }
+
+    // Helper: color expression (variables/coefficients)
+    function colorExpr(expr) {
+      return expr.replace(/([a-z])(\d|$)/g, '<em class="var">$1</em>$2')
+        .replace(/(\d+)(?=<em class="var">)/g, '<span class="coeff">$1</span>')
+        .replace(/(\d+)(?!<)/g, '<span class="coeff">$1</span>');
+    }
+
+    // Render dynamic modes
+    function renderGame() {
+      const ga = document.getElementById('game-area');
+      if (!state.active) {
+        ga.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:30px 10px">
+      <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:900;color:var(--violet)">α + β = ?</div>
+      <div style="font-weight:700;font-size:1.1rem;color:var(--ink)">Master Simple Equations & Expressions</div>
+      <div style="color:var(--muted);text-align:center;font-size:.9rem;max-width:380px;">Choose a mode and start your Algebra Quest! Learn variable, substitution, simplification, solving equations, and word problems.</div>
+    </div>`; return;
+      }
+      if (state.q >= TOTAL) { showGameOver(); return; }
+      const bank = getBank();
+      currentQ = bank[rand(0, bank.length - 1)];
+      state.answered = false;
+
+      if (currentMode === 'identify') renderIdentify(ga);
+      else if (currentMode === 'substitute') renderSubstitute(ga);
+      else if (currentMode === 'simplify') renderSimplify(ga);
+      else if (currentMode === 'formulate') renderFormulate(ga);
+      else if (currentMode === 'solve') renderSolveEq(ga);
+      else renderWordEq(ga);
+      updateUI();
+    }
+
+    function renderIdentify(ga) {
+      const q = currentQ;
+      ga.innerHTML = `<div class="q-text">${q.q}</div><div class="expr-card">${colorExpr(q.expr)}</div><div class="choices" id="opts"></div><div class="feedback" id="fb"></div><div class="hint-t">💡 ${q.hint}</div>`;
+      buildOpts(q.opts, q.answer);
+    }
+
+    function renderSubstitute(ga) {
+      const q = currentQ;
+      const valBadges = Object.entries(q.vars).map(([k, v]) => `<div class="sub-val-badge">${k} = ${v}</div>`).join('');
+      ga.innerHTML = `<div class="q-text">Substitute values and evaluate:</div><div class="expr-card">${colorExpr(q.expr)}</div><div class="sub-display">${valBadges}</div><div class="choices" id="opts"></div><div class="feedback" id="fb"></div><div class="hint-t">💡 ${q.hint}</div>`;
+      buildOpts(q.opts, q.answer);
+    }
+
+    function renderSimplify(ga) {
+      const q = currentQ;
+      ga.innerHTML = `<div class="q-text">Collect like terms and simplify:</div><div class="expr-card">${colorExpr(q.expr)}</div><div class="choices" id="opts"></div><div class="feedback" id="fb"></div><div class="hint-t">💡 ${q.hint}</div>`;
+      buildOpts(q.opts, q.answer);
+    }
+
+    function renderFormulate(ga) {
+      const q = currentQ;
+      ga.innerHTML = `<div class="q-text">Write an algebraic expression for:</div><div style="background:rgba(124,58,237,.07);border-radius:14px;padding:14px;font-weight:600;text-align:center;">${q.story}</div><div class="choices" id="opts"></div><div class="feedback" id="fb"></div><div class="hint-t">💡 ${q.hint}</div>`;
+      buildOpts(q.opts, q.answer);
+    }
+
+    function renderSolveEq(ga) {
+      const q = currentQ;
+      ga.innerHTML = `<div class="q-text">Solve the equation for the variable:</div><div class="expr-card">${colorExpr(q.eq)}</div><div class="choices" id="opts"></div><div class="feedback" id="fb"></div><div class="hint-t">🔍 ${q.hint}</div>`;
+      buildOpts(q.opts, q.answer);
+    }
+
+    function renderWordEq(ga) {
+      const q = currentQ;
+      ga.innerHTML = `<div class="q-text">Form an equation from the word problem:</div><div style="background:rgba(13,148,136,.07);border-radius:14px;padding:14px;font-weight:600;text-align:center;">${q.story}</div><div class="choices" id="opts"></div><div class="feedback" id="fb"></div><div class="hint-t">✏️ ${q.hint}</div>`;
+      buildOpts(q.opts, q.answer);
+    }
+
+    function normalizeText(text) {
+      return String(text).replace(/\s+/g, '').replace(/−/g, '-').trim();
+    }
+
+    function buildOpts(opts, correctAnswer) {
+      const container = document.getElementById('opts');
+      container.innerHTML = '';
+      shuffle(opts).forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'c-btn';
+        btn.innerHTML = colorExpr(opt);
+        btn.dataset.val = opt;
+        btn.onclick = () => checkMCQ(btn, btn.dataset.val, correctAnswer);
+        container.appendChild(btn);
+      });
+    }
+
+    function checkMCQ(btn, chosen, answer) {
+      if (state.answered) return;
+      document.querySelectorAll('.c-btn').forEach(b => b.disabled = true);
+      const isCorrect = normalizeText(chosen) === normalizeText(answer);
+      if (isCorrect) {
+        btn.classList.add('correct');
+        markCorrect();
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('.c-btn').forEach(b => {
+          if (normalizeText(b.dataset.val) === normalizeText(answer) || normalizeText(b.textContent) === normalizeText(answer)) b.classList.add('correct');
+        });
+        markWrong('Correct answer: ' + answer);
+      }
+    }
+
+    function markCorrect() {
+      state.answered = true;
+      state.correct++;
+      state.streak++;
+      let points = 10 + (state.streak > 3 ? 5 : 0);
+      if (currentMode === 'solve' || currentMode === 'wordtoeq') points += 5;
+      state.score += points;
+      const fb = document.getElementById('fb');
+      if (fb) { fb.className = 'feedback correct'; fb.textContent = `✓ Correct! +${points}  🔥 Streak: ${state.streak}`; }
+      showToast(`Correct! +${points}`, 'correct');
+      updateUI();
+      document.getElementById('next-btn').disabled = false;
+    }
+
+    function markWrong(hintMsg) {
+      state.answered = true;
+      state.streak = 0;
+      const fb = document.getElementById('fb');
+      if (fb) { fb.className = 'feedback wrong'; fb.textContent = `✗ ${hintMsg}`; }
+      showToast('Not this time. Keep practicing!', 'wrong');
+      updateUI();
+      document.getElementById('next-btn').disabled = false;
+    }
+
+    function showGameOver() {
+      const ga = document.getElementById('game-area');
+      const acc = Math.round((state.correct / TOTAL) * 100);
+      let msg = acc >= 90 ? '🏆 Algebra Champion! You mastered variables and equations!' : acc >= 70 ? '✅ Excellent! You understand expressions and simple equations.' : acc >= 50 ? '📚 Good effort! Keep balancing equations and forming expressions.' : '💪 Review BODMAS, transposing method, and try again!';
+      ga.innerHTML = `<div class="gameover" style="display:flex">
+    <div style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--violet)">Quest Complete!</div>
+    <div class="go-score">${state.score}</div>
+    <div class="go-grid">
+      <div class="go-stat"><div class="go-stat-l">Correct</div><div class="go-stat-v" style="color:var(--green)">${state.correct}/${TOTAL}</div></div>
+      <div class="go-stat"><div class="go-stat-l">Accuracy</div><div class="go-stat-v" style="color:var(--violet)">${acc}%</div></div>
+      <div class="go-stat"><div class="go-stat-l">Max Streak</div><div class="go-stat-v" style="color:var(--amber)">${state.streak}</div></div>
+      <div class="go-stat"><div class="go-stat-l">Mode</div><div class="go-stat-v" style="color:var(--teal);font-size:.85rem">${currentMode}</div></div>
+    </div>
+    <div class="go-msg">${msg}</div>
+    <button class="btn btn-start" onclick="startGame()">▶ Play Again</button>
+  </div>`;
+      state.active = false;
+      document.getElementById('start-btn').disabled = false;
+      document.getElementById('next-btn').disabled = true;
+    }
+
+    function updateUI() {
+      document.getElementById('sv').innerText = state.score;
+      document.getElementById('cv').innerText = state.correct;
+      document.getElementById('stk').innerText = state.streak;
+      document.getElementById('lv').innerText = Math.max(0, TOTAL - state.q);
+      const pct = Math.round((state.q / TOTAL) * 100);
+      document.getElementById('prog-fill').style.width = pct + '%';
+      document.getElementById('prog-pct').innerText = pct + '%';
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'toast ' + type; void t.offsetWidth; t.classList.add('show');
+      clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function startGame() {
+      state = { score: 0, correct: 0, streak: 0, q: 0, active: true, answered: false };
+      updateUI();
+      document.getElementById('start-btn').disabled = true;
+      document.getElementById('next-btn').disabled = true;
+      renderGame();
+    }
+
+    document.getElementById('next-btn').onclick = () => {
+      if (!state.answered) return;
+      state.q++;
+      document.getElementById('next-btn').disabled = true;
+      renderGame();
+    };
+    document.getElementById('start-btn').onclick = startGame;
+    document.getElementById('reset-btn').onclick = () => {
+      state = { score: 0, correct: 0, streak: 0, q: 0, active: false, answered: false };
+      updateUI();
+      document.getElementById('start-btn').disabled = false;
+      document.getElementById('next-btn').disabled = true;
+      renderGame();
+    };
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.active) return;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.m;
+        // reset progress when mode changes
+        state = { score: 0, correct: 0, streak: 0, q: 0, active: false, answered: false };
+        updateUI();
+        renderGame();
+      });
+    });
+    renderGame();
+  </script>
+</body>
+
+</html>

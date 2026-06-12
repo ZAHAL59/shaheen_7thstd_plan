@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6: Triangles | Shaheen Digital Academy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg: #0a0f1e;
+      --panel: #111827;
+      --border: rgba(255, 255, 255, 0.07);
+      --cyan: #00d2ff;
+      --blue: #3a7bd5;
+      --pink: #ff4081;
+      --gold: #ffd600;
+      --green: #00e676;
+      --red: #ff5252;
+      --purple: #ce93d8;
+      --orange: #ff9800;
+      --text: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grid BG */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 210, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .header {
+      text-align: center;
+      padding: 22px 20px 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(22px, 4.5vw, 46px);
+      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hud-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 16px;
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      color: #666;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hud-val {
+      font-family: 'Orbitron', monospace;
+      font-size: 22px;
+      color: var(--cyan);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #888;
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: rgba(0, 210, 255, 0.12);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .section {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: 16px;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* Triangle canvas area */
+    .canvas-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0;
+    }
+
+    canvas {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* Type cards */
+    .tri-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .tri-tile {
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 2px solid transparent;
+    }
+
+    .tri-tile:hover,
+    .tri-tile.selected {
+      transform: scale(1.04);
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+    }
+
+    .tri-tile svg {
+      margin: 0 auto 8px;
+      display: block;
+    }
+
+    .tri-tile h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      color: #fff;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .tri-tile p {
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.4;
+    }
+
+    .tt1 {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.15), rgba(58, 123, 213, 0.2));
+      border-color: rgba(0, 210, 255, 0.3);
+    }
+
+    .tt2 {
+      background: linear-gradient(135deg, rgba(255, 64, 129, 0.15), rgba(206, 147, 216, 0.2));
+      border-color: rgba(255, 64, 129, 0.3);
+    }
+
+    .tt3 {
+      background: linear-gradient(135deg, rgba(255, 214, 0, 0.15), rgba(255, 152, 0, 0.2));
+      border-color: rgba(255, 214, 0, 0.3);
+    }
+
+    .tt4 {
+      background: linear-gradient(135deg, rgba(0, 230, 118, 0.15), rgba(0, 210, 255, 0.2));
+      border-color: rgba(0, 230, 118, 0.3);
+    }
+
+    .tt5 {
+      background: linear-gradient(135deg, rgba(255, 152, 0, 0.15), rgba(255, 64, 129, 0.2));
+      border-color: rgba(255, 152, 0, 0.3);
+    }
+
+    .tt6 {
+      background: linear-gradient(135deg, rgba(206, 147, 216, 0.15), rgba(58, 123, 213, 0.2));
+      border-color: rgba(206, 147, 216, 0.3);
+    }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      border: none;
+      border-radius: 10px;
+      color: #000;
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 11px 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 210, 255, 0.4);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #000;
+    }
+
+    .btn-sm {
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+
+    /* Angle sum game */
+    .angle-inputs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 16px 0;
+    }
+
+    .angle-input-wrap {
+      text-align: center;
+    }
+
+    .angle-input-wrap label {
+      display: block;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 4px;
+    }
+
+    input[type=number] {
+      background: rgba(255, 255, 255, 0.07);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 18px;
+      padding: 8px;
+      outline: none;
+      width: 80px;
+      text-align: center;
+    }
+
+    input:focus {
+      border-color: var(--cyan);
+    }
+
+    .angle-sum {
+      font-family: 'Orbitron', monospace;
+      font-size: 24px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .sum-ok {
+      background: rgba(0, 230, 118, 0.15);
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+
+    .sum-bad {
+      background: rgba(255, 82, 82, 0.15);
+      border: 1px solid var(--red);
+      color: var(--red);
+    }
+
+    .sum-neutral {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #fff;
+    }
+
+    /* MCQ */
+    .mcq-q {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media(max-width:500px) {
+      .opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .opt:hover {
+      background: rgba(0, 210, 255, 0.1);
+      border-color: var(--cyan);
+    }
+
+    .opt.correct {
+      background: rgba(0, 230, 118, 0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .opt.wrong {
+      background: rgba(255, 82, 82, 0.2);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .feedback {
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    .feedback.win {
+      background: rgba(0, 230, 118, 0.15);
+      color: var(--green);
+    }
+
+    .feedback.loss {
+      background: rgba(255, 82, 82, 0.15);
+      color: var(--red);
+    }
+
+    .progress-bar {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 30px;
+      height: 6px;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 6px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      transition: width 0.5s;
+    }
+
+    .tip-box {
+      background: rgba(0, 210, 255, 0.07);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13px;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .tip-box strong {
+      color: var(--cyan);
+    }
+
+    .triangle-classifier {
+      margin-top: 16px;
+    }
+
+    .tc-q {
+      font-size: 18px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .drag-angles {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .angle-chip {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #000;
+      font-weight: 800;
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .angle-chip:hover {
+      transform: scale(1.08);
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .mission-text {
+      flex: 1;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    /* Pythagoras */
+    .pyth-box {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pyth-panel {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .pyth-panel h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+
+    .pyth-display {
+      font-family: 'Orbitron', monospace;
+      font-size: 20px;
+      text-align: center;
+      color: var(--gold);
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .animate-in {
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: cf 1.5s ease forwards;
+    }
+
+    @keyframes cf {
+      0% {
+        transform: translateY(-40px) rotate(0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="tag">🦅 Shaheen Digital Academy · Class 7 CBSE Maths</div>
+    <h1>△ TRIANGLES</h1>
+    <div class="subtitle">Chapter 6 · Angles, Types & Pythagoras</div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-box">
+      <div class="hud-label">XP</div>
+      <div class="hud-val" id="xp">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Level</div>
+      <div class="hud-val" id="level">1</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Streak🔥</div>
+      <div class="hud-val" id="streak">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Stars⭐</div>
+      <div class="hud-val" id="stars">0</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('learn')">📐 Learn</button>
+    <button class="tab-btn" onclick="showTab('angles')">🧮 Angle Game</button>
+    <button class="tab-btn" onclick="showTab('classify')">🏷️ Classifier</button>
+    <button class="tab-btn" onclick="showTab('pyth')">📏 Pythagoras</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+    <button class="tab-btn" onclick="showTab('missions')">🏆 Missions</button>
+  </div>
+
+  <!-- LEARN -->
+  <div class="section active" id="tab-learn">
+    <div class="card animate-in">
+      <h2>△ TRIANGLE BASICS</h2>
+      <p style="color:#ccc;line-height:1.7;margin-bottom:14px">A <strong style="color:var(--cyan)">triangle</strong> is
+        a closed figure with <strong>3 sides, 3 angles, and 3 vertices</strong>. The sum of all angles in any triangle
+        is always <strong style="color:var(--gold)">180°</strong>.</p>
+
+      <div class="canvas-wrap">
+        <canvas id="tri-canvas" width="400" height="220"></canvas>
+      </div>
+      <div style="text-align:center;margin-bottom:10px">
+        <input type="range" id="tri-slider" min="0" max="100" value="50" style="width:200px;accent-color:var(--cyan)">
+        <div style="font-size:13px;color:#aaa;margin-top:4px">Drag to morph the triangle shape</div>
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h2>🔺 TYPES OF TRIANGLES</h2>
+      <p style="color:#888;font-size:13px;margin-bottom:12px">Click any type to learn more!</p>
+      <div class="tri-types" id="tri-types-grid"></div>
+      <div id="type-detail"
+        style="display:none;margin-top:16px;background:rgba(0,0,0,0.3);border-radius:12px;padding:16px;"></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 NCERT Key Facts:</strong> (1) Angle Sum Property: ∠A + ∠B + ∠C = 180° for ANY triangle. (2) Exterior
+      angle = sum of two non-adjacent interior angles. (3) In an equilateral triangle, each angle = 60°.
+    </div>
+  </div>
+
+  <!-- ANGLE GAME -->
+  <div class="section" id="tab-angles">
+    <div class="card animate-in">
+      <h2>🧮 ANGLE SUM EXPLORER</h2>
+      <p style="color:#ccc;font-size:14px;margin-bottom:12px">Adjust the three angles. Can you make a valid triangle?
+        (They must sum to exactly 180°!)</p>
+
+      <div class="angle-inputs">
+        <div class="angle-input-wrap">
+          <label>Angle A (°)</label>
+          <input type="number" id="angA" value="60" min="1" max="178" oninput="updateAngleVis()">
+        </div>
+        <div class="angle-input-wrap">
+          <label>Angle B (°)</label>
+          <input type="number" id="angB" value="60" min="1" max="178" oninput="updateAngleVis()">
+        </div>
+        <div class="angle-input-wrap">
+          <label>Angle C (°)</label>
+          <input type="number" id="angC" value="60" min="1" max="178" oninput="updateAngleVis()">
+        </div>
+      </div>
+
+      <div class="angle-sum sum-ok" id="angle-sum-display">Sum = 180° ✅ Valid Triangle!</div>
+      <div class="canvas-wrap" style="margin-top:12px">
+        <canvas id="angle-canvas" width="380" height="200"></canvas>
+      </div>
+      <div id="angle-type" style="margin-top:8px;text-align:center;font-size:14px;color:var(--purple);font-weight:700;">
+      </div>
+
+      <div style="margin-top:16px;">
+        <h3 style="font-size:14px;color:var(--cyan);margin-bottom:10px">🎯 CHALLENGE: Set these angles!</h3>
+        <div id="angle-challenges" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+        <div id="challenge-feedback" class="feedback" style="display:none;margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h2>🔍 MISSING ANGLE FINDER</h2>
+      <p style="color:#ccc;font-size:14px;margin-bottom:12px">Two angles are given. Find the third!</p>
+      <div id="missing-ang-q" style="font-size:18px;color:var(--gold);font-weight:700;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <input type="number" id="missing-ans" placeholder="?" style="width:100px">
+        <button class="btn btn-sm" onclick="checkMissing()">✓ Check</button>
+        <button class="btn btn-gold btn-sm" onclick="newMissingAngle()">🔀 New</button>
+      </div>
+      <div id="missing-feedback" class="feedback" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- CLASSIFIER -->
+  <div class="section" id="tab-classify">
+    <div class="card animate-in">
+      <h2>🏷️ TRIANGLE CLASSIFIER</h2>
+      <p style="color:#ccc;font-size:14px;margin-bottom:16px">A triangle is shown. Identify its correct type!</p>
+
+      <div class="canvas-wrap">
+        <canvas id="classify-canvas" width="380" height="200"></canvas>
+      </div>
+      <div id="classify-info" style="text-align:center;font-size:15px;color:#aaa;margin:10px 0;"></div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;" id="classify-btns"></div>
+      <div id="classify-feedback" class="feedback" style="display:none;"></div>
+      <div style="text-align:center;margin-top:12px;">
+        <button class="btn btn-sm" onclick="newClassify()">🔀 Next Triangle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PYTHAGORAS -->
+  <div class="section" id="tab-pyth">
+    <div class="card animate-in">
+      <h2>📐 PYTHAGORAS THEOREM</h2>
+      <p style="color:#ccc;line-height:1.6;margin-bottom:14px">In a <strong style="color:var(--pink)">right-angled
+          triangle</strong>: <strong style="color:var(--gold)">a² + b² = c²</strong>, where c is the hypotenuse (longest
+        side).</p>
+
+      <div class="canvas-wrap">
+        <canvas id="pyth-canvas" width="380" height="240"></canvas>
+      </div>
+
+      <div class="pyth-box" style="margin-top:16px;">
+        <div class="pyth-panel">
+          <h3>🔍 FIND HYPOTENUSE</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <div><label style="font-size:12px;color:#aaa;display:block">Side a</label><input type="number" id="pa"
+                value="3" min="1" max="20"></div>
+            <div><label style="font-size:12px;color:#aaa;display:block">Side b</label><input type="number" id="pb"
+                value="4" min="1" max="20"></div>
+          </div>
+          <button class="btn btn-sm" onclick="calcHyp()">Calculate c</button>
+          <div class="pyth-display" id="hyp-result" style="margin-top:12px">c = ?</div>
+        </div>
+        <div class="pyth-panel">
+          <h3>❓ FIND MISSING SIDE</h3>
+          <div id="pyth-challenge"></div>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
+            <input type="number" id="pyth-user-ans" placeholder="?" style="width:80px">
+            <button class="btn btn-sm btn-pink" onclick="checkPyth()">Check</button>
+            <button class="btn btn-sm" onclick="newPythChallenge()">New</button>
+          </div>
+          <div id="pyth-feedback" class="feedback" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:14px">
+        <strong>💡 Pythagorean Triplets to remember:</strong> (3,4,5) · (5,12,13) · (8,15,17) · (7,24,25) — multiples of
+        these also work!
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section" id="tab-quiz">
+    <div class="card animate-in">
+      <h2>🎯 TRIANGLE QUIZ</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-size:13px;color:#666">Q <span id="qn">1</span>/8</span>
+        <span style="font-family:'Orbitron',monospace;color:var(--gold);font-size:14px" id="q-score-display">Score:
+          0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="q-progress" style="width:12.5%"></div>
+      </div>
+      <div class="mcq-q" id="quiz-q"></div>
+      <div class="opts" id="quiz-opts"></div>
+      <div id="qfeedback" class="feedback" style="display:none"></div>
+      <div style="text-align:center;margin-top:14px">
+        <button class="btn btn-sm" id="qnext" onclick="nextQ()" style="display:none">Next ➡️</button>
+        <button class="btn btn-gold btn-sm" id="qrestart" onclick="restartQuiz()" style="display:none">🔄 Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSIONS -->
+  <div class="section" id="tab-missions">
+    <div class="card animate-in">
+      <h2>🏆 MISSION CONTROL</h2>
+      <div id="missions-list"></div>
+      <div style="margin-top:16px">
+        <div class="progress-bar">
+          <div class="progress-fill" id="overall-prog" style="width:0%"></div>
+        </div>
+        <div style="font-size:13px;color:var(--cyan);margin-top:6px;text-align:center" id="overall-label">Complete
+          missions to advance!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti-wrap" id="confetti-wrap"></div>
+
+  <script>
+    // ===== STATE =====
+    let S = {
+      xp: 0, level: 1, streak: 0, stars: 0, quizScore: 0, quizIdx: 0, quizAnswered: false,
+      missions: { learnTypes: false, angleChallenge: false, missingAngle: false, classifyOk: false, pythOk: false, quiz5: false, perfect: false }
+    };
+    function updateHUD() {
+      document.getElementById('xp').textContent = S.xp;
+      document.getElementById('level').textContent = S.level;
+      document.getElementById('streak').textContent = S.streak;
+      document.getElementById('stars').textContent = S.stars;
+      if (S.xp >= S.level * 100) { S.level++; confetti(); }
+      updateMissions();
+    }
+    function addXP(n) { S.xp += n; updateHUD(); }
+    function showTab(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // ===== TRIANGLE CANVAS =====
+    let sliderVal = 50;
+    function drawTriangle(canvasId, A, B, C, labels, colors) {
+      let cv = document.getElementById(canvasId);
+      if (!cv) return;
+      let ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.beginPath();
+      ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.closePath();
+      ctx.fillStyle = 'rgba(0,210,255,0.08)'; ctx.fill();
+      ctx.strokeStyle = colors || '#00d2ff'; ctx.lineWidth = 2; ctx.stroke();
+      if (labels) {
+        ctx.font = 'bold 14px Exo 2'; ctx.fillStyle = '#ffd600';
+        ctx.fillText('A', A[0] - 14, A[1] + 5);
+        ctx.fillText('B', B[0] - 4, B[1] + 16);
+        ctx.fillText('C', C[0] + 6, C[1] + 5);
+      }
+    }
+
+    function updateMainTriangle() {
+      let v = parseInt(document.getElementById('tri-slider').value);
+      let W = 400, H = 220;
+      let apex = [W / 2 - 80 + v * 1.6, 30 + v * 0.5];
+      drawTriangle('tri-canvas', apex, [60, 180], [340, 180], true);
+    }
+    document.getElementById('tri-slider').oninput = updateMainTriangle;
+    updateMainTriangle();
+
+    // ===== TYPES =====
+    const triTypes = [
+      { name: 'EQUILATERAL', css: 'tt1', icon: '△', desc: 'All 3 sides equal. All angles = 60°.', detail: '<strong style="color:var(--cyan)">Example:</strong> Sides 5cm, 5cm, 5cm. Each angle = 60°. The most symmetrical triangle!' },
+      { name: 'ISOSCELES', css: 'tt2', icon: '△', desc: '2 sides equal. 2 base angles equal.', detail: '<strong style="color:var(--pink)">Example:</strong> Sides 6cm, 6cm, 4cm. The two base angles are equal.' },
+      { name: 'SCALENE', css: 'tt3', icon: '△', desc: 'All 3 sides different. All angles different.', detail: '<strong style="color:var(--gold)">Example:</strong> Sides 3cm, 5cm, 7cm. No equal sides or angles.' },
+      { name: 'ACUTE', css: 'tt4', icon: '△', desc: 'All 3 angles < 90°.', detail: '<strong style="color:var(--green)">Example:</strong> Angles 60°, 70°, 50°. All angles are sharp!' },
+      { name: 'RIGHT', css: 'tt5', icon: '△', desc: 'One angle = exactly 90°.', detail: '<strong style="color:var(--orange)">Example:</strong> Angles 90°, 30°, 60°. The right angle is shown with a small square. Pythagoras theorem applies here!' },
+      { name: 'OBTUSE', css: 'tt6', icon: '△', desc: 'One angle > 90°.', detail: '<strong style="color:var(--purple)">Example:</strong> Angles 120°, 30°, 30°. One angle is wider than a right angle.' },
+    ];
+
+    function renderTypes() {
+      let g = document.getElementById('tri-types-grid');
+      g.innerHTML = triTypes.map((t, i) => `
+    <div class="tri-tile ${t.css}" onclick="showTypeDetail(${i})">
+      <div style="font-size:32px;margin-bottom:6px">${t.icon}</div>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+    </div>`).join('');
+    }
+    renderTypes();
+
+    function showTypeDetail(i) {
+      let d = document.getElementById('type-detail');
+      d.style.display = 'block';
+      d.innerHTML = `<h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--cyan);margin-bottom:8px">${triTypes[i].name} TRIANGLE</h3>
+  <p style="color:#ccc;line-height:1.6">${triTypes[i].detail}</p>`;
+      S.missions.learnTypes = true; addXP(10); updateHUD();
+    }
+
+    // ===== ANGLE GAME =====
+    function updateAngleVis() {
+      let a = parseInt(document.getElementById('angA').value) || 0;
+      let b = parseInt(document.getElementById('angB').value) || 0;
+      let c = parseInt(document.getElementById('angC').value) || 0;
+      let sum = a + b + c;
+      let d = document.getElementById('angle-sum-display');
+      if (sum === 180) {
+        d.className = 'angle-sum sum-ok'; d.textContent = `Sum = ${sum}° ✅ Valid Triangle!`;
+        drawAngleTriangle(a, b, c);
+        let type = classifyByAngles(a, b, c);
+        document.getElementById('angle-type').textContent = `Type: ${type}`;
+      } else {
+        d.className = 'angle-sum sum-bad'; d.textContent = `Sum = ${sum}° ❌ Not 180°! Diff: ${180 - sum}°`;
+        document.getElementById('angle-type').textContent = '';
+        let cv = document.getElementById('angle-canvas');
+        let ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.font = '20px Exo 2'; ctx.fillStyle = '#ff5252'; ctx.textAlign = 'center';
+        ctx.fillText('Invalid triangle! Adjust angles.', cv.width / 2, cv.height / 2);
+      }
+    }
+
+    function classifyByAngles(a, b, c) {
+      if (a === 90 || b === 90 || c === 90) return 'RIGHT-ANGLED';
+      if (a > 90 || b > 90 || c > 90) return 'OBTUSE-ANGLED';
+      return 'ACUTE-ANGLED';
+    }
+
+    function drawAngleTriangle(a, b, c) {
+      let cv = document.getElementById('angle-canvas');
+      let ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      // Simple layout: bottom-left, bottom-right, apex
+      let W = 380, H = 200;
+      let BL = [30, 170], BR = [350, 170];
+      // calc apex from angle A
+      let base = 320;
+      let aRad = a * Math.PI / 180, bRad = b * Math.PI / 180;
+      let apex = [30 + base * Math.cos(bRad - 0) * 0 + 30 + base / (Math.tan(aRad) + Math.tan(bRad)) * Math.tan(bRad), 170 - base * Math.tan(bRad) * base / (base * (Math.tan(aRad) + Math.tan(bRad))) * Math.tan(bRad)];
+      // Simpler: use law of sines
+      let sinA = Math.sin(a * Math.PI / 180), sinB = Math.sin(b * Math.PI / 180), sinC = Math.sin(c * Math.PI / 180);
+      let scale = base / sinC;
+      let sideA = sinA * scale, sideB = sinB * scale;
+      // Place B at (30,170), C at (350,170), find A
+      let Ax = 30 + sideB * Math.cos(b * Math.PI / 180) * (350 > 30 ? 1 : 1);
+      let Ay = 170 - sideB * Math.sin(b * Math.PI / 180) * 1;
+      if (Ay < 10) Ay = 10;
+      ctx.beginPath();
+      ctx.moveTo(Ax, Ay); ctx.lineTo(30, 170); ctx.lineTo(350, 170); ctx.closePath();
+      ctx.fillStyle = 'rgba(0,210,255,0.08)'; ctx.fill();
+      ctx.strokeStyle = '#00d2ff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.font = 'bold 13px Exo 2'; ctx.fillStyle = '#ffd600';
+      ctx.fillText(`${a}°`, Ax - 6, Ay - 6);
+      ctx.fillText(`${b}°`, 18, 165);
+      ctx.fillText(`${c}°`, 340, 165);
+    }
+    updateAngleVis();
+
+    // Challenges
+    const challenges = [
+      { label: 'Equilateral', a: 60, b: 60, c: 60 }, { label: 'Right + 45°+45°', a: 90, b: 45, c: 45 },
+      { label: 'Obtuse', a: 120, b: 30, c: 30 }, { label: 'Scalene Acute', a: 70, b: 60, c: 50 }
+    ];
+    document.getElementById('angle-challenges').innerHTML = challenges.map(ch =>
+      `<button class="btn btn-sm btn-gold" onclick="setChallenge(${ch.a},${ch.b},${ch.c})">${ch.label}</button>`
+    ).join('');
+
+    function setChallenge(a, b, c) {
+      document.getElementById('angA').value = a;
+      document.getElementById('angB').value = b;
+      document.getElementById('angC').value = c;
+      updateAngleVis();
+      S.missions.angleChallenge = true; addXP(15); updateHUD();
+      let fb = document.getElementById('challenge-feedback');
+      fb.style.display = 'block'; fb.className = 'feedback win';
+      fb.textContent = `✅ Set! Sum = ${a + b + c}° — ${classifyByAngles(a, b, c)} triangle!`;
+    }
+
+    // Missing angle
+    let missingProblem = null;
+    function newMissingAngle() {
+      let angles = [Math.floor(Math.random() * 80) + 20, Math.floor(Math.random() * 80) + 20];
+      let third = 180 - angles[0] - angles[1];
+      if (third < 1) { angles[1] = 60; third = 180 - angles[0] - 60; }
+      missingProblem = { angles, third };
+      document.getElementById('missing-ang-q').textContent = `In a triangle, two angles are ${angles[0]}° and ${angles[1]}°. Find the third angle.`;
+      document.getElementById('missing-ans').value = '';
+      document.getElementById('missing-feedback').style.display = 'none';
+    }
+
+    function checkMissing() {
+      if (!missingProblem) return;
+      let ans = parseInt(document.getElementById('missing-ans').value);
+      let fb = document.getElementById('missing-feedback');
+      fb.style.display = 'block';
+      if (ans === missingProblem.third) {
+        fb.className = 'feedback win'; fb.textContent = `✅ Correct! 180° - ${missingProblem.angles[0]}° - ${missingProblem.angles[1]}° = ${missingProblem.third}°`;
+        S.missions.missingAngle = true; S.streak++; addXP(20); updateHUD();
+      } else {
+        fb.className = 'feedback loss'; fb.textContent = `❌ Hint: ${missingProblem.angles[0]} + ${missingProblem.angles[1]} + ? = 180`;
+        S.streak = 0; updateHUD();
+      }
+    }
+    newMissingAngle();
+
+    // ===== CLASSIFIER =====
+    const triLibrary = [
+      { sides: [5, 5, 5], angles: [60, 60, 60], type: 'EQUILATERAL', sidetype: 'EQUILATERAL' },
+      { sides: [5, 5, 3], angles: [70, 70, 40], type: 'ISOSCELES ACUTE', sidetype: 'ISOSCELES' },
+      { sides: [3, 4, 5], angles: [90, 53, 37], type: 'RIGHT-ANGLED SCALENE', sidetype: 'SCALENE' },
+      { sides: [6, 8, 10], angles: [90, 53, 37], type: 'RIGHT-ANGLED', sidetype: 'SCALENE' },
+      { sides: [4, 5, 6], angles: [82, 56, 41], type: 'ACUTE SCALENE', sidetype: 'SCALENE' },
+      { sides: [3, 3, 5], angles: [110, 35, 35], type: 'OBTUSE ISOSCELES', sidetype: 'ISOSCELES' },
+      { sides: [7, 9, 12], angles: [120, 38, 22], type: 'OBTUSE SCALENE', sidetype: 'SCALENE' },
+    ];
+    let curTri = null;
+
+    function newClassify() {
+      curTri = triLibrary[Math.floor(Math.random() * triLibrary.length)];
+      drawClassifyTri(curTri);
+      document.getElementById('classify-info').textContent = `Sides: ${curTri.sides.join(' cm, ')} cm | Angles: ${curTri.angles.join('°, ')}°`;
+      let types = ['EQUILATERAL', 'ISOSCELES', 'SCALENE', 'ACUTE', 'RIGHT-ANGLED', 'OBTUSE', 'RIGHT ISOSCELES'];
+      document.getElementById('classify-btns').innerHTML = types.map(t =>
+        `<button class="btn btn-sm" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:#fff;border-radius:8px;padding:10px;font-size:12px;cursor:pointer" onclick="checkClassify('${t}')">${t}</button>`
+      ).join('');
+      document.getElementById('classify-feedback').style.display = 'none';
+    }
+
+    function drawClassifyTri(t) {
+      let cv = document.getElementById('classify-canvas');
+      let ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      // Draw based on angles
+      let a = t.angles[0], b = t.angles[1];
+      let base = 280;
+      let sinSum = Math.sin((180 - a - b) * Math.PI / 180);
+      let sA = base * Math.sin(a * Math.PI / 180) / sinSum;
+      let Ax = 50 + base * Math.cos(b * Math.PI / 180);
+      let Ay = 170 - base * Math.sin(b * Math.PI / 180);
+      if (Ay < 10) Ay = 10;
+      ctx.beginPath();
+      ctx.moveTo(Ax, Ay); ctx.lineTo(50, 170); ctx.lineTo(330, 170); ctx.closePath();
+      ctx.fillStyle = 'rgba(255,64,129,0.08)'; ctx.fill();
+      ctx.strokeStyle = '#ff4081'; ctx.lineWidth = 2.5; ctx.stroke();
+      if (t.angles[0] === 90) {
+        ctx.beginPath(); ctx.moveTo(Ax, Ay + 12); ctx.lineTo(Ax + 12, Ay + 12); ctx.lineTo(Ax + 12, Ay);
+        ctx.strokeStyle = '#ffd600'; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      ctx.font = 'bold 13px Exo 2'; ctx.fillStyle = '#ffd600';
+      ctx.fillText(`${t.angles[0]}°`, Ax - 6, Ay - 8);
+      ctx.fillText(`${t.angles[1]}°`, 35, 166);
+      ctx.fillText(`${t.angles[2]}°`, 318, 166);
+    }
+
+    function checkClassify(type) {
+      let fb = document.getElementById('classify-feedback');
+      fb.style.display = 'block';
+      let correct = curTri.type.toUpperCase().includes(type) || type.includes(curTri.sidetype);
+      if (correct) {
+        fb.className = 'feedback win'; fb.textContent = `✅ Correct! This is a ${curTri.type} triangle.`;
+        S.missions.classifyOk = true; S.streak++; addXP(20); updateHUD(); confetti();
+      } else {
+        fb.className = 'feedback loss'; fb.textContent = `❌ Not quite. This is a ${curTri.type} triangle.`;
+        S.streak = 0; updateHUD();
+      }
+    }
+    newClassify();
+
+    // ===== PYTHAGORAS =====
+    function drawPythCanvas() {
+      let cv = document.getElementById('pyth-canvas');
+      let ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      // Draw right triangle
+      let B = [30, 210], C = [250, 210], A = [30, 50];
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.closePath();
+      ctx.fillStyle = 'rgba(255,64,129,0.08)'; ctx.fill();
+      ctx.strokeStyle = '#ff4081'; ctx.lineWidth = 2; ctx.stroke();
+      // Right angle marker
+      ctx.beginPath(); ctx.moveTo(30 + 15, 50 + 0); ctx.lineTo(30 + 15, 50 + 15); ctx.lineTo(30, 50 + 15);
+      ctx.strokeStyle = '#ffd600'; ctx.lineWidth = 1.5; ctx.stroke();
+      // Labels
+      ctx.font = 'bold 16px Exo 2'; ctx.fillStyle = '#00d2ff';
+      ctx.fillText('a', 10, 135);
+      ctx.fillStyle = '#00e676';
+      ctx.fillText('b', 140, 225);
+      ctx.fillStyle = '#ffd600';
+      ctx.fillText('c (hypotenuse)', 180, 130);
+      // Formula
+      ctx.font = 'bold 18px Orbitron'; ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.fillText('a² + b² = c²', 260, 80);
+      ctx.font = '14px Exo 2'; ctx.fillStyle = '#888';
+      ctx.fillText('Example: 3²+4²=5²', 260, 105);
+      ctx.fillText('9+16=25 ✓', 260, 125);
+    }
+    drawPythCanvas();
+
+    function calcHyp() {
+      let a = parseInt(document.getElementById('pa').value) || 1;
+      let b = parseInt(document.getElementById('pb').value) || 1;
+      let c = Math.sqrt(a * a + b * b);
+      document.getElementById('hyp-result').textContent = `c = √(${a}²+${b}²) = √${a * a + b * b} = ${c.toFixed(2)}`;
+      addXP(5); updateHUD();
+    }
+
+    let pythProb = null;
+    function newPythChallenge() {
+      const triplets = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [9, 12, 15]];
+      let t = triplets[Math.floor(Math.random() * triplets.length)];
+      let miss = Math.floor(Math.random() * 3);
+      pythProb = { a: t[0], b: t[1], c: t[2], miss };
+      let labels = ['a', 'b', 'c (hypotenuse)'];
+      let sides = [t[0], t[1], t[2]].map((v, i) => i === miss ? '?' : v + 'cm');
+      document.getElementById('pyth-challenge').innerHTML = `
+    <p style="color:#ccc;font-size:14px;margin-bottom:8px">Find the missing side:</p>
+    <p style="font-size:16px;color:var(--gold);font-weight:700">a=${sides[0]}, b=${sides[1]}, c=${sides[2]}</p>
+    <p style="font-size:13px;color:#888;margin-top:4px">a² + b² = c²</p>`;
+      document.getElementById('pyth-user-ans').value = '';
+      document.getElementById('pyth-feedback').style.display = 'none';
+    }
+
+    function checkPyth() {
+      if (!pythProb) return;
+      let ans = parseInt(document.getElementById('pyth-user-ans').value);
+      let correct = [pythProb.a, pythProb.b, pythProb.c][pythProb.miss];
+      let fb = document.getElementById('pyth-feedback');
+      fb.style.display = 'block';
+      if (ans === correct) {
+        fb.className = 'feedback win'; fb.textContent = `✅ Correct! The missing side = ${correct}cm`;
+        S.missions.pythOk = true; S.streak++; addXP(25); confetti(); updateHUD();
+      } else {
+        let hint = pythProb.miss === 2 ? `√(${pythProb.a}²+${pythProb.b}²)` : pythProb.miss === 0 ? `√(${pythProb.c}²-${pythProb.b}²)` : `√(${pythProb.c}²-${pythProb.a}²)`;
+        fb.className = 'feedback loss'; fb.textContent = `❌ Hint: ${hint} = ${correct}`;
+        S.streak = 0; updateHUD();
+      }
+    }
+    newPythChallenge();
+
+    // ===== QUIZ =====
+    const questions = [
+      { q: "What is the sum of all angles in a triangle?", opts: ["90°", "180°", "270°", "360°"], ans: 1, exp: "Angle sum property: ∠A + ∠B + ∠C = 180° always!" },
+      { q: "A triangle with all sides equal is called:", opts: ["Scalene", "Isosceles", "Equilateral", "Right-angled"], ans: 2, exp: "Equilateral: all 3 sides equal, each angle = 60°" },
+      { q: "Two angles of a triangle are 45° and 85°. Find the third angle.", opts: ["30°", "50°", "60°", "45°"], ans: 1, exp: "180 - 45 - 85 = 50°" },
+      { q: "In a right triangle, if a=5cm and b=12cm, hypotenuse c=?", opts: ["13cm", "15cm", "14cm", "17cm"], ans: 0, exp: "c² = 5²+12² = 25+144 = 169 → c=13cm" },
+      { q: "A triangle with one angle greater than 90° is called:", opts: ["Acute", "Right", "Obtuse", "Reflex"], ans: 2, exp: "Obtuse-angled triangle has one angle > 90°" },
+      { q: "Which set of angles CAN form a triangle?", opts: ["90°,90°,10°", "70°,60°,50°", "100°,90°,20°", "80°,80°,30°"], ans: 1, exp: "70+60+50=180° ✓. Others don't add up to 180°" },
+      { q: "In an isosceles triangle, which angles are equal?", opts: ["All three", "The two base angles", "The apex and base", "None"], ans: 1, exp: "In isosceles, the two base angles (opposite equal sides) are equal" },
+      { q: "An exterior angle of a triangle equals:", opts: ["180° minus the interior", "The adjacent interior angle", "Sum of two non-adjacent interior angles", "90°"], ans: 2, exp: "Exterior angle property: exterior ∠ = sum of two non-adjacent interior angles" },
+    ];
+    let qIdx = 0, qScore = 0;
+    function loadQ(i) {
+      let q = questions[i];
+      document.getElementById('quiz-q').textContent = q.q;
+      document.getElementById('qn').textContent = i + 1;
+      document.getElementById('q-progress').style.width = ((i + 1) / questions.length * 100) + '%';
+      let d = document.getElementById('quiz-opts'); d.innerHTML = '';
+      q.opts.forEach((o, j) => { d.innerHTML += `<div class="opt" onclick="selectOpt(${j})">${o}</div>`; });
+      document.getElementById('qfeedback').style.display = 'none';
+      document.getElementById('qnext').style.display = 'none';
+      document.getElementById('qrestart').style.display = 'none';
+      S.quizAnswered = false;
+    }
+    function selectOpt(j) {
+      if (S.quizAnswered) return; S.quizAnswered = true;
+      let q = questions[qIdx];
+      document.querySelectorAll('.opt')[q.ans].classList.add('correct');
+      let fb = document.getElementById('qfeedback'); fb.style.display = 'block';
+      if (j === q.ans) {
+        document.querySelectorAll('.opt')[j].classList.add('correct');
+        fb.className = 'feedback win'; fb.textContent = '✅ ' + q.exp;
+        qScore += 20; S.streak++; addXP(20);
+      } else {
+        document.querySelectorAll('.opt')[j].classList.add('wrong');
+        fb.className = 'feedback loss'; fb.textContent = '❌ ' + q.exp;
+        S.streak = 0;
+      }
+      document.getElementById('q-score-display').textContent = 'Score: ' + qScore;
+      updateHUD();
+      if (qIdx < questions.length - 1) document.getElementById('qnext').style.display = 'inline-flex';
+      else finalQ();
+    }
+    function finalQ() {
+      let pct = Math.round(qScore / (questions.length * 20) * 100);
+      if (pct >= 100) { confetti(); S.missions.perfect = true; S.stars++; }
+      if (qScore >= 100) S.missions.quiz5 = true;
+      let fb = document.getElementById('qfeedback');
+      fb.className = 'feedback win';
+      fb.textContent = `🏆 Done! ${qScore}/${questions.length * 20} (${pct}%) ${pct >= 80 ? '⭐ Excellent!' : pct >= 50 ? '👍 Good!' : '💪 Keep going!'}`;
+      document.getElementById('qrestart').style.display = 'inline-flex';
+      updateHUD();
+    }
+    function nextQ() { qIdx++; loadQ(qIdx); }
+    function restartQuiz() { qIdx = 0; qScore = 0; document.getElementById('q-score-display').textContent = 'Score: 0'; loadQ(0); }
+    loadQ(0);
+
+    // ===== MISSIONS =====
+    const mDefs = [
+      { key: 'learnTypes', icon: '🔺', text: 'Explore all 6 triangle types in Learn' },
+      { key: 'angleChallenge', icon: '🧮', text: 'Use an Angle Challenge preset' },
+      { key: 'missingAngle', icon: '🔍', text: 'Find a missing angle correctly' },
+      { key: 'classifyOk', icon: '🏷️', text: 'Classify a triangle correctly' },
+      { key: 'pythOk', icon: '📐', text: 'Solve a Pythagoras challenge' },
+      { key: 'quiz5', icon: '🎯', text: 'Score 100+ in Quiz' },
+      { key: 'perfect', icon: '💎', text: 'Achieve perfect quiz score' },
+    ];
+    function updateMissions() {
+      let done = Object.values(S.missions).filter(Boolean).length, total = mDefs.length;
+      document.getElementById('overall-prog').style.width = (done / total * 100) + '%';
+      document.getElementById('overall-label').textContent = `${done}/${total} missions complete`;
+      document.getElementById('missions-list').innerHTML = mDefs.map(m =>
+        `<div class="mission-item"><span style="font-size:20px">${m.icon}</span><span class="mission-text">${m.text}</span><span>${S.missions[m.key] ? '✅' : '⬜'}</span></div>`
+      ).join('');
+    }
+    updateMissions();
+
+    // ===== CONFETTI =====
+    function confetti() {
+      let w = document.getElementById('confetti-wrap'); w.innerHTML = '';
+      const c = ['#00d2ff', '#ff4081', '#ffd600', '#00e676', '#ce93d8'];
+      for (let i = 0; i < 50; i++) {
+        let p = document.createElement('div'); p.className = 'confetti-piece';
+        p.style.cssText = `left:${Math.random() * 100}%;background:${c[i % c.length]};animation-delay:${Math.random() * 0.5}s;animation-duration:${1 + Math.random()}s`;
+        w.appendChild(p);
+      }
+      setTimeout(() => w.innerHTML = '', 3000);
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: Ratios & Proportions | Shaheen Digital Academy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg: #0f0c29;
+      --card: #1a1640;
+      --accent1: #f7971e;
+      --accent2: #ffd200;
+      --accent3: #ff6b6b;
+      --accent4: #4ecdc4;
+      --accent5: #a29bfe;
+      --text: #fff;
+      --green: #00b894;
+      --red: #d63031;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Stars background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, #1a0533 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, #0d2555 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, #0c2340 0%, transparent 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .header {
+      text-align: center;
+      padding: 24px 20px 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .academy-tag {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--accent5);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(28px, 5vw, 52px);
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hud-box {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px 20px;
+      text-align: center;
+      min-width: 90px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hud-label {
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hud-val {
+      font-family: 'Fredoka One', cursive;
+      font-size: 26px;
+      color: var(--accent2);
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      color: #ccc;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #000;
+      border-color: transparent;
+    }
+
+    .section {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 22px;
+      color: var(--accent2);
+      margin-bottom: 12px;
+    }
+
+    /* LEARN SECTION */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .concept-tile {
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concept-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .concept-tile .icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .concept-tile h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 16px;
+    }
+
+    .concept-tile p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .ct1 {
+      background: linear-gradient(135deg, #e040fb, #7c4dff);
+    }
+
+    .ct2 {
+      background: linear-gradient(135deg, #f7971e, #f44336);
+    }
+
+    .ct3 {
+      background: linear-gradient(135deg, #00b894, #00cec9);
+    }
+
+    .ct4 {
+      background: linear-gradient(135deg, #0984e3, #a29bfe);
+    }
+
+    /* Visual ratio bar */
+    .ratio-visual {
+      margin: 16px 0;
+    }
+
+    .ratio-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .ratio-label {
+      font-weight: 700;
+      font-size: 14px;
+      min-width: 60px;
+    }
+
+    .ratio-bar {
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #000;
+      transition: width 0.6s ease;
+    }
+
+    .bar-a {
+      background: var(--accent1);
+    }
+
+    .bar-b {
+      background: var(--accent4);
+    }
+
+    /* RECIPE game */
+    .recipe-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media(max-width:600px) {
+      .recipe-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .recipe-panel {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .recipe-panel h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 18px;
+      color: var(--accent4);
+      margin-bottom: 12px;
+    }
+
+    .ing-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ing-icon {
+      font-size: 22px;
+    }
+
+    .ing-name {
+      flex: 1;
+      font-size: 14px;
+    }
+
+    .ing-val {
+      font-family: 'Fredoka One', cursive;
+      font-size: 20px;
+      color: var(--accent2);
+      min-width: 30px;
+    }
+
+    input[type=number],
+    input[type=text] {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      padding: 8px 12px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus {
+      border-color: var(--accent2);
+    }
+
+    .scale-input {
+      width: 80px !important;
+      text-align: center;
+    }
+
+    /* BUTTONS */
+    .btn {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      border: none;
+      border-radius: 14px;
+      color: #000;
+      font-family: 'Fredoka One', cursive;
+      font-size: 18px;
+      padding: 12px 28px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(247, 151, 30, 0.4);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--accent4), #0984e3);
+    }
+
+    .btn-teal:hover {
+      box-shadow: 0 8px 20px rgba(78, 205, 196, 0.4);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, var(--accent5), #e040fb);
+    }
+
+    .btn-sm {
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 10px;
+    }
+
+    /* MCQ */
+    .mcq-q {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media(max-width:500px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt {
+      background: rgba(255, 255, 255, 0.07);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .opt:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--accent5);
+    }
+
+    .opt.correct {
+      background: rgba(0, 184, 148, 0.25);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .opt.wrong {
+      background: rgba(214, 48, 49, 0.25);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .feedback {
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    .feedback.win {
+      background: rgba(0, 184, 148, 0.2);
+      color: var(--green);
+    }
+
+    .feedback.loss {
+      background: rgba(214, 48, 49, 0.2);
+      color: var(--red);
+    }
+
+    /* PROGRESS */
+    .progress-bar {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      height: 8px;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 8px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      transition: width 0.5s ease;
+    }
+
+    /* MISSION tracker */
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .mission-icon {
+      font-size: 22px;
+    }
+
+    .mission-text {
+      flex: 1;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .mission-status {
+      font-size: 18px;
+    }
+
+    /* Proportion balance visual */
+    .balance-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 16px 0;
+    }
+
+    .beam {
+      width: 280px;
+      height: 8px;
+      border-radius: 4px;
+      position: relative;
+      transition: transform 0.5s ease;
+    }
+
+    .beam.balanced {
+      background: var(--green);
+      transform: rotate(0deg);
+    }
+
+    .beam.left-heavy {
+      background: var(--accent3);
+      transform: rotate(-10deg);
+    }
+
+    .beam.right-heavy {
+      background: var(--accent3);
+      transform: rotate(10deg);
+    }
+
+    .beam-support {
+      width: 4px;
+      height: 40px;
+      background: #888;
+      margin: 0 auto;
+    }
+
+    .pans {
+      display: flex;
+      justify-content: space-between;
+      width: 300px;
+    }
+
+    .pan {
+      width: 80px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 18px;
+    }
+
+    .pan span {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Confetti */
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall 1.5s ease forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-gold {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #000;
+    }
+
+    .badge-blue {
+      background: linear-gradient(135deg, #0984e3, #a29bfe);
+      color: #fff;
+    }
+
+    .tip-box {
+      background: rgba(162, 155, 254, 0.1);
+      border-left: 4px solid var(--accent5);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      color: #ddd;
+      line-height: 1.5;
+    }
+
+    .tip-box strong {
+      color: var(--accent5);
+    }
+
+    .animate-in {
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .pulse {
+      animation: pulse 1s ease infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="academy-tag">🦅 Shaheen Digital Academy · Class 7 CBSE Maths</div>
+    <h1>⚖️ Ratios & Proportions</h1>
+    <div class="subtitle">Chapter 5 · Compare, Scale, and Balance!</div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-box">
+      <div class="hud-label">XP</div>
+      <div class="hud-val" id="xp">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Level</div>
+      <div class="hud-val" id="level">1</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Streak 🔥</div>
+      <div class="hud-val" id="streak">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Stars ⭐</div>
+      <div class="hud-val" id="stars">0</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('learn')">📚 Learn</button>
+    <button class="tab-btn" onclick="showTab('recipe')">🍳 Recipe Lab</button>
+    <button class="tab-btn" onclick="showTab('balance')">⚖️ Balance Quest</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz Battle</button>
+    <button class="tab-btn" onclick="showTab('missions')">🏆 Missions</button>
+  </div>
+
+  <!-- ===== LEARN ===== -->
+  <div class="section active" id="tab-learn">
+    <div class="card animate-in">
+      <h2>🎓 What is a Ratio?</h2>
+      <p style="color:#ccc;line-height:1.6;margin-bottom:12px">A <strong style="color:var(--accent2)">ratio</strong>
+        compares two quantities of the <em>same type</em>. If there are 3 apples and 5 oranges, the ratio of apples to
+        oranges is <strong style="color:var(--accent1)">3 : 5</strong>.</p>
+
+      <div class="ratio-visual">
+        <div style="font-size:14px;color:#aaa;margin-bottom:8px">🍎 Apples vs 🍊 Oranges in a basket</div>
+        <div class="ratio-bar-wrap">
+          <span class="ratio-label">🍎 Apples</span>
+          <div class="ratio-bar bar-a" id="barA" style="width:150px">3 parts</div>
+        </div>
+        <div class="ratio-bar-wrap">
+          <span class="ratio-label">🍊 Oranges</span>
+          <div class="ratio-bar bar-b" id="barB" style="width:250px">5 parts</div>
+        </div>
+        <div style="margin-top:8px;font-size:13px;color:#aaa">Ratio = <strong style="color:var(--accent2)">3 :
+            5</strong> · Simplified means for every 3 apples there are 5 oranges</div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+        <div>
+          <label style="font-size:13px;color:#aaa">Apples:</label>
+          <input type="number" id="ra" value="3" min="1" max="20" style="width:70px;margin-left:8px"
+            oninput="updateRatioVis()">
+        </div>
+        <div>
+          <label style="font-size:13px;color:#aaa">Oranges:</label>
+          <input type="number" id="rb" value="5" min="1" max="20" style="width:70px;margin-left:8px"
+            oninput="updateRatioVis()">
+        </div>
+      </div>
+      <div id="ratio-result" style="margin-top:12px;font-size:16px;font-weight:700;color:var(--accent4)"></div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-tile ct1" onclick="showConcept('simplify')">
+        <div class="icon">✂️</div>
+        <h3>Simplifying Ratios</h3>
+        <p>Divide both by HCF to get the simplest form.</p>
+      </div>
+      <div class="concept-tile ct2" onclick="showConcept('proportion')">
+        <div class="icon">⚖️</div>
+        <h3>Proportion</h3>
+        <p>When two ratios are equal: a:b = c:d</p>
+      </div>
+      <div class="concept-tile ct3" onclick="showConcept('unitary')">
+        <div class="icon">1️⃣</div>
+        <h3>Unitary Method</h3>
+        <p>Find value of 1 unit first, then scale up.</p>
+      </div>
+      <div class="concept-tile ct4" onclick="showConcept('direct')">
+        <div class="icon">📈</div>
+        <h3>Direct Proportion</h3>
+        <p>As one increases, the other increases too.</p>
+      </div>
+    </div>
+
+    <div class="card animate-in" id="concept-detail" style="display:none">
+      <h2 id="cd-title"></h2>
+      <div id="cd-body"></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 NCERT Key Fact:</strong> Ratio has no units. 3:5 is the same as 6:10 (both simplify to 3:5). Always
+      simplify by dividing both terms by their HCF!
+    </div>
+  </div>
+
+  <!-- ===== RECIPE LAB ===== -->
+  <div class="section" id="tab-recipe">
+    <div class="card animate-in">
+      <h2>🍳 Recipe Lab — Scale Up!</h2>
+      <p style="color:#ccc;font-size:14px;margin-bottom:16px">A recipe uses ratios! Scale the recipe from <strong
+          id="base-serves" style="color:var(--accent2)">2</strong> servings to <strong id="target-serves"
+          style="color:var(--accent4)">? </strong> servings.</p>
+
+      <div class="recipe-box">
+        <div class="recipe-panel">
+          <h3>📋 Original Recipe (2 servings)</h3>
+          <div id="orig-ings"></div>
+        </div>
+        <div class="recipe-panel">
+          <h3>🎯 Scale to: <input type="number" id="scale-to" class="scale-input" value="6" min="1" max="20"
+              oninput="updateRecipe()"> servings</h3>
+          <div id="scaled-ings"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" onclick="checkRecipe()">✅ Check My Math!</button>
+        <button class="btn btn-teal" onclick="newRecipe()">🔀 New Recipe</button>
+      </div>
+      <div id="recipe-feedback" class="feedback" style="display:none"></div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 Tip:</strong> Multiply each ingredient by (target ÷ original). This is direct proportion!
+    </div>
+  </div>
+
+  <!-- ===== BALANCE QUEST ===== -->
+  <div class="section" id="tab-balance">
+    <div class="card animate-in">
+      <h2>⚖️ Proportion Balance Quest</h2>
+      <p style="color:#ccc;font-size:14px;margin-bottom:16px">Find the missing value to make the two ratios equal
+        (proportion)!</p>
+
+      <div class="balance-visual">
+        <div class="pans">
+          <div class="pan"><span>Left</span><span id="pan-left" style="font-size:22px">3:4</span></div>
+          <div class="pan"><span>Right</span><span id="pan-right" style="font-size:22px">?:8</span></div>
+        </div>
+        <div class="beam-support"></div>
+        <div class="beam" id="balance-beam">⚖️ Balance Me!</div>
+      </div>
+
+      <div style="text-align:center;margin:16px 0">
+        <div style="font-size:24px;font-weight:800;color:#fff;margin-bottom:12px" id="proportion-q"></div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px">
+          <span style="font-size:20px;color:var(--accent4)" id="prop-left-display"></span>
+          <span style="font-size:20px">=</span>
+          <span style="font-size:20px;color:var(--accent1)" id="prop-right-display"></span>
+          <span style="font-size:20px">→ ? =</span>
+          <input type="number" id="prop-ans" style="width:80px;text-align:center;font-size:20px" placeholder="?">
+        </div>
+      </div>
+
+      <div style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" onclick="checkProportion()">⚖️ Balance It!</button>
+        <button class="btn btn-teal" onclick="newProportion()">🔀 New Problem</button>
+        <button class="btn btn-purple btn-sm" onclick="showHint()">💡 Hint</button>
+      </div>
+      <div id="prop-feedback" class="feedback" style="display:none"></div>
+      <div id="prop-hint" style="display:none" class="tip-box"></div>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <div class="section" id="tab-quiz">
+    <div class="card animate-in">
+      <h2>🎯 Quiz Battle — Ratios</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <span style="font-size:14px;color:#aaa">Question <span id="q-num">1</span> of 8</span>
+        <span class="badge badge-gold" id="q-score-badge">Score: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="q-progress" style="width:12.5%"></div>
+      </div>
+      <div class="mcq-q" id="quiz-q">Loading...</div>
+      <div class="options-grid" id="quiz-opts"></div>
+      <div id="quiz-feedback" class="feedback" style="display:none"></div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn" id="next-btn" onclick="nextQ()" style="display:none">Next Question ➡️</button>
+        <button class="btn btn-teal" id="restart-btn" onclick="restartQuiz()" style="display:none">🔄 Play
+          Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MISSIONS ===== -->
+  <div class="section" id="tab-missions">
+    <div class="card animate-in">
+      <h2>🏆 Mission Control</h2>
+      <div id="missions-list"></div>
+      <div style="margin-top:20px;text-align:center">
+        <div style="font-size:14px;color:#aaa;margin-bottom:8px">Overall Progress</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="overall-progress" style="width:0%"></div>
+        </div>
+        <div style="font-size:13px;color:var(--accent2);margin-top:6px" id="overall-label">Complete missions to level
+          up!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti-wrap" id="confetti-wrap"></div>
+
+  <script>
+    // ===== STATE =====
+    let state = {
+      xp: 0, level: 1, streak: 0, stars: 0,
+      quizScore: 0, quizIdx: 0, quizAnswered: false,
+      missions: {
+        learnRatio: false, learnProp: false,
+        recipeRight: false, balanceRight: false,
+        quiz5: false, quiz8: false, perfectQuiz: false
+      }
+    };
+
+    // ===== HUD =====
+    function updateHUD() {
+      document.getElementById('xp').textContent = state.xp;
+      document.getElementById('level').textContent = state.level;
+      document.getElementById('streak').textContent = state.streak;
+      document.getElementById('stars').textContent = state.stars;
+      if (state.xp >= state.level * 100) { state.level++; confetti(); }
+      updateMissions();
+    }
+    function addXP(n) { state.xp += n; updateHUD(); }
+    function addStar() { state.stars++; updateHUD(); }
+
+    // ===== TABS =====
+    function showTab(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // ===== LEARN =====
+    function updateRatioVis() {
+      let a = parseInt(document.getElementById('ra').value) || 1;
+      let b = parseInt(document.getElementById('rb').value) || 1;
+      let total = a + b; let base = 400;
+      document.getElementById('barA').style.width = (a / total * base) + 'px';
+      document.getElementById('barA').textContent = a + ' parts';
+      document.getElementById('barB').style.width = (b / total * base) + 'px';
+      document.getElementById('barB').textContent = b + ' parts';
+      let g = gcd(a, b);
+      document.getElementById('ratio-result').textContent =
+        `Ratio = ${a}:${b} → Simplified = ${a / g}:${b / g}`;
+    }
+
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+    updateRatioVis();
+
+    const concepts = {
+      simplify: {
+        title: '✂️ Simplifying Ratios',
+        body: `<p style="color:#ccc;line-height:1.6;margin-bottom:12px">To simplify a ratio, find the <strong style="color:var(--accent2)">HCF</strong> (Highest Common Factor) of both numbers and divide.</p>
+    <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px;font-size:15px">
+    <strong style="color:var(--accent1)">Example:</strong> Simplify 24 : 36<br><br>
+    HCF(24,36) = 12<br>
+    24 ÷ 12 = 2<br>
+    36 ÷ 12 = 3<br>
+    <strong style="color:var(--green)">Simplest form = 2 : 3 ✅</strong>
+    </div>`
+      },
+      proportion: {
+        title: '⚖️ Proportion',
+        body: `<p style="color:#ccc;line-height:1.6;margin-bottom:12px">Two ratios form a <strong style="color:var(--accent2)">proportion</strong> when they are equal: a : b = c : d</p>
+    <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px;font-size:15px">
+    <strong style="color:var(--accent1)">Cross Multiplication Rule:</strong><br><br>
+    If a:b = c:d, then <strong style="color:var(--green)">a × d = b × c</strong><br><br>
+    Example: 2:3 = 8:12 → 2×12 = 24, 3×8 = 24 ✅
+    </div>`
+      },
+      unitary: {
+        title: '1️⃣ Unitary Method',
+        body: `<p style="color:#ccc;line-height:1.6;margin-bottom:12px">Find the value for <strong style="color:var(--accent2)">1 unit</strong>, then multiply.</p>
+    <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px;font-size:15px">
+    <strong style="color:var(--accent1)">Example:</strong> 5 pens cost ₹35. Find cost of 8 pens.<br><br>
+    1 pen = 35 ÷ 5 = <strong style="color:var(--accent4)">₹7</strong><br>
+    8 pens = 7 × 8 = <strong style="color:var(--green)">₹56 ✅</strong>
+    </div>`
+      },
+      direct: {
+        title: '📈 Direct Proportion',
+        body: `<p style="color:#ccc;line-height:1.6;margin-bottom:12px">In <strong style="color:var(--accent2)">direct proportion</strong>: when one quantity doubles, the other doubles too!</p>
+    <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px;font-size:15px">
+    <strong style="color:var(--accent1)">Symbol:</strong> x ∝ y (x is proportional to y)<br><br>
+    x/y = constant (k)<br><br>
+    Example: Speed × Time = Distance. If time doubles (speed constant), distance doubles!
+    </div>`
+      }
+    };
+
+    function showConcept(id) {
+      let c = concepts[id];
+      document.getElementById('cd-title').textContent = c.title;
+      document.getElementById('cd-body').innerHTML = c.body;
+      document.getElementById('concept-detail').style.display = 'block';
+      document.getElementById('concept-detail').scrollIntoView({ behavior: 'smooth' });
+      if (id === 'simplify' || id === 'proportion') { state.missions.learnRatio = true; state.missions.learnProp = true; }
+      addXP(10); updateHUD();
+    }
+
+    // ===== RECIPE LAB =====
+    const recipes = [
+      { name: 'Pancakes 🥞', ings: [{ i: '🥛', n: 'Milk (ml)', v: 200 }, { i: '🌾', n: 'Flour (g)', v: 150 }, { i: '🥚', n: 'Eggs', v: 2 }, { i: '🍯', n: 'Sugar (tsp)', v: 3 }] },
+      { name: 'Lemonade 🍋', ings: [{ i: '🍋', n: 'Lemons', v: 4 }, { i: '💧', n: 'Water (ml)', v: 500 }, { i: '🍚', n: 'Sugar (g)', v: 80 }, { i: '🧂', n: 'Salt (pinch)', v: 1 }] },
+      { name: 'Halwa 🍮', ings: [{ i: '🌾', n: 'Semolina (g)', v: 100 }, { i: '🧈', n: 'Ghee (tbsp)', v: 4 }, { i: '🍚', n: 'Sugar (g)', v: 120 }, { i: '💧', n: 'Water (ml)', v: 300 }] }
+    ];
+    let curRecipe = null;
+    const baseServes = 2;
+    let userScaledInputs = [];
+
+    function newRecipe() {
+      curRecipe = recipes[Math.floor(Math.random() * recipes.length)];
+      document.getElementById('base-serves').textContent = baseServes;
+      let origDiv = document.getElementById('orig-ings');
+      origDiv.innerHTML = '';
+      curRecipe.ings.forEach(ing => {
+        origDiv.innerHTML += `<div class="ing-row"><span class="ing-icon">${ing.i}</span><span class="ing-name">${ing.n}</span><span class="ing-val">${ing.v}</span></div>`;
+      });
+      updateRecipe();
+      document.getElementById('recipe-feedback').style.display = 'none';
+    }
+
+    function updateRecipe() {
+      if (!curRecipe) return;
+      let target = parseInt(document.getElementById('scale-to').value) || 1;
+      let scaledDiv = document.getElementById('scaled-ings');
+      scaledDiv.innerHTML = '';
+      curRecipe.ings.forEach((ing, i) => {
+        let expected = (ing.v * target / baseServes);
+        scaledDiv.innerHTML += `<div class="ing-row"><span class="ing-icon">${ing.i}</span><span class="ing-name">${ing.n}</span><input type="number" id="scaled-${i}" placeholder="${expected}" style="width:90px" step="0.1"></div>`;
+      });
+    }
+
+    function checkRecipe() {
+      if (!curRecipe) return;
+      let target = parseInt(document.getElementById('scale-to').value) || 1;
+      let allCorrect = true;
+      curRecipe.ings.forEach((ing, i) => {
+        let expected = ing.v * target / baseServes;
+        let val = parseFloat(document.getElementById('scaled-' + i).value);
+        if (Math.abs(val - expected) > 0.1) { allCorrect = false; }
+      });
+      let fb = document.getElementById('recipe-feedback');
+      fb.style.display = 'block';
+      if (allCorrect) {
+        fb.className = 'feedback win'; fb.textContent = '🎉 Perfect! You scaled the recipe correctly!';
+        state.missions.recipeRight = true; addXP(30); addStar(); confetti();
+      } else {
+        fb.className = 'feedback loss';
+        let hint = `💡 Hint: Multiply each value by ${target}/${baseServes} = ${(target / baseServes).toFixed(2)}`;
+        fb.textContent = '❌ Not quite! ' + hint;
+        state.streak = 0;
+      }
+      updateHUD();
+    }
+    newRecipe();
+
+    // ===== BALANCE QUEST =====
+    let propProblem = null;
+
+    function newProportion() {
+      let a = Math.floor(Math.random() * 9) + 2;
+      let b = Math.floor(Math.random() * 9) + 2;
+      let mult = Math.floor(Math.random() * 4) + 2;
+      let c = a * mult;
+      let d = b * mult;
+      let missingPos = Math.random() < 0.5 ? 'c' : 'd';
+      propProblem = { a, b, c, d, missingPos };
+
+      let beam = document.getElementById('balance-beam');
+      beam.className = 'beam';
+      document.getElementById('prop-feedback').style.display = 'none';
+      document.getElementById('prop-hint').style.display = 'none';
+      document.getElementById('prop-ans').value = '';
+
+      if (missingPos === 'c') {
+        document.getElementById('pan-left').textContent = `${a}:${b}`;
+        document.getElementById('pan-right').textContent = `?:${d}`;
+        document.getElementById('prop-left-display').textContent = `${a} : ${b}`;
+        document.getElementById('prop-right-display').textContent = `? : ${d}`;
+        document.getElementById('proportion-q').textContent = `Find ? in: ${a}/${b} = ?/${d}`;
+      } else {
+        document.getElementById('pan-left').textContent = `${a}:${b}`;
+        document.getElementById('pan-right').textContent = `${c}:?`;
+        document.getElementById('prop-left-display').textContent = `${a} : ${b}`;
+        document.getElementById('prop-right-display').textContent = `${c} : ?`;
+        document.getElementById('proportion-q').textContent = `Find ? in: ${a}/${b} = ${c}/?`;
+      }
+    }
+
+    function checkProportion() {
+      if (!propProblem) return;
+      let ans = parseFloat(document.getElementById('prop-ans').value);
+      let correct = propProblem.missingPos === 'c' ? propProblem.c : propProblem.d;
+      let fb = document.getElementById('prop-feedback');
+      fb.style.display = 'block';
+      let beam = document.getElementById('balance-beam');
+      if (Math.abs(ans - correct) < 0.01) {
+        fb.className = 'feedback win'; fb.textContent = `⚖️ Balanced! The answer is ${correct}!`;
+        beam.className = 'beam balanced';
+        state.missions.balanceRight = true; addXP(25); addStar();
+        state.streak++; updateHUD(); confetti();
+      } else {
+        fb.className = 'feedback loss'; fb.textContent = `❌ Not balanced! Try again. (Cross-multiply to check)`;
+        beam.className = 'beam ' + (propProblem.missingPos === 'c' ? 'left-heavy' : 'right-heavy');
+        state.streak = 0; updateHUD();
+      }
+    }
+
+    function showHint() {
+      if (!propProblem) return;
+      let { a, b, c, d, missingPos } = propProblem;
+      let h = document.getElementById('prop-hint');
+      h.style.display = 'block';
+      if (missingPos === 'c') {
+        h.innerHTML = `<strong>💡 Hint:</strong> Cross multiply: ${a} × ${d} = ${b} × ?<br>? = (${a} × ${d}) ÷ ${b} = ${a * d} ÷ ${b} = <strong style="color:var(--accent2)">${c}</strong>`;
+      } else {
+        h.innerHTML = `<strong>💡 Hint:</strong> Cross multiply: ${a} × ? = ${b} × ${c}<br>? = (${b} × ${c}) ÷ ${a} = ${b * c} ÷ ${a} = <strong style="color:var(--accent2)">${d}</strong>`;
+      }
+    }
+    newProportion();
+
+    // ===== QUIZ =====
+    const questions = [
+      { q: "Simplify the ratio 24 : 36", opts: ["2:3", "4:6", "3:4", "6:9"], ans: 0, exp: "HCF(24,36)=12 → 24÷12:36÷12 = 2:3" },
+      { q: "In a class of 40 students, 24 are girls. What is the ratio of boys to girls?", opts: ["2:3", "3:2", "2:5", "16:24"], ans: 1, exp: "Boys=16, Girls=24 → 16:24 = 2:3 → Boys:Girls = 2:3... wait boys to girls = 16:24 = 2:3" },
+      { q: "If 5 notebooks cost ₹60, how much do 8 notebooks cost?", opts: ["₹90", "₹96", "₹80", "₹100"], ans: 1, exp: "1 notebook = ₹12. 8×12 = ₹96" },
+      { q: "Are 2:3 and 8:12 in proportion?", opts: ["Yes", "No", "Can't tell", "Only if equal"], ans: 0, exp: "2×12=24, 3×8=24. Cross products equal → Yes, they are in proportion!" },
+      { q: "Find the missing value: 4 : 7 = 12 : ?", opts: ["18", "21", "14", "28"], ans: 1, exp: "4/7 = 12/? → ?= 12×7÷4 = 21" },
+      { q: "A map scale is 1:50000. If two cities are 4 cm apart on the map, what is the actual distance?", opts: ["200 km", "2 km", "20 km", "0.2 km"], ans: 1, exp: "4 cm × 50000 = 200000 cm = 2 km" },
+      { q: "If x and y are in direct proportion and x=6 when y=18, find y when x=9.", opts: ["24", "27", "30", "21"], ans: 1, exp: "Ratio x/y = 6/18 = 1/3. So y = 3x. When x=9, y=27" },
+      { q: "Divide ₹180 between A and B in ratio 2:7.", opts: ["A=₹40, B=₹140", "A=₹36, B=₹144", "A=₹45, B=₹135", "A=₹30, B=₹150"], ans: 0, exp: "Total parts=9. A=2/9×180=₹40, B=7/9×180=₹140" },
+    ];
+
+    let qIdx = 0, qScore = 0;
+
+    function loadQ(i) {
+      let q = questions[i];
+      document.getElementById('quiz-q').textContent = q.q;
+      document.getElementById('q-num').textContent = i + 1;
+      document.getElementById('q-progress').style.width = ((i + 1) / questions.length * 100) + '%';
+      let optsDiv = document.getElementById('quiz-opts');
+      optsDiv.innerHTML = '';
+      q.opts.forEach((opt, j) => {
+        optsDiv.innerHTML += `<div class="opt" onclick="selectOpt(${j})">${opt}</div>`;
+      });
+      document.getElementById('quiz-feedback').style.display = 'none';
+      document.getElementById('next-btn').style.display = 'none';
+      document.getElementById('restart-btn').style.display = 'none';
+      state.quizAnswered = false;
+    }
+
+    function selectOpt(j) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      let q = questions[qIdx];
+      let opts = document.querySelectorAll('.opt');
+      opts[q.ans].classList.add('correct');
+      let fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      if (j === q.ans) {
+        opts[j].classList.add('correct');
+        fb.className = 'feedback win'; fb.textContent = '🎉 Correct! +20 XP — ' + q.exp;
+        qScore += 20; state.streak++; addXP(20);
+        if (qIdx === 7) { addStar(); }
+      } else {
+        opts[j].classList.add('wrong');
+        fb.className = 'feedback loss'; fb.textContent = '❌ ' + q.exp;
+        state.streak = 0;
+      }
+      document.getElementById('q-score-badge').textContent = 'Score: ' + qScore;
+      updateHUD();
+      if (qIdx < questions.length - 1) {
+        document.getElementById('next-btn').style.display = 'inline-flex';
+      } else {
+        showFinalScore();
+      }
+    }
+
+    function nextQ() {
+      qIdx++;
+      loadQ(qIdx);
+    }
+
+    function showFinalScore() {
+      let fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      let pct = Math.round(qScore / (questions.length * 20) * 100);
+      if (pct >= 100) { confetti(); state.missions.perfectQuiz = true; addStar(); }
+      if (qScore >= 100) state.missions.quiz5 = true;
+      if (qScore >= 160) state.missions.quiz8 = true;
+      fb.className = 'feedback win';
+      fb.innerHTML = `🏆 Quiz Complete! Score: ${qScore}/${questions.length * 20} (${pct}%) <br>${pct >= 80 ? '⭐ Excellent work!' : pct >= 60 ? '👍 Good job!' : '💪 Keep practising!'}`;
+      document.getElementById('restart-btn').style.display = 'inline-flex';
+      updateHUD();
+    }
+
+    function restartQuiz() {
+      qIdx = 0; qScore = 0;
+      document.getElementById('q-score-badge').textContent = 'Score: 0';
+      loadQ(0);
+    }
+    loadQ(0);
+
+    // ===== MISSIONS =====
+    const missionDefs = [
+      { key: 'learnRatio', icon: '📚', text: 'Read the Simplifying Ratios concept' },
+      { key: 'learnProp', icon: '⚖️', text: 'Explore the Proportion concept' },
+      { key: 'recipeRight', icon: '🍳', text: 'Scale a recipe correctly in Recipe Lab' },
+      { key: 'balanceRight', icon: '⚖️', text: 'Solve a Balance Quest problem' },
+      { key: 'quiz5', icon: '🎯', text: 'Score 100+ in Quiz Battle' },
+      { key: 'quiz8', icon: '🌟', text: 'Score 160+ in Quiz Battle' },
+      { key: 'perfectQuiz', icon: '💎', text: 'Get a Perfect Score in Quiz!' },
+    ];
+
+    function updateMissions() {
+      let done = Object.values(state.missions).filter(Boolean).length;
+      let total = missionDefs.length;
+      document.getElementById('overall-progress').style.width = (done / total * 100) + '%';
+      document.getElementById('overall-label').textContent = `${done}/${total} missions complete`;
+
+      let html = '';
+      missionDefs.forEach(m => {
+        let done = state.missions[m.key];
+        html += `<div class="mission-item">
+      <span class="mission-icon">${m.icon}</span>
+      <span class="mission-text">${m.text}</span>
+      <span class="mission-status">${done ? '✅' : '⬜'}</span>
+    </div>`;
+      });
+      document.getElementById('missions-list').innerHTML = html;
+    }
+    updateMissions();
+
+    // ===== CONFETTI =====
+    function confetti() {
+      let wrap = document.getElementById('confetti-wrap');
+      wrap.innerHTML = '';
+      const colors = ['#f7971e', '#ffd200', '#ff6b6b', '#4ecdc4', '#a29bfe', '#00b894'];
+      for (let i = 0; i < 60; i++) {
+        let p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.cssText = `left:${Math.random() * 100}%;top:0;background:${colors[i % colors.length]};animation-delay:${Math.random() * 0.5}s;animation-duration:${1 + Math.random()}s;transform:rotate(${Math.random() * 360}deg)`;
+        wrap.appendChild(p);
+      }
+      setTimeout(() => wrap.innerHTML = '', 3000);
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Galaxy — Large Numbers</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080f;
+      --surface: #0f1220;
+      --panel: #171b2e;
+      --gold: #f5c842;
+      --cyan: #38e8d5;
+      --pink: #f04e8a;
+      --purple: #9b6dff;
+      --text: #e8eaf6;
+      --muted: #8891aa;
+      --border: rgba(255, 255, 255, 0.08);
+      --green: #3ddc84;
+      --orange: #ff7043;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(155, 109, 255, 0.07) 0, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(56, 232, 213, 0.05) 0, transparent 55%);
+      pointer-events: none;
+      z-index: 0
+    }
+
+    canvas#stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 16px 40px
+    }
+
+    /* header */
+    .hdr {
+      text-align: center;
+      padding: 24px 0 8px
+    }
+
+    .hdr h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      background: linear-gradient(130deg, var(--gold) 0%, var(--cyan) 60%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px
+    }
+
+    .hdr p {
+      color: var(--muted);
+      font-size: .9rem;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    /* mode tabs */
+    .modes {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 16px 0;
+      flex-wrap: wrap
+    }
+
+    .mode-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .mode-btn:hover {
+      border-color: rgba(255, 255, 255, .2);
+      color: var(--text)
+    }
+
+    .mode-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245, 200, 66, .1)
+    }
+
+    /* score bar */
+    .scorebar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0
+    }
+
+    .scard {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center
+    }
+
+    .scard-label {
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px
+    }
+
+    .scard-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1
+    }
+
+    /* GAME AREA */
+    .game-area {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .game-area::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple))
+    }
+
+    /* ── MODE: WRITE BIG ── */
+    .writebig-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px
+    }
+
+    .planet-display {
+      font-size: 3rem;
+      margin-bottom: 4px
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      max-width: 500px
+    }
+
+    .number-highlight {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+      margin: 6px 0
+    }
+
+    .big-input {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, .06);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      padding: 14px 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 480px;
+      outline: none;
+      transition: border-color .2s;
+      letter-spacing: 2px
+    }
+
+    .big-input:focus {
+      border-color: var(--cyan)
+    }
+
+    .big-input.correct {
+      border-color: var(--green);
+      background: rgba(61, 220, 132, .08)
+    }
+
+    .big-input.wrong {
+      border-color: var(--pink);
+      background: rgba(240, 78, 138, .08)
+    }
+
+    .hint-text {
+      font-size: .82rem;
+      color: var(--purple);
+      text-align: center;
+      min-height: 20px
+    }
+
+    /* ── MODE: COMPARE ── */
+    .compare-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px
+    }
+
+    .compare-question {
+      font-size: 1rem;
+      color: var(--muted);
+      text-align: center
+    }
+
+    .compare-numbers {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .compare-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(255, 255, 255, .06);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 28px;
+      min-width: 160px;
+      text-align: center
+    }
+
+    .sym-choices {
+      display: flex;
+      gap: 12px
+    }
+
+    .sym-btn {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .sym-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: scale(1.1)
+    }
+
+    .sym-btn.picked-correct {
+      border-color: var(--green);
+      background: rgba(61, 220, 132, .15);
+      color: var(--green)
+    }
+
+    .sym-btn.picked-wrong {
+      border-color: var(--pink);
+      background: rgba(240, 78, 138, .15);
+      color: var(--pink)
+    }
+
+    /* ── MODE: PLACE VALUE ── */
+    .pv-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px
+    }
+
+    .pv-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      text-align: center;
+      color: var(--text)
+    }
+
+    .pv-question {
+      font-size: 1rem;
+      color: var(--muted);
+      text-align: center
+    }
+
+    .pv-choices {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .pv-btn {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .2s;
+      min-width: 110px;
+      text-align: center
+    }
+
+    .pv-btn:hover {
+      border-color: var(--purple);
+      transform: translateY(-2px)
+    }
+
+    .pv-btn.correct {
+      border-color: var(--green);
+      background: rgba(61, 220, 132, .12);
+      color: var(--green)
+    }
+
+    .pv-btn.wrong {
+      border-color: var(--pink);
+      background: rgba(240, 78, 138, .12);
+      color: var(--pink)
+    }
+
+    /* ── MODE: ROUND IT ── */
+    .round-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px
+    }
+
+    .round-q {
+      font-size: 1.05rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7
+    }
+
+    .round-choices {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .round-btn {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .round-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-3px)
+    }
+
+    .round-btn.correct {
+      border-color: var(--green);
+      background: rgba(61, 220, 132, .12);
+      color: var(--green)
+    }
+
+    .round-btn.wrong {
+      border-color: var(--pink);
+      background: rgba(240, 78, 138, .12);
+      color: var(--pink)
+    }
+
+    /* feedback */
+    .feedback {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      min-height: 28px;
+      transition: all .3s
+    }
+
+    .feedback.correct {
+      color: var(--green)
+    }
+
+    .feedback.wrong {
+      color: var(--pink)
+    }
+
+    /* progress */
+    .prog-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 14px
+    }
+
+    .prog-bar {
+      height: 7px;
+      background: rgba(255, 255, 255, .07);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 7px
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      transition: width .5s ease
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted)
+    }
+
+    /* controls */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      border-radius: 50px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, var(--gold), #e09820);
+      color: #07080f;
+      border-color: transparent
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1)
+    }
+
+    .btn-next {
+      background: rgba(56, 232, 213, .15);
+      color: var(--cyan);
+      border-color: rgba(56, 232, 213, .3)
+    }
+
+    .btn-next:hover {
+      background: rgba(56, 232, 213, .25)
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, .05);
+      color: var(--muted);
+      border-color: var(--border)
+    }
+
+    .btn:disabled {
+      opacity: .3;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all .3s;
+      max-width: 280px
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0)
+    }
+
+    .toast.correct {
+      background: rgba(61, 220, 132, .15);
+      border: 1px solid rgba(61, 220, 132, .4);
+      color: var(--green)
+    }
+
+    .toast.wrong {
+      background: rgba(240, 78, 138, .15);
+      border: 1px solid rgba(240, 78, 138, .4);
+      color: var(--pink)
+    }
+
+    /* gameover */
+    .gameover {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 20px
+    }
+
+    .go-score {
+      font-family: 'Syne', sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .go-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px
+    }
+
+    .go-stat {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center
+    }
+
+    .go-stat-l {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted)
+    }
+
+    .go-stat-v {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-top: 4px
+    }
+
+    .go-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.6;
+      max-width: 360px
+    }
+
+    @media(max-width:600px) {
+      .scorebar {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .compare-numbers {
+        flex-direction: column;
+        gap: 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="stars"></canvas>
+  <div class="wrap">
+    <div class="hdr">
+      <h1>Number Galaxy</h1>
+      <p>Chapter 1 · Large Numbers Around Us</p>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn active" data-m="writebig">✍ Write It</button>
+      <button class="mode-btn" data-m="compare">⚖ Compare</button>
+      <button class="mode-btn" data-m="placevalue">🔢 Place Value</button>
+      <button class="mode-btn" data-m="round">🎯 Round It</button>
+    </div>
+
+    <div class="scorebar">
+      <div class="scard">
+        <div class="scard-label">Score</div>
+        <div class="scard-val" id="sv" style="color:var(--gold)">0</div>
+      </div>
+      <div class="scard">
+        <div class="scard-label">Correct</div>
+        <div class="scard-val" id="cv" style="color:var(--green)">0</div>
+      </div>
+      <div class="scard">
+        <div class="scard-label">Streak</div>
+        <div class="scard-val" id="stk" style="color:var(--cyan)">0</div>
+      </div>
+      <div class="scard">
+        <div class="scard-label">Left</div>
+        <div class="scard-val" id="lv" style="color:var(--purple)">10</div>
+      </div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-top"><span>Progress</span><span id="prog-pct">0%</span></div>
+      <div class="prog-bar">
+        <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="game-area" id="game-area">
+      <!-- content injected by JS -->
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-start" id="start-btn">▶ Start Game</button>
+      <button class="btn btn-next" id="next-btn" disabled>Next →</button>
+      <button class="btn btn-reset" id="reset-btn">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Stars
+    (function () {
+      const c = document.getElementById('stars'), ctx = c.getContext('2d');
+      function resize() { c.width = innerWidth; c.height = innerHeight }
+      let stars = [];
+      function init() { stars = Array.from({ length: 150 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.4 + .2, o: Math.random() * .7 + .2, s: Math.random() * .15 + .03 })) }
+      function draw() { ctx.clearRect(0, 0, c.width, c.height); stars.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(200,220,255,${s.o})`; ctx.fill(); s.y += s.s; if (s.y > c.height) { s.y = 0; s.x = Math.random() * c.width } }); requestAnimationFrame(draw) }
+      resize(); init(); draw(); window.addEventListener('resize', () => { resize(); init() });
+    })();
+
+    // ── DATA ──
+    const PLANETS = ['🪐', '🌍', '🌑', '⭐', '🌌', '🚀', '🌠', '🛸', '☄️', '🔭'];
+    const TOTAL = 10;
+    let state = { score: 0, correct: 0, streak: 0, q: 0, active: false, answered: false };
+    let currentMode = 'writebig';
+    let currentQ = {};
+
+    // Random helpers
+    const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+    // Place-value names
+    const pvNames = ['Ones', 'Tens', 'Hundreds', 'Thousands', 'Ten Thousands', 'Lakhs', 'Ten Lakhs', 'Crores'];
+
+    // ── QUESTION GENERATORS ──
+
+    function genWriteBig() {
+      // Word form → numeral, or numeral → word form
+      const type = rand(0, 1);
+      if (type === 0) {
+        // Show number in words, ask to write numeral
+        const templates = [
+          { words: 'Thirty-five crore forty-two lakh six thousand and eight', num: '350426008', wrong: ['35,42,06,008', '35,04,26,008', '35,42,60,080'] },
+          { words: 'Seven lakh fifty-three thousand two hundred and nine', num: '753209', wrong: ['7,53,290', '7,35,209', '75,32,009'] },
+          { words: 'Two crore five lakh eighty thousand', num: '20580000', wrong: ['2,50,80,000', '2,05,08,000', '2,05,80,00'] },
+          { words: 'Eight thousand and forty-four', num: '8044', wrong: ['8,404', '80,44', '804,4'] },
+          { words: 'One crore twenty lakh', num: '12000000', wrong: ['1,02,00,000', '1,20,00,00', '1,02,00,00'] },
+          { words: 'Forty-nine lakh ninety-nine thousand nine hundred and ninety-nine', num: '4999999', wrong: ['49,00,999', '4,99,99,99', '49,99,099'] },
+          { words: 'Three crore three lakh three thousand and three', num: '30303003', wrong: ['3,30,33,003', '3,03,33,003', '3,03,30,03'] },
+          { words: 'Sixty lakh and five', num: '6000005', wrong: ['60,50,000', '60,00,50', '60,00,005'] },
+        ];
+        const t = templates[rand(0, templates.length - 1)];
+        return { type: 'input', planet: PLANETS[state.q % PLANETS.length], label: 'Write the numeral:', words: t.words, answer: t.num.replace(/,/g, ''), display: t.num, hint: 'Use the Indian place value system: Crores, Lakhs, Thousands' };
+      } else {
+        // Show numeral, ask expanded form or Indian reading
+        const nums = [
+          { num: '45,00,672', name: 'Forty-five lakh six hundred and seventy-two', hint: '45 lakhs + 672' },
+          { num: '3,07,08,500', name: 'Three crore seven lakh eight thousand five hundred', hint: '3 crores, 7 lakhs, 8 thousands, 5 hundreds' },
+          { num: '9,99,999', name: 'Nine lakh ninety-nine thousand nine hundred and ninety-nine', hint: 'One less than 10 lakhs!' },
+          { num: '1,23,45,678', name: 'One crore twenty-three lakh forty-five thousand six hundred and seventy-eight', hint: 'Indian system: Cr, L, TTh, Th, H, T, O' },
+          { num: '80,00,000', name: 'Eighty lakh', hint: '8 in the ten-lakhs place' },
+        ];
+        const t = nums[rand(0, nums.length - 1)];
+        return { type: 'mcq_name', planet: PLANETS[state.q % PLANETS.length], num: t.num, answer: t.name, hint: t.hint, options: shuffle([t.name, ...generateWrongNames(t.name)]) };
+      }
+    }
+
+    function generateWrongNames(correct) {
+      const wrongs = [
+        'Forty-five lakh sixty-seven thousand two hundred',
+        'Three lakh seven thousand eight hundred and fifty',
+        'Nine crore ninety-nine lakh ninety-nine thousand',
+        'One lakh twenty-three thousand four hundred and fifty-six',
+        'Eighty crore',
+        'Eight lakh',
+        'Thirty-five lakh forty-two thousand and sixty',
+        'Seven crore fifty-three lakh two hundred and nine',
+      ];
+      return shuffle(wrongs.filter(w => w !== correct)).slice(0, 3);
+    }
+
+    function genCompare() {
+      const pairs = [
+        { a: '45,67,890', b: '4,56,789', sym: '<', wrong: ['>', '='] },
+        { a: '9,00,00,000', b: '8,99,99,999', sym: '>', wrong: ['<', '='] },
+        { a: '7,07,007', b: '7,70,070', sym: '<', wrong: ['>', '='] },
+        { a: '3,00,000', b: '3,00,000', sym: '=', wrong: ['>', '<'] },
+        { a: '1,23,45,678', b: '1,32,45,678', sym: '<', wrong: ['>', '='] },
+        { a: '5,55,555', b: '5,55,545', sym: '>', wrong: ['<', '='] },
+        { a: '99,99,999', b: '1,00,00,000', sym: '<', wrong: ['>', '='] },
+        { a: '6,00,60,006', b: '60,06,006', sym: '>', wrong: ['<', '='] },
+      ];
+      return pairs[rand(0, pairs.length - 1)];
+    }
+
+    function genPlaceValue() {
+      const questions = [
+        { num: '3,07,45,962', digit: '7', pos: 'Ten Lakhs', value: '70,00,000', opts: ['70,00,000', '7,00,000', '7,000', '7,00,00,000'] },
+        { num: '1,85,04,219', digit: '8', pos: 'Ten Lakhs', value: '80,00,000', opts: ['8,00,000', '80,00,000', '8,00,00,000', '80,000'] },
+        { num: '5,60,23,418', digit: '6', pos: 'Ten Lakhs', value: '60,00,000', opts: ['6,00,000', '60,000', '60,00,000', '6,00,00,000'] },
+        { num: '2,34,56,789', digit: '4', pos: 'Lakhs', value: '4,00,000', opts: ['4,00,000', '40,000', '40,00,000', '4,000'] },
+        { num: '9,07,08,005', digit: '9', pos: 'Crores', value: '9,00,00,000', opts: ['9,00,00,000', '90,00,000', '9,00,000', '90,00,00,000'] },
+        { num: '4,50,00,000', digit: '5', pos: 'Ten Lakhs', value: '50,00,000', opts: ['5,00,000', '50,00,000', '5,00,00,000', '50,000'] },
+        { num: '7,00,30,204', digit: '3', pos: 'Thousands', value: '30,000', opts: ['3,000', '30,000', '3,00,000', '3,00'] },
+        { num: '6,00,00,060', digit: '6', pos: 'Tens', value: '60', opts: ['60', '600', '6', '6,000'] },
+      ];
+      const q = questions[rand(0, questions.length - 1)];
+      q.opts = shuffle(q.opts);
+      return q;
+    }
+
+    function genRound() {
+      const questions = [
+        { num: '4,56,789', place: 'nearest thousand', answer: '4,57,000', opts: ['4,57,000', '4,56,000', '4,60,000', '4,55,000'] },
+        { num: '3,04,56,218', place: 'nearest lakh', answer: '3,04,00,000', opts: ['3,04,00,000', '3,05,00,000', '3,00,00,000', '3,10,00,000'] },
+        { num: '79,45,321', place: 'nearest ten lakh', answer: '80,00,000', opts: ['80,00,000', '70,00,000', '79,00,000', '75,00,000'] },
+        { num: '1,23,456', place: 'nearest ten thousand', answer: '1,20,000', opts: ['1,20,000', '1,30,000', '1,25,000', '1,23,000'] },
+        { num: '8,75,00,000', place: 'nearest crore', answer: '9,00,00,000', opts: ['9,00,00,000', '8,00,00,000', '8,50,00,000', '8,70,00,000'] },
+        { num: '99,950', place: 'nearest hundred', answer: '1,00,000', opts: ['1,00,000', '99,900', '99,000', '1,00,100'] },
+        { num: '2,34,56,789', place: 'nearest crore', answer: '2,00,00,000', opts: ['2,00,00,000', '3,00,00,000', '2,50,00,000', '2,30,00,000'] },
+        { num: '5,49,999', place: 'nearest lakh', answer: '5,00,000', opts: ['5,00,000', '6,00,000', '5,50,000', '5,49,000'] },
+      ];
+      const q = questions[rand(0, questions.length - 1)];
+      q.opts = shuffle(q.opts);
+      return q;
+    }
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - .5) }
+
+    // ── RENDER ──
+    function renderGame() {
+      const ga = document.getElementById('game-area');
+      if (!state.active) {
+        ga.innerHTML = `<div class="gameover" id="gameover-wrap" style="display:flex">
+      <div style="font-size:3rem">🌌</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--gold)">Ready to explore?</div>
+      <div style="color:var(--muted);font-size:.9rem;text-align:center;max-width:360px">Pick a mode above and click Start Game to begin your journey through big numbers!</div>
+    </div>`; return;
+      }
+      if (state.q >= TOTAL) { showGameOver(); return; }
+
+      currentQ = buildQ();
+      state.answered = false;
+
+      if (currentMode === 'writebig') renderWriteBig(ga, currentQ);
+      else if (currentMode === 'compare') renderCompare(ga, currentQ);
+      else if (currentMode === 'placevalue') renderPV(ga, currentQ);
+      else renderRound(ga, currentQ);
+
+      updateUI();
+    }
+
+    function buildQ() {
+      if (currentMode === 'writebig') return genWriteBig();
+      if (currentMode === 'compare') return genCompare();
+      if (currentMode === 'placevalue') return genPlaceValue();
+      return genRound();
+    }
+
+    function renderWriteBig(ga, q) {
+      if (q.type === 'input') {
+        ga.innerHTML = `<div class="writebig-wrap">
+      <div class="planet-display">${q.planet}</div>
+      <div class="question-text">${q.label}<br><em style="color:var(--text);font-style:normal">"${q.words}"</em></div>
+      <input class="big-input" id="ans-input" placeholder="Type the number..." autocomplete="off" spellcheck="false">
+      <div class="hint-text" id="hint-t">💡 ${q.hint}</div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn btn-start" onclick="checkWriteBig()" style="margin-top:4px">Check ✓</button>
+    </div>`;
+        const inp = document.getElementById('ans-input');
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkWriteBig() });
+        setTimeout(() => inp.focus(), 100);
+      } else {
+        ga.innerHTML = `<div class="writebig-wrap">
+      <div class="planet-display">${q.planet}</div>
+      <div class="question-text">How do you <strong style="color:var(--cyan)">read this number</strong> in words?</div>
+      <span class="number-highlight">${q.num}</span>
+      <div class="pv-choices" id="opts"></div>
+      <div class="hint-text" id="hint-t">💡 ${q.hint}</div>
+      <div class="feedback" id="fb"></div>
+    </div>`;
+        const opts = document.getElementById('opts');
+        q.options.forEach(o => {
+          const b = document.createElement('button');
+          b.className = 'pv-btn'; b.textContent = o; b.style.fontSize = '.8rem'; b.style.padding = '10px 14px';
+          b.onclick = () => checkMCQ(b, o, q.answer);
+          opts.appendChild(b);
+        });
+      }
+    }
+
+    function renderCompare(ga, q) {
+      ga.innerHTML = `<div class="compare-wrap">
+    <div class="compare-question">Which symbol goes between these numbers?</div>
+    <div class="compare-numbers">
+      <div class="compare-num">${q.a}</div>
+      <div class="sym-choices" id="sym-choices">
+        <button class="sym-btn" data-s="<" onclick="checkCompare(this,'<')">&lt;</button>
+        <button class="sym-btn" data-s="=" onclick="checkCompare(this,'=')">=</button>
+        <button class="sym-btn" data-s=">" onclick="checkCompare(this,'>')">&gt;</button>
+      </div>
+      <div class="compare-num">${q.b}</div>
+    </div>
+    <div class="feedback" id="fb"></div>
+    <div class="hint-text" id="hint-t">💡 Count the digits first — more digits = larger number (usually)</div>
+  </div>`;
+    }
+
+    function renderPV(ga, q) {
+      ga.innerHTML = `<div class="pv-wrap">
+    <div class="planet-display">🔢</div>
+    <div class="pv-number" id="pv-num">${q.num}</div>
+    <div class="pv-question">What is the <strong style="color:var(--gold)">place value</strong> of the digit <strong style="color:var(--cyan)">${q.digit}</strong>?</div>
+    <div class="pv-choices" id="opts"></div>
+    <div class="feedback" id="fb"></div>
+    <div class="hint-text" id="hint-t">💡 Identify the position: ${q.pos}</div>
+  </div>`;
+      // Highlight the digit
+      const pnum = document.getElementById('pv-num');
+      const raw = q.num.replace(/,/g, '');
+      const commaStr = q.num;
+      // Find digit in display
+      pnum.innerHTML = commaStr.split('').map(c => c === q.digit ? `<span style="color:var(--gold);text-shadow:0 0 12px var(--gold)">${c}</span>` : c).join('');
+      const opts = document.getElementById('opts');
+      q.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'pv-btn'; b.textContent = o;
+        b.onclick = () => checkMCQ(b, o, q.value);
+        opts.appendChild(b);
+      });
+    }
+
+    function renderRound(ga, q) {
+      ga.innerHTML = `<div class="round-wrap">
+    <div class="planet-display">🎯</div>
+    <div class="round-q">Round <strong style="color:var(--gold)">${q.num}</strong> to the<br><strong style="color:var(--cyan)">${q.place}</strong></div>
+    <div class="round-choices" id="opts"></div>
+    <div class="feedback" id="fb"></div>
+    <div class="hint-text" id="hint-t">💡 Look at the digit just after the rounding place</div>
+  </div>`;
+      const opts = document.getElementById('opts');
+      q.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'round-btn'; b.textContent = o;
+        b.onclick = () => checkMCQ(b, o, q.answer);
+        opts.appendChild(b);
+      });
+    }
+
+    // ── CHECK ──
+    function checkWriteBig() {
+      if (state.answered) return;
+      const inp = document.getElementById('ans-input');
+      const val = inp.value.replace(/[,\s]/g, '');
+      const correct = currentQ.answer.replace(/[,\s]/g, '');
+      if (val === correct) {
+        inp.classList.add('correct');
+        markCorrect();
+      } else {
+        inp.classList.add('wrong');
+        markWrong(currentQ.display || currentQ.answer);
+      }
+    }
+
+    function checkCompare(btn, sym) {
+      if (state.answered) return;
+      const correct = currentQ.sym;
+      document.querySelectorAll('.sym-btn').forEach(b => b.disabled = true);
+      if (sym === correct) {
+        btn.classList.add('picked-correct');
+        markCorrect();
+      } else {
+        btn.classList.add('picked-wrong');
+        document.querySelector(`[data-s="${correct}"]`)?.classList.add('picked-correct');
+        markWrong(`Correct symbol: ${correct}`);
+      }
+    }
+
+    function checkMCQ(btn, chosen, answer) {
+      if (state.answered) return;
+      document.querySelectorAll('.pv-btn,.round-btn').forEach(b => b.disabled = true);
+      if (chosen === answer) {
+        btn.classList.add('correct');
+        markCorrect();
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('.pv-btn,.round-btn').forEach(b => { if (b.textContent === answer) b.classList.add('correct') });
+        markWrong(`Answer: ${answer}`);
+      }
+    }
+
+    function markCorrect() {
+      state.answered = true;
+      state.correct++;
+      state.streak++;
+      const pts = 10 + (state.streak > 3 ? 5 : 0);
+      state.score += pts;
+      const fb = document.getElementById('fb');
+      if (fb) { fb.className = 'feedback correct'; fb.textContent = '✓ Excellent! +' + pts + ' pts' + (state.streak > 2 ? ' 🔥 Streak x' + state.streak : ''); }
+      showToast('Correct! 🎉', 'correct');
+      updateUI();
+      document.getElementById('next-btn').disabled = false;
+    }
+
+    function markWrong(hint) {
+      state.answered = true;
+      state.streak = 0;
+      const fb = document.getElementById('fb');
+      if (fb) { fb.className = 'feedback wrong'; fb.textContent = '✗ Not quite. ' + hint; }
+      showToast('Keep trying! 📚', 'wrong');
+      updateUI();
+      document.getElementById('next-btn').disabled = false;
+    }
+
+    function showGameOver() {
+      const ga = document.getElementById('game-area');
+      const acc = Math.round((state.correct / TOTAL) * 100);
+      let msg = acc >= 90 ? '🌟 Star Explorer! You\'re a large numbers master!' : acc >= 70 ? '🚀 Great work! Keep practising!' : acc >= 50 ? '📚 Good effort! Review place values and try again.' : '💪 Keep studying — you\'ll get there!';
+      ga.innerHTML = `<div class="gameover" style="display:flex">
+    <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold)">Mission Complete!</div>
+    <div class="go-score">${state.score}</div>
+    <div class="go-grid">
+      <div class="go-stat"><div class="go-stat-l">Correct</div><div class="go-stat-v" style="color:var(--green)">${state.correct}/${TOTAL}</div></div>
+      <div class="go-stat"><div class="go-stat-l">Accuracy</div><div class="go-stat-v" style="color:var(--cyan)">${acc}%</div></div>
+      <div class="go-stat"><div class="go-stat-l">Best Streak</div><div class="go-stat-v" style="color:var(--gold)">${state.streak}</div></div>
+      <div class="go-stat"><div class="go-stat-l">Mode</div><div class="go-stat-v" style="color:var(--purple);font-size:1rem">${currentMode}</div></div>
+    </div>
+    <div class="go-msg">${msg}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn btn-start" onclick="startGame()">▶ Play Again</button>
+    </div>
+  </div>`;
+      state.active = false;
+      document.getElementById('start-btn').disabled = false;
+      document.getElementById('next-btn').disabled = true;
+    }
+
+    // ── UI ──
+    function updateUI() {
+      document.getElementById('sv').textContent = state.score;
+      document.getElementById('cv').textContent = state.correct;
+      document.getElementById('stk').textContent = state.streak;
+      document.getElementById('lv').textContent = Math.max(0, TOTAL - state.q);
+      const pct = Math.round((state.q / TOTAL) * 100);
+      document.getElementById('prog-fill').style.width = pct + '%';
+      document.getElementById('prog-pct').textContent = pct + '%';
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'toast ' + type;
+      void t.offsetWidth; t.classList.add('show');
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // ── CONTROL ──
+    function startGame() {
+      state = { score: 0, correct: 0, streak: 0, q: 0, active: true, answered: false };
+      updateUI();
+      document.getElementById('start-btn').disabled = true;
+      document.getElementById('next-btn').disabled = true;
+      renderGame();
+    }
+
+    document.getElementById('next-btn').onclick = () => {
+      if (!state.answered) return;
+      state.q++;
+      document.getElementById('next-btn').disabled = true;
+      renderGame();
+    };
+
+    document.getElementById('start-btn').onclick = startGame;
+    document.getElementById('reset-btn').onclick = () => {
+      state = { score: 0, correct: 0, streak: 0, q: 0, active: false, answered: false };
+      updateUI();
+      document.getElementById('start-btn').disabled = false;
+      document.getElementById('next-btn').disabled = true;
+      renderGame();
+    };
+
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        if (state.active) return;
+        document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        currentMode = b.dataset.m;
+      });
+    });
+
+    // init
+    renderGame();
+  </script>
+</body>
+
+</html>

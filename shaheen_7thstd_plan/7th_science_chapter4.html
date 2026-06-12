@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚙️ The World of Metals & Non-metals</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #FFD700;
+      --steel: #B8C5D6;
+      --rust: #C0392B;
+      --glow: #00E5FF;
+      --bg: #0A0E1A;
+      --panel: #111827;
+      --panel2: #1a2235;
+      --green: #00FF88;
+      --orange: #FF6B2B;
+      --text: #E8EDF5;
+      --dim: #6B7A99;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Exo 2', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: 30px 0 20px;
+      position: relative;
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.4rem, 4vw, 2.4rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--glow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+      text-shadow: none;
+      animation: titlePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+
+      0%,
+      100% {
+        filter: brightness(1);
+      }
+
+      50% {
+        filter: brightness(1.3);
+      }
+    }
+
+    .header p {
+      color: var(--dim);
+      font-size: 0.95rem;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* XP BAR */
+    .xp-bar-wrap {
+      background: var(--panel);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 50px;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .xp-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      color: var(--glow);
+      white-space: nowrap;
+    }
+
+    .xp-track {
+      flex: 1;
+      background: #1e2a3a;
+      border-radius: 50px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--glow), var(--gold));
+      border-radius: 50px;
+      width: 0%;
+      transition: width 0.6s cubic-bezier(.4, 2, .6, 1);
+      box-shadow: 0 0 8px var(--glow);
+    }
+
+    .xp-score {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.65rem;
+      color: var(--dim);
+      transition: all 0.25s;
+      letter-spacing: 1px;
+    }
+
+    .tab:hover {
+      border-color: var(--glow);
+      color: var(--glow);
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #0d2233, #0a1a2e);
+      border-color: var(--glow);
+      color: var(--glow);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+    }
+
+    /* SECTION */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* LEARN CARD */
+    .learn-card {
+      background: var(--panel);
+      border: 1px solid rgba(0, 229, 255, 0.15);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .learn-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--glow), var(--gold));
+    }
+
+    .learn-card h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      color: var(--glow);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .prop-item {
+      background: var(--panel2);
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .prop-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 229, 255, 0.12);
+    }
+
+    .prop-icon {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .prop-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .prop-desc {
+      font-size: 0.72rem;
+      color: var(--dim);
+      line-height: 1.4;
+    }
+
+    /* ALLOY TABLE */
+    .alloy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .alloy-table th {
+      background: rgba(0, 229, 255, 0.1);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.65rem;
+      color: var(--glow);
+      padding: 8px 12px;
+      text-align: left;
+      letter-spacing: 1px;
+    }
+
+    .alloy-table td {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .alloy-table tr:hover td {
+      background: rgba(0, 229, 255, 0.04);
+    }
+
+    /* QUIZ SECTION */
+    .quiz-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-q {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .quiz-q span {
+      color: var(--gold);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: var(--panel2);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text);
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--glow);
+      background: rgba(0, 229, 255, 0.06);
+      transform: translateX(4px);
+    }
+
+    .opt-btn.correct {
+      background: rgba(0, 255, 136, 0.12);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .opt-btn.wrong {
+      background: rgba(192, 57, 43, 0.15);
+      border-color: var(--rust);
+      color: #e74c3c;
+    }
+
+    .opt-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .feedback.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .feedback.good {
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      color: var(--green);
+    }
+
+    .feedback.bad {
+      background: rgba(192, 57, 43, 0.1);
+      border: 1px solid rgba(192, 57, 43, 0.3);
+      color: #e74c3c;
+    }
+
+    .next-btn {
+      margin-top: 14px;
+      padding: 10px 28px;
+      background: linear-gradient(135deg, var(--glow), #0099bb);
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      display: none;
+      transition: all 0.2s;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+    }
+
+    .next-btn.show {
+      display: inline-block;
+    }
+
+    /* SORT GAME */
+    .sort-game {
+      text-align: center;
+    }
+
+    .sort-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      color: var(--glow);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .items-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      min-height: 60px;
+      padding: 14px;
+      background: var(--panel2);
+      border-radius: 12px;
+      border: 1px dashed rgba(0, 229, 255, 0.2);
+      margin-bottom: 20px;
+    }
+
+    .sort-item {
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #1a2a3a, #0d1a28);
+      border: 1.5px solid rgba(0, 229, 255, 0.3);
+      border-radius: 50px;
+      cursor: grab;
+      font-size: 0.85rem;
+      font-weight: 600;
+      user-select: none;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+
+    .sort-item:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 16px rgba(0, 229, 255, 0.2);
+    }
+
+    .sort-item.dragging {
+      opacity: 0.4;
+      cursor: grabbing;
+    }
+
+    .drop-zones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .drop-zone {
+      min-height: 120px;
+      border-radius: 14px;
+      border: 2px dashed;
+      padding: 14px;
+      transition: all 0.2s;
+    }
+
+    .drop-zone.metal-zone {
+      border-color: var(--gold);
+      background: rgba(255, 215, 0, 0.04);
+    }
+
+    .drop-zone.nonmetal-zone {
+      border-color: #7B68EE;
+      background: rgba(123, 104, 238, 0.06);
+    }
+
+    .drop-zone.drag-over {
+      transform: scale(1.02);
+    }
+
+    .drop-zone.metal-zone.drag-over {
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    .drop-zone.nonmetal-zone.drag-over {
+      background: rgba(123, 104, 238, 0.15);
+    }
+
+    .zone-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .metal-zone .zone-label {
+      color: var(--gold);
+    }
+
+    .nonmetal-zone .zone-label {
+      color: #7B68EE;
+    }
+
+    .zone-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .drop-item {
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .drop-item.correct-metal {
+      background: rgba(255, 215, 0, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .drop-item.correct-nonmetal {
+      background: rgba(123, 104, 238, 0.2);
+      border: 1px solid #7B68EE;
+      color: #7B68EE;
+    }
+
+    .drop-item.wrong-drop {
+      background: rgba(192, 57, 43, 0.2);
+      border: 1px solid var(--rust);
+      color: #e74c3c;
+    }
+
+    .check-sort-btn {
+      margin-top: 16px;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      border: none;
+      border-radius: 10px;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #000;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .check-sort-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+
+    /* CORROSION MINI GAME */
+    .corrosion-game {}
+
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--panel2);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .step-card:hover {
+      border-color: var(--glow);
+      transform: translateX(6px);
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rust), #8B0000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .step-text strong {
+      color: var(--gold);
+    }
+
+    .prevention-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .prev-card {
+      background: var(--panel2);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 136, 0.15);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .prev-card:hover {
+      border-color: var(--green);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 255, 136, 0.15);
+    }
+
+    .prev-card .icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .prev-card .name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .prev-card .desc {
+      font-size: 0.68rem;
+      color: var(--dim);
+    }
+
+    .prev-card.revealed {
+      background: rgba(0, 255, 136, 0.08);
+    }
+
+    /* SCORE POPUP */
+    .score-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: linear-gradient(135deg, #0d2233, #1a1a2e);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 30px 40px;
+      text-align: center;
+      z-index: 1000;
+      transition: transform 0.4s cubic-bezier(.4, 2, .6, 1);
+      box-shadow: 0 0 60px rgba(255, 215, 0, 0.3);
+    }
+
+    .score-popup.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .score-popup h2 {
+      font-family: 'Orbitron', monospace;
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .score-popup p {
+      color: var(--dim);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .score-popup .big-score {
+      font-size: 3rem;
+      font-family: 'Orbitron', monospace;
+      color: var(--glow);
+      font-weight: 900;
+    }
+
+    .close-popup {
+      padding: 10px 28px;
+      background: var(--gold);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #000;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    /* BADGE */
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .badge {
+      background: var(--panel2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.72rem;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s;
+    }
+
+    .badge.earned {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-icon {
+      font-size: 2rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .section-header p {
+      font-size: 0.8rem;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+
+    .quiz-progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .qp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--panel2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
+    }
+
+    .qp-dot.done {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    .qp-dot.current {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .qp-dot.wrong-done {
+      background: var(--rust);
+      border-color: var(--rust);
+    }
+
+    .end-screen {
+      text-align: center;
+      padding: 40px;
+      background: var(--panel);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .end-screen h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .end-screen .final-score {
+      font-size: 3.5rem;
+      font-family: 'Orbitron', monospace;
+      color: var(--glow);
+      font-weight: 900;
+      margin: 16px 0;
+    }
+
+    .end-screen p {
+      color: var(--dim);
+      margin-bottom: 20px;
+    }
+
+    .restart-btn {
+      padding: 12px 32px;
+      background: linear-gradient(135deg, var(--glow), #0099bb);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #000;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    @media(max-width:600px) {
+      .drop-zones {
+        grid-template-columns: 1fr;
+      }
+
+      .prop-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚙️ METALS & NON-METALS</h1>
+      <p>Chapter 4 · Science Lab · 7th Standard</p>
+    </div>
+
+    <div class="xp-bar-wrap">
+      <span class="xp-label">⚡ XP</span>
+      <div class="xp-track">
+        <div class="xp-fill" id="xpFill"></div>
+      </div>
+      <span class="xp-score" id="xpScore">0 / 500</span>
+    </div>
+
+    <div class="badge-row">
+      <div class="badge" id="badge1">🏅 Property Pro</div>
+      <div class="badge" id="badge2">🔬 Lab Expert</div>
+      <div class="badge" id="badge3">🛡️ Rust Buster</div>
+      <div class="badge" id="badge4">⭐ Alloy Master</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showSection('learn')">📖 LEARN</div>
+      <div class="tab" onclick="showSection('sort')">🎮 SORT GAME</div>
+      <div class="tab" onclick="showSection('corrosion')">🔥 CORROSION</div>
+      <div class="tab" onclick="showSection('quiz')">🧠 QUIZ</div>
+      <div class="tab" onclick="showSection('alloys')">⚗️ ALLOYS</div>
+    </div>
+
+    <!-- LEARN -->
+    <div class="section active" id="learn">
+      <div class="section-header">
+        <div class="section-icon">📖</div>
+        <div>
+          <h2>LEARN THE CONCEPTS</h2>
+          <p>Tap each card to explore!</p>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <h3>⚙️ PHYSICAL PROPERTIES OF METALS</h3>
+        <div class="prop-grid">
+          <div class="prop-item">
+            <div class="prop-icon">✨</div>
+            <div class="prop-name">LUSTROUS</div>
+            <div class="prop-desc">Metals have a shiny surface. Gold and silver gleam brilliantly!</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">🔨</div>
+            <div class="prop-name">MALLEABLE</div>
+            <div class="prop-desc">Can be beaten into thin sheets. Aluminium foil is a great example!</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">🧵</div>
+            <div class="prop-name">DUCTILE</div>
+            <div class="prop-desc">Can be drawn into thin wires. Copper wires carry electricity!</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">⚡</div>
+            <div class="prop-name">CONDUCTOR</div>
+            <div class="prop-desc">Conduct heat and electricity very well.</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">🔔</div>
+            <div class="prop-name">SONOROUS</div>
+            <div class="prop-desc">Produce a ringing sound when struck. Think of bells!</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">💪</div>
+            <div class="prop-name">HARD & DENSE</div>
+            <div class="prop-desc">Most metals are hard and have high density.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <h3>🌿 PHYSICAL PROPERTIES OF NON-METALS</h3>
+        <div class="prop-grid">
+          <div class="prop-item">
+            <div class="prop-icon">🎨</div>
+            <div class="prop-name">NON-LUSTROUS</div>
+            <div class="prop-desc">Usually dull (except iodine which is shiny). Carbon is black.</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">💥</div>
+            <div class="prop-name">BRITTLE</div>
+            <div class="prop-desc">Solid non-metals break easily when hit. Cannot be hammered.</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">🚫⚡</div>
+            <div class="prop-name">POOR CONDUCTOR</div>
+            <div class="prop-desc">Most don't conduct heat/electricity. Except graphite!</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">🪶</div>
+            <div class="prop-name">LOW DENSITY</div>
+            <div class="prop-desc">Generally lighter than metals. Gases like oxygen are very light.</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">🌡️</div>
+            <div class="prop-name">LOW MELTING POINT</div>
+            <div class="prop-desc">Mostly low melting points. Bromine is liquid at room temp!</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">🌈</div>
+            <div class="prop-name">VARIOUS STATES</div>
+            <div class="prop-desc">Can be solid, liquid, or gas. Examples: Sulphur, Bromine, Oxygen.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <h3>🌍 USES IN EVERYDAY LIFE</h3>
+        <div class="prop-grid">
+          <div class="prop-item">
+            <div class="prop-icon">🥘</div>
+            <div class="prop-name">IRON</div>
+            <div class="prop-desc">Bridges, buildings, cooking utensils</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">💡</div>
+            <div class="prop-name">COPPER</div>
+            <div class="prop-desc">Electrical wires, pipes, coins</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">✈️</div>
+            <div class="prop-name">ALUMINIUM</div>
+            <div class="prop-desc">Aircraft, packaging, kitchen foil</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">💎</div>
+            <div class="prop-name">GOLD/SILVER</div>
+            <div class="prop-desc">Jewellery, electronics, coins</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">😮‍💨</div>
+            <div class="prop-name">OXYGEN</div>
+            <div class="prop-desc">Breathing, hospitals, combustion</div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">🌿</div>
+            <div class="prop-name">NITROGEN</div>
+            <div class="prop-desc">Fertilizers, preserving food</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SORT GAME -->
+    <div class="section" id="sort">
+      <div class="section-header">
+        <div class="section-icon">🎮</div>
+        <div>
+          <h2>DRAG & DROP SORT!</h2>
+          <p>Sort each element into Metal or Non-metal. Earn 10 XP per correct answer!</p>
+        </div>
+      </div>
+
+      <div class="sort-title">DRAG ITEMS TO CORRECT ZONE</div>
+
+      <div class="items-pool" id="itemsPool"></div>
+
+      <div class="drop-zones">
+        <div class="drop-zone metal-zone" id="metalZone" ondragover="dragOver(event)" ondrop="dropItem(event,'metal')"
+          ondragenter="this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')">
+          <div class="zone-label">⚙️ METALS</div>
+          <div class="zone-items" id="metalItems"></div>
+        </div>
+        <div class="drop-zone nonmetal-zone" id="nonmetalZone" ondragover="dragOver(event)"
+          ondrop="dropItem(event,'nonmetal')" ondragenter="this.classList.add('drag-over')"
+          ondragleave="this.classList.remove('drag-over')">
+          <div class="zone-label">🌿 NON-METALS</div>
+          <div class="zone-items" id="nonmetalItems"></div>
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <button class="check-sort-btn" onclick="checkSort()">⚡ CHECK ANSWERS</button>
+        <button class="check-sort-btn" style="margin-left:10px;background:linear-gradient(135deg,#444,#222);color:#aaa"
+          onclick="resetSort()">↺ RESET</button>
+      </div>
+      <div id="sortResult" style="margin-top:16px; text-align:center; font-size:0.9rem; display:none;"></div>
+    </div>
+
+    <!-- CORROSION -->
+    <div class="section" id="corrosion">
+      <div class="section-header">
+        <div class="section-icon">🔥</div>
+        <div>
+          <h2>CORROSION & PREVENTION</h2>
+          <p>Tap each step to unlock it! Earn 15 XP each!</p>
+        </div>
+      </div>
+
+      <div class="learn-card" style="margin-bottom:20px">
+        <h3>⚙️ HOW RUSTING HAPPENS (Click steps to reveal!)</h3>
+        <div class="steps-container" id="stepsContainer">
+          <div class="step-card" onclick="revealStep(0)">
+            <div class="step-num">1</div>
+            <div class="step-text">Iron is exposed to <strong>oxygen</strong> in the air. Click to see what happens
+              next... 🔍</div>
+          </div>
+          <div class="step-card" onclick="revealStep(1)" style="opacity:0.4;pointer-events:none" id="step1">
+            <div class="step-num">2</div>
+            <div class="step-text">Iron reacts with oxygen and <strong>water/moisture</strong> — both are needed for
+              rusting.</div>
+          </div>
+          <div class="step-card" onclick="revealStep(2)" style="opacity:0.4;pointer-events:none" id="step2">
+            <div class="step-num">3</div>
+            <div class="step-text">A reddish-brown substance forms on iron — this is <strong>iron oxide (rust)</strong>
+              = Fe₂O₃</div>
+          </div>
+          <div class="step-card" style="opacity:0.4;pointer-events:none" id="step3">
+            <div class="step-num">4</div>
+            <div class="step-text">Rust is <strong>flaky and weak</strong>, exposing more iron underneath. The process
+              keeps going!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <h3>🛡️ HOW WE PREVENT CORROSION (Tap to explore)</h3>
+        <div class="prevention-grid">
+          <div class="prev-card" onclick="revealPrev(this, 20)">
+            <div class="icon">🎨</div>
+            <div class="name">PAINTING</div>
+            <div class="desc">Click to reveal!</div>
+          </div>
+          <div class="prev-card" onclick="revealPrev(this, 20)">
+            <div class="icon">🛢️</div>
+            <div class="name">OIL/GREASE</div>
+            <div class="desc">Click to reveal!</div>
+          </div>
+          <div class="prev-card" onclick="revealPrev(this, 20)">
+            <div class="icon">⚡</div>
+            <div class="name">ELECTROPLATING</div>
+            <div class="desc">Click to reveal!</div>
+          </div>
+          <div class="prev-card" onclick="revealPrev(this, 20)">
+            <div class="icon">🧪</div>
+            <div class="name">GALVANISATION</div>
+            <div class="desc">Click to reveal!</div>
+          </div>
+          <div class="prev-card" onclick="revealPrev(this, 20)">
+            <div class="icon">🔩</div>
+            <div class="name">ALLOYS</div>
+            <div class="desc">Click to reveal!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="quiz">
+      <div class="section-header">
+        <div class="section-icon">🧠</div>
+        <div>
+          <h2>QUIZ CHALLENGE</h2>
+          <p>10 questions · 25 XP each · Can you get them all?</p>
+        </div>
+      </div>
+
+      <div class="quiz-progress" id="quizProgress"></div>
+
+      <div id="quizContainer"></div>
+      <div id="quizEnd" style="display:none"></div>
+    </div>
+
+    <!-- ALLOYS -->
+    <div class="section" id="alloys">
+      <div class="section-header">
+        <div class="section-icon">⚗️</div>
+        <div>
+          <h2>ALLOYS — METAL MIXTURES</h2>
+          <p>Alloys are mixtures of two or more metals (or a metal + non-metal).</p>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <h3>🔬 WHAT IS AN ALLOY?</h3>
+        <p style="font-size:0.85rem; color:var(--dim); line-height:1.7">
+          An alloy is a <span style="color:var(--gold)">homogeneous mixture</span> of two or more metals, or a metal and
+          a non-metal. Alloys are made to improve properties like strength, resistance to corrosion, and appearance.
+          Pure metals are often too soft or reactive, so we mix them!
+        </p>
+      </div>
+
+      <div class="learn-card">
+        <h3>📋 COMMON ALLOYS</h3>
+        <table class="alloy-table">
+          <thead>
+            <tr>
+              <th>ALLOY</th>
+              <th>COMPONENTS</th>
+              <th>USES</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>⚙️ Steel</td>
+              <td>Iron + Carbon</td>
+              <td>Buildings, bridges, vehicles</td>
+            </tr>
+            <tr>
+              <td>🛡️ Stainless Steel</td>
+              <td>Iron + Chromium + Nickel</td>
+              <td>Cutlery, surgical tools</td>
+            </tr>
+            <tr>
+              <td>🔵 Brass</td>
+              <td>Copper + Zinc</td>
+              <td>Musical instruments, coins</td>
+            </tr>
+            <tr>
+              <td>🟤 Bronze</td>
+              <td>Copper + Tin</td>
+              <td>Statues, medals, bells</td>
+            </tr>
+            <tr>
+              <td>✈️ Duralumin</td>
+              <td>Aluminium + Copper + Mg</td>
+              <td>Aircraft bodies</td>
+            </tr>
+            <tr>
+              <td>💡 Solder</td>
+              <td>Lead + Tin</td>
+              <td>Joining electronic components</td>
+            </tr>
+            <tr>
+              <td>🏺 Pewter</td>
+              <td>Tin + Lead + Antimony</td>
+              <td>Decorative items</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="learn-card">
+        <h3>🎯 ALLOY MEMORY TRICK</h3>
+        <div
+          style="background:rgba(255,215,0,0.08); border-radius:12px; padding:16px; border:1px solid rgba(255,215,0,0.2)">
+          <p style="font-size:0.9rem; line-height:1.8; color:var(--text)">
+            🎵 <em style="color:var(--gold)">"Steel is strong with iron and coal (carbon), Brass is copper's zinc
+              patrol, Bronze has tin beside its copper friend, Dural flies where journeys end!"</em>
+          </p>
+          <p style="font-size:0.75rem; color:var(--dim); margin-top:8px">A rhyme to remember the key alloys!</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // XP SYSTEM
+    let totalXP = 0;
+    const maxXP = 500;
+
+    function addXP(amount) {
+      totalXP = Math.min(totalXP + amount, maxXP);
+      const pct = (totalXP / maxXP) * 100;
+      document.getElementById('xpFill').style.width = pct + '%';
+      document.getElementById('xpScore').textContent = totalXP + ' / ' + maxXP;
+      checkBadges();
+    }
+
+    function checkBadges() {
+      if (totalXP >= 50) document.getElementById('badge1').classList.add('earned');
+      if (totalXP >= 150) document.getElementById('badge2').classList.add('earned');
+      if (totalXP >= 250) document.getElementById('badge3').classList.add('earned');
+      if (totalXP >= 400) document.getElementById('badge4').classList.add('earned');
+    }
+
+    // TABS
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active');
+      if (id === 'quiz' && !quizInitialized) initQuiz();
+      if (id === 'sort' && !sortInitialized) initSort();
+    }
+
+    // CORROSION STEPS
+    let stepCount = 0;
+    function revealStep(idx) {
+      stepCount++;
+      const steps = ['step1', 'step2', 'step3'];
+      if (idx < 3) {
+        const next = document.getElementById(steps[idx]);
+        if (next) {
+          next.style.opacity = '1';
+          next.style.pointerEvents = 'auto';
+        }
+      }
+      addXP(15);
+    }
+
+    const prevDescs = [
+      'Painting creates a barrier preventing iron from contacting air/water.',
+      'Oil or grease coating prevents moisture from reaching the metal surface.',
+      'A protective metal (like chromium) is deposited on the surface electrically.',
+      'Coating iron with a layer of zinc. Zinc sacrifices itself to protect iron!',
+      'Mixing metals to create alloys resistant to corrosion, like stainless steel.'
+    ];
+    let prevIdx = 0;
+    const prevCards = document.querySelectorAll('.prev-card');
+
+    function revealPrev(el, xp) {
+      if (el.classList.contains('revealed')) return;
+      el.classList.add('revealed');
+      const idx = Array.from(document.querySelectorAll('.prev-card')).indexOf(el);
+      el.querySelector('.desc').textContent = prevDescs[idx];
+      addXP(xp);
+    }
+
+    // SORT GAME
+    const sortItems = [
+      { name: '🥇 Gold', type: 'metal' },
+      { name: '⚙️ Iron', type: 'metal' },
+      { name: '🔵 Copper', type: 'metal' },
+      { name: '✈️ Aluminium', type: 'metal' },
+      { name: '😮‍💨 Oxygen', type: 'nonmetal' },
+      { name: '🌕 Sulphur', type: 'nonmetal' },
+      { name: '💨 Nitrogen', type: 'nonmetal' },
+      { name: '💎 Carbon', type: 'nonmetal' },
+      { name: '🔱 Zinc', type: 'metal' },
+      { name: '🌊 Chlorine', type: 'nonmetal' },
+    ];
+
+    let draggedItem = null;
+    let sortInitialized = false;
+    const userDrops = {};
+
+    function initSort() {
+      sortInitialized = true;
+      const pool = document.getElementById('itemsPool');
+      pool.innerHTML = '';
+      const shuffled = [...sortItems].sort(() => Math.random() - 0.5);
+      shuffled.forEach((item, i) => {
+        const el = document.createElement('div');
+        el.className = 'sort-item';
+        el.textContent = item.name;
+        el.draggable = true;
+        el.dataset.type = item.type;
+        el.dataset.name = item.name;
+        el.addEventListener('dragstart', e => {
+          draggedItem = el;
+          setTimeout(() => el.classList.add('dragging'), 0);
+        });
+        el.addEventListener('dragend', e => el.classList.remove('dragging'));
+        pool.appendChild(el);
+      });
+    }
+
+    function dragOver(e) { e.preventDefault(); }
+
+    function dropItem(e, zone) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      if (!draggedItem) return;
+      const name = draggedItem.dataset.name;
+      const type = draggedItem.dataset.type;
+      userDrops[name] = { guessed: zone, actual: type };
+      draggedItem.remove();
+      draggedItem = null;
+
+      const container = zone === 'metal' ? document.getElementById('metalItems') : document.getElementById('nonmetalItems');
+      const tag = document.createElement('div');
+      tag.className = 'drop-item';
+      tag.style.background = 'rgba(255,255,255,0.05)';
+      tag.style.border = '1px solid rgba(255,255,255,0.1)';
+      tag.style.color = 'var(--text)';
+      tag.style.padding = '5px 12px';
+      tag.style.borderRadius = '50px';
+      tag.style.fontSize = '0.8rem';
+      tag.dataset.name = name;
+      tag.textContent = name;
+      container.appendChild(tag);
+    }
+
+    function checkSort() {
+      let correct = 0;
+      Object.entries(userDrops).forEach(([name, { guessed, actual }]) => {
+        const tags = document.querySelectorAll('.drop-item');
+        tags.forEach(t => {
+          if (t.dataset.name === name) {
+            if (guessed === actual) {
+              t.className = 'drop-item ' + (actual === 'metal' ? 'correct-metal' : 'correct-nonmetal');
+              correct++;
+            } else {
+              t.className = 'drop-item wrong-drop';
+            }
+          }
+        });
+      });
+      const total = Object.keys(userDrops).length;
+      const res = document.getElementById('sortResult');
+      res.style.display = 'block';
+      if (correct === total && total > 0) {
+        res.innerHTML = `<span style="color:var(--green)">🎉 Perfect! ${correct}/${total} correct!</span>`;
+        addXP(correct * 10);
+      } else {
+        res.innerHTML = `<span style="color:var(--gold)">✅ ${correct}/${total} correct! Keep trying! +${correct * 10} XP</span>`;
+        addXP(correct * 10);
+      }
+    }
+
+    function resetSort() {
+      Object.keys(userDrops).forEach(k => delete userDrops[k]);
+      document.getElementById('metalItems').innerHTML = '';
+      document.getElementById('nonmetalItems').innerHTML = '';
+      document.getElementById('sortResult').style.display = 'none';
+      initSort();
+    }
+
+    // QUIZ
+    const questions = [
+      { q: "Which of the following is a physical property of metals?", opts: ["Brittle", "Ductile", "Dull", "Gaseous"], ans: 1, exp: "Metals are ductile — they can be drawn into thin wires. Copper wires are the best example!" },
+      { q: "Which metal is used to make electrical wires?", opts: ["Iron", "Gold", "Copper", "Aluminium"], ans: 2, exp: "Copper is an excellent conductor of electricity and is used widely in electrical wiring." },
+      { q: "What is rusting? Which two things are needed?", opts: ["Iron + heat", "Iron + oxygen + water", "Iron + acid", "Carbon + water"], ans: 1, exp: "Rusting requires iron, oxygen (from air), and water/moisture. Remove any one and rusting stops!" },
+      { q: "Which of these is NOT a metal?", opts: ["Iron", "Zinc", "Sulphur", "Copper"], ans: 2, exp: "Sulphur is a non-metal — it's a yellow solid, brittle, non-lustrous, and a poor conductor." },
+      { q: "Galvanisation involves coating iron with which metal?", opts: ["Gold", "Copper", "Zinc", "Tin"], ans: 2, exp: "Galvanisation coats iron with zinc. Zinc is more reactive and 'sacrifices itself' to protect iron!" },
+      { q: "Brass is an alloy of:", opts: ["Copper + Tin", "Copper + Zinc", "Iron + Carbon", "Aluminium + Copper"], ans: 1, exp: "Brass = Copper + Zinc. It's used in musical instruments and coins!" },
+      { q: "Which non-metal is a good conductor of electricity?", opts: ["Sulphur", "Oxygen", "Graphite", "Phosphorus"], ans: 2, exp: "Graphite (a form of carbon) is a special non-metal that conducts electricity — used in pencil leads!" },
+      { q: "What property makes metals produce a ringing sound?", opts: ["Ductility", "Malleability", "Sonority", "Conductivity"], ans: 2, exp: "Metals are sonorous — they produce a ringing sound when struck. That's why bells are made of metal!" },
+      { q: "Stainless steel is used for surgical instruments because:", opts: ["It is cheap", "It resists corrosion", "It is very heavy", "It is magnetic"], ans: 1, exp: "Stainless steel (Iron + Chromium + Nickel) resists corrosion — perfect for medical tools that must stay clean!" },
+      { q: "Which gas makes up about 78% of air and is a non-metal?", opts: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], ans: 2, exp: "Nitrogen makes up about 78% of the air we breathe. It's a non-metal gas used in fertilizers!" },
+    ];
+
+    let quizInitialized = false;
+    let currentQ = 0;
+    let quizScore = 0;
+    const quizResults = [];
+
+    function initQuiz() {
+      quizInitialized = true;
+      currentQ = 0;
+      quizScore = 0;
+      quizResults.length = 0;
+      renderProgress();
+      showQuestion();
+    }
+
+    function renderProgress() {
+      const prog = document.getElementById('quizProgress');
+      prog.innerHTML = '';
+      questions.forEach((q, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'qp-dot' + (i < currentQ ? (quizResults[i] ? ' done' : ' wrong-done') : i === currentQ ? ' current' : '');
+        prog.appendChild(dot);
+      });
+    }
+
+    function showQuestion() {
+      if (currentQ >= questions.length) { showQuizEnd(); return; }
+      renderProgress();
+      const q = questions[currentQ];
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-q">
+        <span>QUESTION ${currentQ + 1} OF ${questions.length}</span>
+        ${q.q}
+      </div>
+      <div class="options" id="optionsDiv">
+        ${q.opts.map((o, i) => `<button class="opt-btn" onclick="answerQ(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">NEXT QUESTION →</button>
+    </div>
+  `;
+    }
+
+    function answerQ(idx) {
+      const q = questions[currentQ];
+      const btns = document.querySelectorAll('.opt-btn');
+      btns.forEach(b => b.disabled = true);
+      const fb = document.getElementById('feedback');
+      const next = document.getElementById('nextBtn');
+
+      if (idx === q.ans) {
+        btns[idx].classList.add('correct');
+        fb.className = 'feedback show good';
+        fb.innerHTML = '✅ Correct! +25 XP<br><small>' + q.exp + '</small>';
+        addXP(25);
+        quizScore++;
+        quizResults.push(true);
+      } else {
+        btns[idx].classList.add('wrong');
+        btns[q.ans].classList.add('correct');
+        fb.className = 'feedback show bad';
+        fb.innerHTML = '❌ Not quite! The answer is <strong>' + q.opts[q.ans] + '</strong>.<br><small>' + q.exp + '</small>';
+        quizResults.push(false);
+      }
+      next.classList.add('show');
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      showQuestion();
+    }
+
+    function showQuizEnd() {
+      document.getElementById('quizContainer').style.display = 'none';
+      document.getElementById('quizProgress').innerHTML = '';
+      const end = document.getElementById('quizEnd');
+      end.style.display = 'block';
+      const pct = Math.round((quizScore / questions.length) * 100);
+      let emoji = pct >= 80 ? '🏆' : pct >= 60 ? '⭐' : '💪';
+      let msg = pct >= 80 ? 'Outstanding! You are a Metal Master!' : pct >= 60 ? 'Great effort! Keep revising!' : 'Good try! Review the Learn section and try again!';
+      end.innerHTML = `
+    <div class="end-screen">
+      <h2>${emoji} QUIZ COMPLETE!</h2>
+      <div class="final-score">${quizScore}/${questions.length}</div>
+      <p>${msg}</p>
+      <p style="color:var(--gold);font-size:0.85rem">Score: ${pct}% · XP Earned: ${quizScore * 25}</p>
+      <br>
+      <button class="restart-btn" onclick="restartQuiz()">↺ TRY AGAIN</button>
+    </div>
+  `;
+    }
+
+    function restartQuiz() {
+      document.getElementById('quizContainer').style.display = 'block';
+      document.getElementById('quizEnd').style.display = 'none';
+      quizInitialized = false;
+      initQuiz();
+    }
+  </script>
+</body>
+
+</html>

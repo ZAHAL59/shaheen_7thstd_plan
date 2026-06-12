@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔬 Changes Around Us</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1623;
+      --panel: #161f32;
+      --panel2: #1d2842;
+      --blue: #4D9FFF;
+      --purple: #A855F7;
+      --green: #22C55E;
+      --red: #EF4444;
+      --orange: #F97316;
+      --yellow: #FACC15;
+      --text: #E2E8F0;
+      --dim: #64748B;
+      --glow-blue: rgba(77, 159, 255, 0.25);
+      --glow-purple: rgba(168, 85, 247, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Particle background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(77, 159, 255, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: 28px 0 16px;
+    }
+
+    .header h1 {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(1.3rem, 4vw, 2.2rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      color: var(--dim);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* SCORE STRIP */
+    .score-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+
+    .score-box {
+      flex: 1;
+      min-width: 100px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .score-box .val {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .score-box .lbl {
+      font-size: 0.65rem;
+      color: var(--dim);
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    #xpVal {
+      color: var(--yellow);
+    }
+
+    #streakVal {
+      color: var(--orange);
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: 50px;
+      background: var(--panel);
+      border: 1.5px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--dim);
+      transition: all 0.25s;
+    }
+
+    .tab:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .tab.active {
+      background: rgba(77, 159, 255, 0.15);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* SECTION */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* COMPARE CARDS */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .compare-card {
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid;
+    }
+
+    .phys-card {
+      border-color: rgba(77, 159, 255, 0.4);
+      background: rgba(77, 159, 255, 0.05);
+    }
+
+    .chem-card {
+      border-color: rgba(168, 85, 247, 0.4);
+      background: rgba(168, 85, 247, 0.05);
+    }
+
+    .compare-card h3 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phys-card h3 {
+      color: var(--blue);
+    }
+
+    .chem-card h3 {
+      color: var(--purple);
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compare-list li {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      padding-left: 18px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .compare-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+    }
+
+    .phys-card .compare-list li::before {
+      color: var(--blue);
+    }
+
+    .chem-card .compare-list li::before {
+      color: var(--purple);
+    }
+
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .chip-blue {
+      background: rgba(77, 159, 255, 0.15);
+      color: var(--blue);
+      border: 1px solid rgba(77, 159, 255, 0.3);
+    }
+
+    .chip-purple {
+      background: rgba(168, 85, 247, 0.15);
+      color: var(--purple);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .info-card {
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 16px;
+    }
+
+    .info-card h3 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    /* REACTION INDICATORS */
+    .indicator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .indicator-card {
+      background: var(--panel2);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .indicator-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .indicator-card .ico {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .indicator-card .name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .indicator-card .desc {
+      font-size: 0.68rem;
+      color: var(--dim);
+      line-height: 1.4;
+    }
+
+    .indicator-card.active-ind {
+      background: rgba(249, 115, 22, 0.12);
+      border-color: var(--orange);
+    }
+
+    /* QUIZ */
+    .quiz-wrap {}
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .q-counter {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    .q-xp {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--yellow);
+    }
+
+    .progress-bar {
+      background: var(--panel2);
+      border-radius: 50px;
+      height: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      border-radius: 50px;
+      transition: width 0.5s ease;
+      box-shadow: 0 0 8px rgba(77, 159, 255, 0.5);
+    }
+
+    .q-card {
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid rgba(77, 159, 255, 0.15);
+    }
+
+    .q-type {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .opts {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt {
+      background: var(--panel2);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 13px 18px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: rgba(77, 159, 255, 0.08);
+      transform: translateX(6px);
+    }
+
+    .opt.correct {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .opt.wrong {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .result-box.show {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .result-box.ok {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: var(--green);
+    }
+
+    .result-box.no {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--red);
+    }
+
+    .q-nav {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .q-nav.show {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .next-q {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff;
+    }
+
+    .next-q:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 16px rgba(77, 159, 255, 0.4);
+    }
+
+    /* CLASSIFY GAME */
+    .classify-intro {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .classify-intro p {
+      color: var(--dim);
+      font-size: 0.88rem;
+    }
+
+    .scenario-card {
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .scenario-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      animation: bob 2s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .scenario-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .scenario-hint {
+      font-size: 0.8rem;
+      color: var(--dim);
+    }
+
+    .classify-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .cl-btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .phys-btn {
+      background: rgba(77, 159, 255, 0.2);
+      border: 2px solid var(--blue);
+      color: var(--blue);
+    }
+
+    .phys-btn:hover {
+      background: rgba(77, 159, 255, 0.35);
+      transform: scale(1.05);
+    }
+
+    .chem-btn {
+      background: rgba(168, 85, 247, 0.2);
+      border: 2px solid var(--purple);
+      color: var(--purple);
+    }
+
+    .chem-btn:hover {
+      background: rgba(168, 85, 247, 0.35);
+      transform: scale(1.05);
+    }
+
+    .cl-feedback {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 30px;
+    }
+
+    .cl-score {
+      text-align: center;
+      margin-top: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    /* COMBUSTION */
+    .comb-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .comb-card {
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .comb-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .comb-card .comb-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .comb-card h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .comb-card p {
+      font-size: 0.78rem;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+
+    .rapid-card {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .rapid-card h4 {
+      color: var(--red);
+    }
+
+    .spont-card {
+      border-color: rgba(249, 115, 22, 0.4);
+      background: rgba(249, 115, 22, 0.05);
+    }
+
+    .spont-card h4 {
+      color: var(--orange);
+    }
+
+    .slow-card {
+      border-color: rgba(250, 204, 21, 0.4);
+      background: rgba(250, 204, 21, 0.05);
+    }
+
+    .slow-card h4 {
+      color: var(--yellow);
+    }
+
+    .explo-card {
+      border-color: rgba(168, 85, 247, 0.4);
+      background: rgba(168, 85, 247, 0.05);
+    }
+
+    .explo-card h4 {
+      color: var(--purple);
+    }
+
+    /* END SCREEN */
+    .end-wrap {
+      background: var(--panel);
+      border-radius: 24px;
+      padding: 36px;
+      text-align: center;
+      border: 2px solid rgba(77, 159, 255, 0.3);
+    }
+
+    .end-wrap h2 {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.4rem;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .big-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--yellow);
+      margin: 16px 0;
+    }
+
+    .end-wrap p {
+      color: var(--dim);
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .retry-btn {
+      padding: 12px 32px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      border: none;
+      border-radius: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .retry-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--panel2);
+      color: var(--dim);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.4s;
+    }
+
+    .badge.on {
+      background: rgba(250, 204, 21, 0.15);
+      color: var(--yellow);
+      border-color: var(--yellow);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.2);
+    }
+
+    @media(max-width:600px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .classify-btns {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h1>🔬 CHANGES AROUND US</h1>
+      <p>Chapter 5 · Science Lab · 7th Standard</p>
+    </div>
+
+    <div class="score-strip">
+      <div class="score-box">
+        <div class="val" id="xpVal">0</div>
+        <div class="lbl">⚡ TOTAL XP</div>
+      </div>
+      <div class="score-box">
+        <div class="val" id="streakVal">0</div>
+        <div class="lbl">🔥 STREAK</div>
+      </div>
+      <div class="score-box">
+        <div class="val" id="correctVal">0</div>
+        <div class="lbl">✅ CORRECT</div>
+      </div>
+      <div class="score-box">
+        <div class="val" id="levelVal">1</div>
+        <div class="lbl">🏆 LEVEL</div>
+      </div>
+    </div>
+
+    <div class="badges">
+      <div class="badge" id="b1">🔵 Physics Fan</div>
+      <div class="badge" id="b2">🔴 Chem Champ</div>
+      <div class="badge" id="b3">🔥 Combustion King</div>
+      <div class="badge" id="b4">⭐ Science Star</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('learn')">📖 LEARN</div>
+      <div class="tab" onclick="switchTab('classify')">🎮 CLASSIFY!</div>
+      <div class="tab" onclick="switchTab('indicators')">🧪 INDICATORS</div>
+      <div class="tab" onclick="switchTab('combustion')">🔥 COMBUSTION</div>
+      <div class="tab" onclick="switchTab('quiz')">🧠 QUIZ</div>
+    </div>
+
+    <!-- LEARN -->
+    <div class="section active" id="learn">
+      <div class="compare-grid">
+        <div class="compare-card phys-card">
+          <h3>🔵 PHYSICAL CHANGES</h3>
+          <ul class="compare-list">
+            <li>No new substance is formed</li>
+            <li>Usually reversible</li>
+            <li>Only shape, size, or state changes</li>
+            <li>No change in chemical composition</li>
+          </ul>
+          <div class="example-chips">
+            <span class="chip chip-blue">🧊 Ice melting</span>
+            <span class="chip chip-blue">📄 Tearing paper</span>
+            <span class="chip chip-blue">🫧 Boiling water</span>
+            <span class="chip chip-blue">🪟 Breaking glass</span>
+          </div>
+        </div>
+        <div class="compare-card chem-card">
+          <h3>🔴 CHEMICAL CHANGES</h3>
+          <ul class="compare-list">
+            <li>New substance(s) are formed</li>
+            <li>Usually irreversible</li>
+            <li>Change in chemical properties</li>
+            <li>Energy change (heat/light/gas)</li>
+          </ul>
+          <div class="example-chips">
+            <span class="chip chip-purple">🔥 Burning wood</span>
+            <span class="chip chip-purple">🦷 Milk souring</span>
+            <span class="chip chip-purple">⚙️ Rusting iron</span>
+            <span class="chip chip-purple">💥 Cooking food</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🔄 REVERSIBLE vs IRREVERSIBLE CHANGES</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <p style="font-size:0.75rem;color:var(--blue);font-weight:700;margin-bottom:8px">REVERSIBLE ↩️</p>
+            <p style="font-size:0.8rem;color:var(--dim);line-height:1.6">Changes that can be undone — original substance
+              can be recovered. <span style="color:var(--text)">Melting, freezing, dissolving sugar in water.</span></p>
+          </div>
+          <div>
+            <p style="font-size:0.75rem;color:var(--red);font-weight:700;margin-bottom:8px">IRREVERSIBLE ❌</p>
+            <p style="font-size:0.8rem;color:var(--dim);line-height:1.6">Cannot be easily reversed — new substance is
+              formed. <span style="color:var(--text)">Burning paper, baking a cake, rusting of iron.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🦷 RUSTING — A Chemical Change</h3>
+        <p style="font-size:0.85rem;color:var(--dim);line-height:1.8">
+          When iron reacts with <span style="color:var(--blue)">oxygen</span> and <span
+            style="color:var(--blue)">water</span>, a new reddish-brown substance called <span
+            style="color:var(--orange);font-weight:700">rust (iron oxide, Fe₂O₃)</span> forms. This is a chemical change
+          because a new substance is formed and the change cannot be reversed. Rust weakens iron structures!
+        </p>
+      </div>
+    </div>
+
+    <!-- CLASSIFY GAME -->
+    <div class="section" id="classify">
+      <div class="classify-intro">
+        <p>👇 Read each scenario and classify it! Earn 20 XP per correct answer.</p>
+      </div>
+
+      <div class="scenario-card" id="scenarioCard">
+        <div class="scenario-icon" id="scenIcon">⏳</div>
+        <div class="scenario-text" id="scenText">Loading scenario...</div>
+        <div class="scenario-hint" id="scenHint"></div>
+      </div>
+
+      <div class="classify-btns">
+        <button class="cl-btn phys-btn" onclick="classify('physical')">🔵 PHYSICAL</button>
+        <button class="cl-btn chem-btn" onclick="classify('chemical')">🔴 CHEMICAL</button>
+      </div>
+      <div class="cl-feedback" id="clFeedback"></div>
+      <div class="cl-score" id="clScore">Score: 0 / 0</div>
+    </div>
+
+    <!-- INDICATORS -->
+    <div class="section" id="indicators">
+      <div class="info-card">
+        <h3>🧪 HOW TO DETECT A CHEMICAL REACTION</h3>
+        <p style="font-size:0.82rem;color:var(--dim);margin-bottom:16px;line-height:1.6">These are the <span
+            style="color:var(--orange)">signs (indicators)</span> that tell us a chemical change is happening. Tap each
+          one to explore!</p>
+        <div class="indicator-grid">
+          <div class="indicator-card" onclick="toggleInd(this)">
+            <div class="ico">💨</div>
+            <div class="name">GAS EVOLVED</div>
+            <div class="desc">Tap to learn more!</div>
+          </div>
+          <div class="indicator-card" onclick="toggleInd(this)">
+            <div class="ico">🌡️</div>
+            <div class="name">TEMPERATURE CHANGE</div>
+            <div class="desc">Tap to learn more!</div>
+          </div>
+          <div class="indicator-card" onclick="toggleInd(this)">
+            <div class="ico">🎨</div>
+            <div class="name">COLOUR CHANGE</div>
+            <div class="desc">Tap to learn more!</div>
+          </div>
+          <div class="indicator-card" onclick="toggleInd(this)">
+            <div class="ico">🪨</div>
+            <div class="name">PRECIPITATE FORMS</div>
+            <div class="desc">Tap to learn more!</div>
+          </div>
+          <div class="indicator-card" onclick="toggleInd(this)">
+            <div class="ico">💡</div>
+            <div class="name">LIGHT EMITTED</div>
+            <div class="desc">Tap to learn more!</div>
+          </div>
+          <div class="indicator-card" onclick="toggleInd(this)">
+            <div class="ico">👃</div>
+            <div class="name">SMELL CHANGE</div>
+            <div class="desc">Tap to learn more!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🌿 NATURAL INDICATORS — ACID & BASE DETECTION</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
+          <div style="background:var(--panel2);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.06)">
+            <div style="font-size:1.5rem">🌺</div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--orange);margin:6px 0 4px">Litmus</div>
+            <div style="font-size:0.72rem;color:var(--dim)">Red in acid, Blue in base. Most common indicator.</div>
+          </div>
+          <div style="background:var(--panel2);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.06)">
+            <div style="font-size:1.5rem">🌸</div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--purple);margin:6px 0 4px">Turmeric</div>
+            <div style="font-size:0.72rem;color:var(--dim)">Yellow in acid/neutral, Red in base!</div>
+          </div>
+          <div style="background:var(--panel2);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.06)">
+            <div style="font-size:1.5rem">🍇</div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--blue);margin:6px 0 4px">China Rose</div>
+            <div style="font-size:0.72rem;color:var(--dim)">Pink/red in acid, Green in base!</div>
+          </div>
+          <div style="background:var(--panel2);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.06)">
+            <div style="font-size:1.5rem">🫙</div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--green);margin:6px 0 4px">Phenolphthalein</div>
+            <div style="font-size:0.72rem;color:var(--dim)">Colourless in acid, Pink in base!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBUSTION -->
+    <div class="section" id="combustion">
+      <div class="info-card">
+        <h3>🔥 WHAT IS COMBUSTION?</h3>
+        <p style="font-size:0.85rem;color:var(--dim);line-height:1.8">
+          Combustion is a <span style="color:var(--orange);font-weight:700">chemical change</span> in which a substance
+          reacts with <span style="color:var(--blue)">oxygen</span> to produce heat and light. Three things are needed:
+          <span style="color:var(--red)">Fuel + Oxygen + Ignition temperature</span> (the "Fire Triangle").
+        </p>
+      </div>
+
+      <div class="comb-types">
+        <div class="comb-card rapid-card">
+          <div class="comb-icon">🔥</div>
+          <h4>RAPID COMBUSTION</h4>
+          <p>Burns quickly, producing heat and light almost instantly. Example: burning of LPG gas in a stove.</p>
+        </div>
+        <div class="comb-card spont-card">
+          <div class="comb-icon">⚡</div>
+          <h4>SPONTANEOUS COMBUSTION</h4>
+          <p>Catches fire on its own without any external heat. Example: white phosphorus burns in air by itself!</p>
+        </div>
+        <div class="comb-card slow-card">
+          <div class="comb-icon">🌡️</div>
+          <h4>SLOW COMBUSTION</h4>
+          <p>Burning happens slowly without flame. Example: respiration in our body, rusting of iron.</p>
+        </div>
+        <div class="comb-card explo-card">
+          <div class="comb-icon">💥</div>
+          <h4>EXPLOSION</h4>
+          <p>Instantaneous burning with large amounts of gas and sound. Example: firecrackers, gunpowder.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>💡 THE FIRE TRIANGLE</h3>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+          <div style="font-size:4rem;text-align:center">🔺</div>
+          <div style="flex:1">
+            <p style="font-size:0.85rem;line-height:1.8;color:var(--dim)">
+              Fire needs THREE things. Remove ANY one and fire goes out!<br>
+              🔴 <span style="color:var(--red)">FUEL</span> — the substance that burns (wood, gas, paper)<br>
+              🔵 <span style="color:var(--blue)">OXYGEN</span> — from the air (21% of air is oxygen)<br>
+              🟡 <span style="color:var(--yellow)">HEAT</span> — enough to reach ignition temperature
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🌍 EVERYDAY EXAMPLES</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px">
+          <div
+            style="background:var(--panel2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);text-align:center">
+            <div style="font-size:1.5rem">🍳</div>
+            <div style="font-size:0.75rem;color:var(--orange);font-weight:700;margin-top:6px">Cooking Food</div>
+            <div style="font-size:0.68rem;color:var(--dim)">Chemical change — new substances form</div>
+          </div>
+          <div
+            style="background:var(--panel2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);text-align:center">
+            <div style="font-size:1.5rem">🍞</div>
+            <div style="font-size:0.75rem;color:var(--orange);font-weight:700;margin-top:6px">Baking Bread</div>
+            <div style="font-size:0.68rem;color:var(--dim)">CO₂ is released — chemical change</div>
+          </div>
+          <div
+            style="background:var(--panel2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);text-align:center">
+            <div style="font-size:1.5rem">🧊</div>
+            <div style="font-size:0.75rem;color:var(--blue);font-weight:700;margin-top:6px">Ice → Water</div>
+            <div style="font-size:0.68rem;color:var(--dim)">Physical change — no new substance</div>
+          </div>
+          <div
+            style="background:var(--panel2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);text-align:center">
+            <div style="font-size:1.5rem">🪵</div>
+            <div style="font-size:0.75rem;color:var(--red);font-weight:700;margin-top:6px">Burning Wood</div>
+            <div style="font-size:0.68rem;color:var(--dim)">Chemical change — ash + CO₂ formed</div>
+          </div>
+          <div
+            style="background:var(--panel2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);text-align:center">
+            <div style="font-size:1.5rem">📄</div>
+            <div style="font-size:0.75rem;color:var(--blue);font-weight:700;margin-top:6px">Cutting Paper</div>
+            <div style="font-size:0.68rem;color:var(--dim)">Physical change — same substance</div>
+          </div>
+          <div
+            style="background:var(--panel2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);text-align:center">
+            <div style="font-size:1.5rem">🥛</div>
+            <div style="font-size:0.75rem;color:var(--purple);font-weight:700;margin-top:6px">Curd from Milk</div>
+            <div style="font-size:0.68rem;color:var(--dim)">Chemical change — new taste & texture</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="quiz">
+      <div class="q-header">
+        <span class="q-counter" id="qCounter">Q 1 / 10</span>
+        <span class="q-xp" id="qXP">+30 XP</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="qProgress" style="width:0%"></div>
+      </div>
+      <div id="quizMain"></div>
+      <div id="quizEndScreen" style="display:none"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // GLOBAL STATE
+    let xp = 0, streak = 0, correct = 0, level = 1;
+
+    function addXP(n) {
+      xp += n;
+      streak++;
+      correct++;
+      level = Math.floor(xp / 100) + 1;
+      update();
+      checkBadges();
+    }
+    function missXP() {
+      streak = 0;
+      update();
+    }
+    function update() {
+      document.getElementById('xpVal').textContent = xp;
+      document.getElementById('streakVal').textContent = streak;
+      document.getElementById('correctVal').textContent = correct;
+      document.getElementById('levelVal').textContent = level;
+    }
+    function checkBadges() {
+      if (xp >= 60) document.getElementById('b1').classList.add('on');
+      if (xp >= 150) document.getElementById('b2').classList.add('on');
+      if (xp >= 250) document.getElementById('b3').classList.add('on');
+      if (xp >= 400) document.getElementById('b4').classList.add('on');
+    }
+
+    // TABS
+    function switchTab(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active');
+      if (id === 'quiz' && !quizReady) startQuiz();
+      if (id === 'classify' && !classifyReady) startClassify();
+    }
+
+    // INDICATORS
+    const indDescs = [
+      'Bubbles of gas form during the reaction. E.g., vinegar + baking soda makes CO₂ bubbles!',
+      'Heat is released (exothermic) or absorbed (endothermic). E.g., burning gives out heat.',
+      'The solution or substance changes colour. E.g., litmus turns red in acid!',
+      'A solid (precipitate) forms from a liquid mixture. E.g., mixing two solutions makes a cloudy solid.',
+      'Flame or glow is produced. E.g., burning magnesium produces brilliant white light.',
+      'A new smell appears. E.g., cooking food produces aromas as new substances form.',
+    ];
+    function toggleInd(el) {
+      const idx = Array.from(document.querySelectorAll('.indicator-card')).indexOf(el);
+      if (el.classList.contains('active-ind')) return;
+      el.classList.add('active-ind');
+      el.querySelector('.desc').textContent = indDescs[idx];
+      addXP(10);
+    }
+
+    // CLASSIFY GAME
+    const scenarios = [
+      { icon: '🧊', text: 'Ice melts into water when left in the sun.', hint: 'Does a new substance form?', ans: 'physical' },
+      { icon: '🔥', text: 'A piece of paper catches fire and burns completely.', hint: 'Can you get the paper back?', ans: 'chemical' },
+      { icon: '🍞', text: 'A loaf of bread is cut into two slices.', hint: 'Is the bread chemically different now?', ans: 'physical' },
+      { icon: '🥛', text: 'Milk is left outside and turns sour (curd forms).', hint: 'Is the taste and composition different?', ans: 'chemical' },
+      { icon: '💧', text: 'Water vapour cools and condenses on a cold glass.', hint: 'Is the substance (water) the same?', ans: 'physical' },
+      { icon: '⚙️', text: 'Iron left in rain water develops orange-brown rust.', hint: 'Iron oxide is a new substance!', ans: 'chemical' },
+      { icon: '🧂', text: 'Sugar dissolves in water and can be recovered by evaporation.', hint: 'Can we get the sugar back?', ans: 'physical' },
+      { icon: '🍳', text: 'An egg is cooked in a pan — it solidifies and hardens.', hint: 'Can you reverse cooking an egg?', ans: 'chemical' },
+      { icon: '🪟', text: 'A glass window breaks into many pieces.', hint: 'Is the chemical composition changed?', ans: 'physical' },
+      { icon: '🌿', text: 'Green leaves turn yellow in autumn.', hint: 'Chlorophyll changes chemically!', ans: 'chemical' },
+      { icon: '🫧', text: 'Baking soda is added to vinegar — bubbles appear.', hint: 'CO₂ gas is produced — new substance!', ans: 'chemical' },
+      { icon: '🧊', text: 'Liquid water is frozen into ice cubes.', hint: 'Is it still water? H₂O?', ans: 'physical' },
+    ];
+
+    let classifyReady = false;
+    let clIdx = 0, clScore = 0, clTotal = 0;
+    let shuffled = [];
+
+    function startClassify() {
+      classifyReady = true;
+      shuffled = [...scenarios].sort(() => Math.random() - 0.5);
+      clIdx = 0; clScore = 0; clTotal = 0;
+      showScenario();
+    }
+    function showScenario() {
+      if (clIdx >= shuffled.length) clIdx = 0;
+      const s = shuffled[clIdx];
+      document.getElementById('scenIcon').textContent = s.icon;
+      document.getElementById('scenText').textContent = s.text;
+      document.getElementById('scenHint').textContent = '💡 Hint: ' + s.hint;
+      document.getElementById('clFeedback').textContent = '';
+      document.querySelectorAll('.cl-btn').forEach(b => b.disabled = false);
+    }
+    function classify(type) {
+      const s = shuffled[clIdx];
+      clTotal++;
+      document.querySelectorAll('.cl-btn').forEach(b => b.disabled = true);
+      const fb = document.getElementById('clFeedback');
+      if (type === s.ans) {
+        fb.style.color = 'var(--green)';
+        fb.textContent = '✅ Correct! +20 XP';
+        addXP(20);
+        clScore++;
+      } else {
+        fb.style.color = 'var(--red)';
+        fb.textContent = `❌ It's a ${s.ans} change! Try the next one.`;
+        missXP();
+      }
+      document.getElementById('clScore').textContent = `Score: ${clScore} / ${clTotal}`;
+      setTimeout(() => {
+        clIdx++;
+        showScenario();
+      }, 1800);
+    }
+
+    // QUIZ
+    const qs = [
+      { q: "Which of the following is a CHEMICAL change?", opts: ["Melting ice", "Tearing paper", "Burning wood", "Dissolving sugar"], ans: 2, exp: "Burning wood produces ash and gases (CO₂) — completely new substances are formed!" },
+      { q: "Rusting of iron is an example of:", opts: ["Physical change", "Reversible change", "Chemical change", "No change"], ans: 2, exp: "Rusting forms iron oxide (Fe₂O₃) — a new substance. So it's a chemical change!" },
+      { q: "Which is a REVERSIBLE change?", opts: ["Burning paper", "Cooking food", "Melting wax", "Making curd"], ans: 2, exp: "Melted wax can be solidified again by cooling — so it's reversible!" },
+      { q: "What is the chemical formula of rust?", opts: ["Fe₃O₄", "Fe₂O₃", "FeO", "FeCO₃"], ans: 1, exp: "Rust is iron(III) oxide, Fe₂O₃ — formed when iron reacts with oxygen and water." },
+      { q: "What does litmus paper turn in an acid?", opts: ["Blue", "Green", "Red", "Yellow"], ans: 2, exp: "Litmus is a natural indicator. It turns RED in acids and BLUE in bases!" },
+      { q: "What are the three things needed for combustion (the Fire Triangle)?", opts: ["Water, fuel, ash", "Fuel, oxygen, heat", "Carbon, heat, water", "Oxygen, carbon, nitrogen"], ans: 1, exp: "The fire triangle = Fuel + Oxygen + Heat (ignition temperature). Remove any one → fire stops!" },
+      { q: "Which of the following is NOT a sign of a chemical reaction?", opts: ["Gas is evolved", "Temperature changes", "A solid precipitate forms", "Sugar dissolves in water"], ans: 3, exp: "Sugar dissolving is a physical change — no new substance forms. All others are chemical reaction indicators!" },
+      { q: "Spontaneous combustion means:", opts: ["Fire that needs a match", "Fire produced without external heat", "Fire that burns slowly", "Fire that produces no light"], ans: 1, exp: "White phosphorus is a classic example — it catches fire on its own in air without any ignition!" },
+      { q: "Making curd from milk is a:", opts: ["Physical change", "Reversible change", "Chemical change", "None of the above"], ans: 2, exp: "Curd cannot be turned back to milk — it's irreversible and a new substance (lactic acid) is formed!" },
+      { q: "Cutting a piece of cloth is a:", opts: ["Chemical change", "Irreversible change", "Physical change", "Combustion"], ans: 2, exp: "Cutting only changes the shape/size of the cloth — the chemical composition remains the same!" },
+    ];
+
+    let quizReady = false;
+    let curQ = 0, qScore = 0;
+    const qResults = [];
+
+    function startQuiz() {
+      quizReady = true;
+      curQ = 0; qScore = 0; qResults.length = 0;
+      renderQ();
+    }
+    function renderQ() {
+      if (curQ >= qs.length) { showEnd(); return; }
+      const pct = (curQ / qs.length) * 100;
+      document.getElementById('qProgress').style.width = pct + '%';
+      document.getElementById('qCounter').textContent = `Q ${curQ + 1} / ${qs.length}`;
+      document.getElementById('qXP').textContent = '+30 XP';
+      const q = qs[curQ];
+      document.getElementById('quizMain').innerHTML = `
+    <div class="q-card">
+      <div class="q-type">QUESTION ${curQ + 1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts">
+        ${q.opts.map((o, i) => `<button class="opt" onclick="ansQ(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
+      </div>
+      <div class="result-box" id="resBx"></div>
+      <div class="q-nav" id="qNav">
+        <button class="nav-btn next-q" onclick="nextQ()">NEXT →</button>
+      </div>
+    </div>
+  `;
+    }
+    function ansQ(i) {
+      const q = qs[curQ];
+      document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+      const rb = document.getElementById('resBx');
+      const nav = document.getElementById('qNav');
+      if (i === q.ans) {
+        document.querySelectorAll('.opt')[i].classList.add('correct');
+        rb.className = 'result-box show ok';
+        rb.innerHTML = '✅ Correct! +30 XP<br><small>' + q.exp + '</small>';
+        addXP(30);
+        qScore++;
+        qResults.push(true);
+      } else {
+        document.querySelectorAll('.opt')[i].classList.add('wrong');
+        document.querySelectorAll('.opt')[q.ans].classList.add('correct');
+        rb.className = 'result-box show no';
+        rb.innerHTML = '❌ The answer is <strong>' + q.opts[q.ans] + '</strong>.<br><small>' + q.exp + '</small>';
+        missXP();
+        qResults.push(false);
+      }
+      nav.classList.add('show');
+    }
+    function nextQ() { curQ++; renderQ(); }
+    function showEnd() {
+      document.getElementById('quizMain').style.display = 'none';
+      const end = document.getElementById('quizEndScreen');
+      end.style.display = 'block';
+      const pct = Math.round((qScore / qs.length) * 100);
+      const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '⭐' : '💪';
+      const msg = pct >= 80 ? 'You are a Science Star! Amazing work!' : pct >= 60 ? 'Good job! A bit more revision and you\'ll ace it!' : 'Keep going — read the Learn tab and try again!';
+      end.innerHTML = `
+    <div class="end-wrap">
+      <h2>${emoji} QUIZ COMPLETE!</h2>
+      <div class="big-num">${qScore}/${qs.length}</div>
+      <p>${msg}</p>
+      <p style="color:var(--yellow);font-size:0.8rem">${pct}% score · +${qScore * 30} XP earned</p>
+      <br>
+      <button class="retry-btn" onclick="retryQuiz()">↺ TRY AGAIN</button>
+    </div>
+  `;
+    }
+    function retryQuiz() {
+      document.getElementById('quizMain').style.display = 'block';
+      document.getElementById('quizEndScreen').style.display = 'none';
+      quizReady = false;
+      startQuiz();
+    }
+  </script>
+</body>
+
+</html>

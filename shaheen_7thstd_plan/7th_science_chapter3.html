@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electricity: Circuits & Components — Class 7 Science</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-space: #060913;
+      --bg-card: #0d1326;
+      --border-dim: #1c2e4e;
+      --neon-cyan: #00e5ff;
+      --neon-yellow: #ffe600;
+      --neon-green: #39ff14;
+      --neon-magenta: #ff007f;
+      --neon-orange: #ff6b00;
+      --text-bright: #f1f5f9;
+      --text-dim: #6b7c96;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background: var(--bg-space);
+      color: var(--text-bright);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .grid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(28, 46, 78, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(28, 46, 78, .12) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: -1;
+    }
+
+    .app-frame {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed var(--border-dim);
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      background: linear-gradient(45deg, var(--neon-yellow), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    header p {
+      color: var(--text-dim);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    /* HUD */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .hud-slot {
+      text-align: center;
+    }
+
+    .hud-slot span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+    }
+
+    .hud-slot div {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      margin-top: 3px;
+    }
+
+    /* TABS */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      background: var(--bg-card);
+      border: 2px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: all .2s;
+    }
+
+    .tab:hover {
+      border-color: var(--neon-yellow);
+      color: #fff;
+    }
+
+    .tab.active {
+      border-color: var(--neon-yellow);
+      background: linear-gradient(145deg, rgba(255, 230, 0, .08), transparent);
+      color: var(--neon-yellow);
+      box-shadow: 0 0 14px rgba(255, 230, 0, .12);
+    }
+
+    .tab .tab-icon {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* WORKBENCH */
+    .workbench {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .6);
+      min-height: 480px;
+    }
+
+    /* SHARED COMPONENTS */
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      color: var(--neon-cyan);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--border-dim);
+      padding: 11px 18px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all .2s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .action-btn:hover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 229, 255, .06);
+    }
+
+    .action-btn.primary {
+      background: rgba(0, 229, 255, .1);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+    }
+
+    .console {
+      width: 100%;
+      background: #040710;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      color: var(--neon-yellow);
+      text-align: center;
+      line-height: 1.5;
+      margin-top: 12px;
+      border: 1px solid var(--border-dim);
+    }
+
+    .quiz-option {
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all .2s;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--neon-green);
+      background: rgba(57, 255, 20, .04);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--neon-green) !important;
+      background: rgba(57, 255, 20, .1) !important;
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--neon-magenta) !important;
+      background: rgba(255, 0, 127, .08) !important;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--bg-card);
+      border-left: 4px solid var(--neon-cyan);
+      padding: 14px 22px;
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .5);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all .3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MODULE 1 - Electric Current: Waterfall analogy */
+    .flow-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pipe-container {
+      background: #040a18;
+      border: 2px solid var(--border-dim);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      min-height: 280px;
+    }
+
+    .pipe-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .circuit-pipe {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pipe-section {
+      width: 60px;
+      height: 36px;
+      background: linear-gradient(90deg, #0a2040, #0d2e5a);
+      border: 1px solid #1e4080;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .electron {
+      width: 10px;
+      height: 10px;
+      background: var(--neon-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--neon-cyan);
+      position: absolute;
+      animation: flowAnim 1.5s linear infinite;
+    }
+
+    @keyframes flowAnim {
+      0% {
+        top: 0;
+        left: 10%
+      }
+
+      100% {
+        top: calc(100% - 10px);
+        left: 80%
+      }
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .info-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      color: var(--neon-yellow);
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, .85);
+    }
+
+    .info-card .highlight {
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    .meter-box {
+      background: #04060e;
+      border: 2px solid var(--neon-cyan);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .meter-box .meter-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--neon-cyan);
+    }
+
+    .meter-box .meter-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .slider-row label {
+      font-size: 12px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      flex: 1;
+      accent-color: var(--neon-cyan);
+    }
+
+    .fact-pill {
+      display: inline-block;
+      background: rgba(0, 229, 255, .08);
+      border: 1px solid rgba(0, 229, 255, .3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 11px;
+      color: var(--neon-cyan);
+      margin: 4px;
+    }
+
+    /* MODULE 2 - Circuit Builder */
+    .circuit-canvas {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    .build-area {
+      background: #040a18;
+      border: 2px dashed var(--border-dim);
+      border-radius: 14px;
+      min-height: 320px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .component-shelf {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comp-btn {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .comp-btn:hover {
+      border-color: var(--neon-yellow);
+      background: rgba(255, 230, 0, .04);
+    }
+
+    .comp-btn.placed {
+      border-color: var(--neon-green);
+      background: rgba(57, 255, 20, .06);
+      opacity: .6;
+      cursor: default;
+    }
+
+    .comp-icon {
+      font-size: 22px;
+    }
+
+    .comp-info {
+      flex: 1;
+    }
+
+    .comp-info .comp-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .comp-info .comp-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .circuit-svg-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .circuit-status {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .bulb-glow {
+      transition: all .5s;
+      filter: drop-shadow(0 0 0px transparent);
+    }
+
+    .bulb-glow.lit {
+      filter: drop-shadow(0 0 12px var(--neon-yellow));
+    }
+
+    /* MODULE 3 - Cells & Batteries */
+    .battery-lab {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .cell-assembly {
+      background: #040a18;
+      border: 2px solid var(--border-dim);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .cell-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cell-body {
+      width: 52px;
+      height: 32px;
+      background: linear-gradient(90deg, #ff6b00, #c44400);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .cell-body::after {
+      content: '+';
+      position: absolute;
+      right: -10px;
+      font-weight: 900;
+      color: var(--neon-green);
+      font-size: 14px;
+    }
+
+    .cell-body::before {
+      content: '-';
+      position: absolute;
+      left: -10px;
+      font-weight: 900;
+      color: var(--neon-magenta);
+      font-size: 14px;
+    }
+
+    .add-cell-btn {
+      background: rgba(255, 107, 0, .1);
+      border: 1px dashed var(--neon-orange);
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      color: var(--neon-orange);
+      font-weight: 700;
+      font-size: 13px;
+      transition: all .2s;
+    }
+
+    .add-cell-btn:hover {
+      background: rgba(255, 107, 0, .2);
+    }
+
+    .voltage-bar {
+      height: 12px;
+      background: var(--border-dim);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .voltage-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-orange), var(--neon-yellow));
+      border-radius: 6px;
+      transition: width .5s;
+    }
+
+    .cell-info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .mini-card h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      color: var(--neon-orange);
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, .8);
+    }
+
+    /* MODULE 4 - Conductors & Insulators */
+    .sort-game {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .item-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .drag-item {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all .2s;
+    }
+
+    .drag-item:hover {
+      border-color: var(--neon-cyan);
+    }
+
+    .drop-zone {
+      background: #04060e;
+      border: 2px dashed var(--border-dim);
+      border-radius: 12px;
+      min-height: 200px;
+      padding: 14px;
+      transition: all .2s;
+    }
+
+    .drop-zone.conductor-zone {
+      border-color: rgba(0, 229, 255, .3);
+    }
+
+    .drop-zone.insulator-zone {
+      border-color: rgba(255, 0, 127, .3);
+    }
+
+    .drop-zone h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .drop-zone.conductor-zone h3 {
+      color: var(--neon-cyan);
+    }
+
+    .drop-zone.insulator-zone h3 {
+      color: var(--neon-magenta);
+    }
+
+    .placed-item {
+      display: inline-block;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      margin: 4px;
+    }
+
+    .placed-item.correct {
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+    }
+
+    .placed-item.wrong {
+      border-color: var(--neon-magenta);
+      color: var(--neon-magenta);
+    }
+
+    /* MODULE 5 - Circuit Diagrams */
+    .symbol-match {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .symbol-card {
+      background: rgba(255, 255, 255, .02);
+      border: 2px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s;
+    }
+
+    .symbol-card:hover {
+      border-color: var(--neon-cyan);
+    }
+
+    .symbol-card.selected {
+      border-color: var(--neon-yellow);
+      background: rgba(255, 230, 0, .06);
+    }
+
+    .symbol-card.matched {
+      border-color: var(--neon-green);
+      background: rgba(57, 255, 20, .06);
+    }
+
+    .symbol-card svg {
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .symbol-card .sym-label {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .name-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .name-chip {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      text-align: center;
+      transition: all .2s;
+    }
+
+    .name-chip:hover {
+      border-color: var(--neon-yellow);
+    }
+
+    .name-chip.selected {
+      border-color: var(--neon-yellow);
+      background: rgba(255, 230, 0, .06);
+    }
+
+    .name-chip.matched {
+      border-color: var(--neon-green);
+      background: rgba(57, 255, 20, .06);
+      cursor: default;
+    }
+
+    /* MODULE 6 - Switches & Safety */
+    .safety-lab {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .switch-demo {
+      background: #04080f;
+      border: 2px solid var(--border-dim);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .switch-body {
+      width: 100px;
+      height: 50px;
+      background: #0d1a2a;
+      border: 2px solid var(--border-dim);
+      border-radius: 25px;
+      position: relative;
+      cursor: pointer;
+      transition: all .3s;
+      margin: 20px 0;
+    }
+
+    .switch-body.on {
+      background: rgba(57, 255, 20, .1);
+      border-color: var(--neon-green);
+    }
+
+    .switch-knob {
+      width: 42px;
+      height: 42px;
+      background: #1e3050;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      transition: all .3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+    }
+
+    .switch-body.on .switch-knob {
+      left: 52px;
+      background: var(--neon-green);
+    }
+
+    .circuit-light {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+      border: 3px solid var(--border-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: all .5s;
+      margin-top: 10px;
+    }
+
+    .circuit-light.on {
+      background: rgba(255, 230, 0, .15);
+      border-color: var(--neon-yellow);
+      box-shadow: 0 0 30px rgba(255, 230, 0, .4);
+    }
+
+    .safety-quiz {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .safety-scenario {
+      background: rgba(255, 107, 0, .06);
+      border-left: 4px solid var(--neon-orange);
+      border-radius: 0 12px 12px 0;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .safety-scenario h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--neon-orange);
+      margin-bottom: 8px;
+    }
+
+    .safety-scenario p {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* MODULE 7 - Series & Parallel */
+    .sp-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .circuit-type-card {
+      background: #040a18;
+      border: 2px solid var(--border-dim);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .circuit-type-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .circuit-type-card.series-card h3 {
+      color: var(--neon-cyan);
+    }
+
+    .circuit-type-card.parallel-card h3 {
+      color: var(--neon-magenta);
+    }
+
+    .bulb-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .bulb-mini {
+      width: 36px;
+      height: 48px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .bulb-mini svg {
+      transition: all .3s;
+    }
+
+    .wire-h {
+      width: 30px;
+      height: 3px;
+      background: var(--neon-cyan);
+      border-radius: 2px;
+    }
+
+    .wire-h.magenta {
+      background: var(--neon-magenta);
+    }
+
+    .parallel-wires {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .p-wire-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .demo-stats {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: #04060e;
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box .stat-v {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--neon-yellow);
+    }
+
+    .stat-box .stat-l {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* COMPLETION SCREEN */
+    .completion-screen {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .completion-screen .trophy {
+      font-size: 64px;
+      margin-bottom: 16px;
+      animation: bounce 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes bounce {
+      0% {
+        transform: scale(1)
+      }
+
+      100% {
+        transform: scale(1.1)
+      }
+    }
+
+    .completion-screen h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: var(--neon-yellow);
+      margin-bottom: 10px;
+    }
+
+    .completion-screen p {
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 22px;
+    }
+
+    @media(max-width:820px) {
+      .tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .hud {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flow-demo,
+      .circuit-canvas,
+      .battery-lab,
+      .sort-game,
+      .symbol-match,
+      .safety-lab,
+      .sp-layout,
+      .circuit-type-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid-bg"></div>
+  <div class="app-frame">
+    <header>
+      <h1>⚡ Electricity Lab — Circuits & Components</h1>
+      <p>Interactive Science Mission — Class 7 | Earn XP by exploring every module!</p>
+    </header>
+
+    <div class="hud">
+      <div class="hud-slot"><span>XP Earned</span>
+        <div id="hudXP">0 XP</div>
+      </div>
+      <div class="hud-slot"><span>Modules Done</span>
+        <div id="hudModules">0 / 7</div>
+      </div>
+      <div class="hud-slot"><span>Correct Answers</span>
+        <div id="hudCorrect">0</div>
+      </div>
+      <div class="hud-slot"><span>Circuits Built</span>
+        <div id="hudCircuits">0</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="tab1" onclick="goTab(1)"><span class="tab-icon">⚡</span>Current</div>
+      <div class="tab" id="tab2" onclick="goTab(2)"><span class="tab-icon">🔁</span>Circuit</div>
+      <div class="tab" id="tab3" onclick="goTab(3)"><span class="tab-icon">🔋</span>Cells</div>
+      <div class="tab" id="tab4" onclick="goTab(4)"><span class="tab-icon">🔌</span>Conduct.</div>
+      <div class="tab" id="tab5" onclick="goTab(5)"><span class="tab-icon">📐</span>Diagrams</div>
+      <div class="tab" id="tab6" onclick="goTab(6)"><span class="tab-icon">🛡️</span>Safety</div>
+      <div class="tab" id="tab7" onclick="goTab(7)"><span class="tab-icon">🔀</span>Series/‖</div>
+    </div>
+
+    <div class="workbench" id="wb"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== GLOBAL STATE =====
+    let xp = 0, moduleDone = new Set(), correctCount = 0, circuitsBuilt = 0;
+
+    function updateHUD() {
+      document.getElementById('hudXP').textContent = xp + ' XP';
+      document.getElementById('hudModules').textContent = moduleDone.size + ' / 7';
+      document.getElementById('hudCorrect').textContent = correctCount;
+      document.getElementById('hudCircuits').textContent = circuitsBuilt;
+    }
+    function addXP(n, label = '') {
+      xp += n;
+      updateHUD();
+      showToast((label || '') + ' +' + n + ' XP', 'var(--neon-cyan)');
+    }
+    function markDone(n) { if (!moduleDone.has(n)) { moduleDone.add(n); updateHUD(); } }
+    function showToast(msg, color = 'var(--neon-cyan)') {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.borderLeftColor = color;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+    function goTab(n) {
+      document.querySelectorAll('.tab').forEach((el, i) => el.classList.toggle('active', i === n - 1));
+      const wb = document.getElementById('wb');
+      wb.innerHTML = '';
+      [null, mod1, mod2, mod3, mod4, mod5, mod6, mod7][n](wb);
+    }
+
+    // ===== MODULE 1: ELECTRIC CURRENT =====
+    let currentLevel = 5;
+    function mod1(wb) {
+      wb.innerHTML = `
+    <div class="section-title">⚡ Electric Current</div>
+    <div class="section-sub">Electric current is the flow of electric charges (electrons) through a conductor. Measured in Amperes (A).</div>
+    <div class="flow-demo">
+      <div class="pipe-container">
+        <div class="pipe-label">Electron Flow Visualiser</div>
+        <div id="electronTrack" style="width:100%;min-height:200px;position:relative;background:#02040b;border-radius:10px;overflow:hidden;border:1px solid var(--border-dim);">
+          <svg width="100%" height="200" id="currentSvg"></svg>
+        </div>
+        <div class="slider-row" style="margin-top:14px;">
+          <label>Current (A):</label>
+          <input type="range" min="1" max="10" value="5" id="currentSlider" oninput="updateCurrentVis(this.value)">
+          <span id="currentVal" style="font-family:'Orbitron';font-size:14px;color:var(--neon-cyan);width:40px;">5 A</span>
+        </div>
+        <div class="meter-box">
+          <div class="meter-val" id="meterVal">5</div>
+          <div class="meter-label">AMPERES (A) — Unit of Current</div>
+        </div>
+      </div>
+      <div>
+        <div class="info-card" style="margin-bottom:14px;">
+          <h3>🔬 What is Electric Current?</h3>
+          <p>Electric current is the <span class="highlight">rate of flow of electric charge</span>. In metals, electrons move from the <span class="highlight">negative terminal</span> to the positive terminal. Conventional current flows in the <span class="highlight">opposite direction</span> — from + to −.</p>
+        </div>
+        <div class="info-card" style="margin-bottom:14px;">
+          <h3>📏 Formula & Unit</h3>
+          <p>Current (I) = Charge (Q) / Time (t)<br><br>Unit: <span class="highlight">Ampere (A)</span><br>Named after: André-Marie Ampère<br>Measured using: <span class="highlight">Ammeter</span> (connected in series)</p>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div class="fact-pill">💡 Lightning = ~30,000 A!</div>
+          <div class="fact-pill">🔦 Torch bulb ≈ 0.3 A</div>
+          <div class="fact-pill">❤️ Heart needs &lt;0.1 A to stop</div>
+        </div>
+        <button class="action-btn primary" onclick="mod1Quiz()">🎯 Quick Quiz — Earn 30 XP</button>
+        <div id="m1quiz"></div>
+      </div>
+    </div>`;
+      drawCurrentSvg(5);
+    }
+    function updateCurrentVis(v) {
+      document.getElementById('currentVal').textContent = v + ' A';
+      document.getElementById('meterVal').textContent = v;
+      drawCurrentSvg(parseInt(v));
+    }
+    function drawCurrentSvg(count) {
+      const svg = document.getElementById('currentSvg');
+      if (!svg) return;
+      svg.innerHTML = '';
+      // Draw wire
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', '10'); rect.setAttribute('y', '90'); rect.setAttribute('width', '96%'); rect.setAttribute('height', '20'); rect.setAttribute('rx', '4'); rect.setAttribute('fill', '#0a2040');
+      svg.appendChild(rect);
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', '50%'); label.setAttribute('y', '135'); label.setAttribute('fill', '#6b7c96'); label.setAttribute('font-size', '10'); label.setAttribute('text-anchor', 'middle'); label.textContent = 'Conductor Wire';
+      svg.appendChild(label);
+      // Electrons
+      for (let i = 0; i < count; i++) {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        g.setAttribute('r', '8'); g.setAttribute('cy', '100'); g.setAttribute('cx', '0');
+        g.setAttribute('fill', '#00e5ff'); g.setAttribute('opacity', '0.9');
+        g.style.filter = 'drop-shadow(0 0 6px #00e5ff)';
+        const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+        anim.setAttribute('dur', (2 - count * 0.1).toFixed(1) + 's');
+        anim.setAttribute('repeatCount', 'indefinite');
+        anim.setAttribute('begin', (i * (2 / count)).toFixed(1) + 's');
+        anim.setAttribute('path', 'M 0 0 L 560 0');
+        g.appendChild(anim);
+        svg.appendChild(g);
+      }
+      // Arrow direction label
+      const arr = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      arr.setAttribute('x', '50%'); arr.setAttribute('y', '80'); arr.setAttribute('fill', '#39ff14'); arr.setAttribute('font-size', '11'); arr.setAttribute('text-anchor', 'middle'); arr.textContent = '→ Electron flow (− to +)';
+      svg.appendChild(arr);
+    }
+    let m1done = false;
+    function mod1Quiz() {
+      if (m1done) return;
+      document.getElementById('m1quiz').innerHTML = `
+    <div style="margin-top:16px;">
+      <div style="font-size:13px;color:#fff;margin-bottom:12px;">Which instrument measures electric current?</div>
+      <div class="quiz-option" onclick="checkM1(this,true)">⚡ Ammeter — connected in series</div>
+      <div class="quiz-option" onclick="checkM1(this,false)">🔋 Voltmeter — connected in parallel</div>
+      <div class="quiz-option" onclick="checkM1(this,false)">🌡️ Thermometer — measures temperature</div>
+    </div>`;
+    }
+    function checkM1(el, correct) {
+      if (el.classList.contains('correct') || el.classList.contains('wrong')) return;
+      const all = el.parentElement.querySelectorAll('.quiz-option');
+      all.forEach(e => e.style.pointerEvents = 'none');
+      if (correct) { el.classList.add('correct'); correctCount++; addXP(30, '⚡ Current Expert!'); markDone(1); }
+      else { el.classList.add('wrong'); el.parentElement.querySelectorAll('.quiz-option')[0].classList.add('correct'); showToast('Try again next time!', 'var(--neon-magenta)'); }
+      m1done = true; updateHUD();
+    }
+
+    // ===== MODULE 2: ELECTRIC CIRCUIT BUILDER =====
+    const components2 = [
+      { id: 'cell', icon: '🔋', name: 'Cell (Battery)', desc: 'Provides electrical energy — the source!', placed: false },
+      { id: 'wire', icon: '〰️', name: 'Connecting Wires', desc: 'Allows current to flow between components.', placed: false },
+      { id: 'bulb', icon: '💡', name: 'Electric Bulb', desc: 'Converts electrical energy to light energy.', placed: false },
+      { id: 'switch', icon: '🔌', name: 'Switch', desc: 'Opens or closes the circuit path.', placed: false },
+    ];
+    let placed2 = new Set();
+    function mod2(wb) {
+      wb.innerHTML = `
+    <div class="section-title">🔁 Electric Circuit</div>
+    <div class="section-sub">An electric circuit is a closed path through which current flows. Add all components to complete the circuit!</div>
+    <div class="circuit-canvas">
+      <div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">📦 Component Shelf — Click to add to circuit</div>
+        <div class="component-shelf" id="compShelf"></div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">🔧 Circuit Build Area</div>
+        <div class="build-area" id="buildArea">
+          <div style="text-align:center;padding-top:80px;color:var(--text-dim);font-size:13px;" id="buildHint">Add components from the shelf →</div>
+          <div class="circuit-svg-wrapper" id="circuitVis" style="display:none;">
+            <svg width="260" height="200" viewBox="0 0 260 200">
+              <!-- Wire outline -->
+              <rect x="30" y="30" width="200" height="140" rx="10" fill="none" stroke="#1c2e4e" stroke-width="6"/>
+              <!-- Cell -->
+              <line x1="30" y1="60" x2="30" y2="110" stroke="#ff6b00" stroke-width="8" id="cellWire" opacity="0"/>
+              <text x="10" y="88" fill="#ff6b00" font-size="9" id="cellLabel" opacity="0">CELL</text>
+              <!-- Bulb -->
+              <circle cx="200" cy="100" r="22" fill="none" stroke="#ffe600" stroke-width="4" id="bulbCircle" opacity="0"/>
+              <text x="188" y="104" fill="#ffe600" font-size="9" id="bulbLabel" opacity="0">💡</text>
+              <!-- Switch -->
+              <line x1="100" y1="30" x2="160" y2="30" stroke="#39ff14" stroke-width="5" stroke-dasharray="8,4" id="switchWire" opacity="0"/>
+              <text x="115" y="22" fill="#39ff14" font-size="9" id="switchLabel" opacity="0">SW</text>
+              <!-- Wires complete -->
+              <text x="80" y="110" fill="#00e5ff" font-size="9" id="wireLabel" opacity="0">~wire~</text>
+            </svg>
+            <div class="circuit-status" id="circuitStatus"></div>
+          </div>
+        </div>
+        <div id="m2quiz" style="margin-top:14px;"></div>
+      </div>
+    </div>`;
+      placed2 = new Set();
+      renderShelf2();
+    }
+    function renderShelf2() {
+      const shelf = document.getElementById('compShelf');
+      if (!shelf) return;
+      shelf.innerHTML = '';
+      components2.forEach(c => {
+        const el = document.createElement('div');
+        el.className = 'comp-btn' + (placed2.has(c.id) ? ' placed' : '');
+        el.innerHTML = `<span class="comp-icon">${c.icon}</span><div class="comp-info"><div class="comp-name">${c.name}</div><div class="comp-desc">${c.desc}</div></div>`;
+        if (!placed2.has(c.id)) el.onclick = () => placeComp2(c.id);
+        shelf.appendChild(el);
+      });
+    }
+    let m2quizDone = false;
+    function placeComp2(id) {
+      placed2.add(id);
+      const vis = document.getElementById('circuitVis');
+      const hint = document.getElementById('buildHint');
+      hint.style.display = 'none'; vis.style.display = 'flex';
+      const ids = { cell: ['cellWire', 'cellLabel'], wire: ['wireLabel'], bulb: ['bulbCircle', 'bulbLabel'], switch: ['switchWire', 'switchLabel'] };
+      (ids[id] || []).forEach(eid => { const e = document.getElementById(eid); if (e) e.setAttribute('opacity', '1'); });
+      renderShelf2();
+      addXP(5, 'Component placed!');
+      if (placed2.size === 4) {
+        circuitsBuilt++; updateHUD(); markDone(2);
+        showToast('🔁 Circuit Complete! +20 XP', 'var(--neon-green)');
+        addXP(20, 'Circuit Complete!');
+        document.getElementById('circuitStatus').innerHTML = `<span style="color:var(--neon-green);font-family:'Orbitron';font-size:12px;">✅ CIRCUIT CLOSED — CURRENT FLOWS!</span>`;
+        if (!m2quizDone) setTimeout(() => {
+          document.getElementById('m2quiz').innerHTML = `
+        <div style="font-size:13px;color:#fff;margin-bottom:10px;">What happens if you break (open) a circuit?</div>
+        <div class="quiz-option" onclick="checkM2(this,true)">Current stops flowing — the bulb goes off</div>
+        <div class="quiz-option" onclick="checkM2(this,false)">Current flows faster — the bulb gets brighter</div>`;
+        }, 500);
+      }
+    }
+    function checkM2(el, correct) {
+      if (el.classList.contains('correct') || el.classList.contains('wrong')) return;
+      el.parentElement.querySelectorAll('.quiz-option').forEach(e => e.style.pointerEvents = 'none');
+      if (correct) { el.classList.add('correct'); correctCount++; addXP(25, 'Circuit Master!'); }
+      else { el.classList.add('wrong'); el.parentElement.querySelectorAll('.quiz-option')[0].classList.add('correct'); showToast('Not quite!', 'var(--neon-magenta)'); }
+      m2quizDone = true; updateHUD();
+    }
+
+    // ===== MODULE 3: CELLS & BATTERIES =====
+    let cellCount = 1;
+    function mod3(wb) {
+      wb.innerHTML = `
+    <div class="section-title">🔋 Cells and Batteries</div>
+    <div class="section-sub">A cell converts chemical energy into electrical energy. Multiple cells connected form a battery!</div>
+    <div class="battery-lab">
+      <div class="cell-assembly">
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">🧱 Build your battery — Add cells in series!</div>
+        <div id="cellRow" class="cell-row"></div>
+        <div class="slider-row" style="margin-top:4px;"><label>Voltage:</label><div style="flex:1"><div class="voltage-bar"><div class="voltage-fill" id="vFill" style="width:10%"></div></div></div><span id="vVal" style="font-family:'Orbitron';font-size:13px;color:var(--neon-yellow);margin-left:10px;width:50px;">1.5 V</span></div>
+        <div style="margin-top:14px;display:flex;gap:10px;">
+          <button class="add-cell-btn" onclick="addCell()">+ Add Cell</button>
+          <button class="action-btn" onclick="resetCells()">↺ Reset</button>
+        </div>
+        <div class="console" id="battConsole">Add cells and watch the voltage rise! Each cell = 1.5 V</div>
+        <button class="action-btn primary" style="width:100%;margin-top:12px;" onclick="mod3Quiz()">🎯 Quiz — Earn 35 XP</button>
+        <div id="m3quiz"></div>
+      </div>
+      <div class="cell-info-cards">
+        <div class="mini-card"><h4>🔋 What is a Cell?</h4><p>A cell has two terminals: <b style="color:var(--neon-green)">Positive (+)</b> and <b style="color:var(--neon-magenta)">Negative (−)</b>. Chemical reactions inside push electrons through the circuit. Each dry cell gives <b style="color:var(--neon-yellow)">1.5 Volts</b>.</p></div>
+        <div class="mini-card"><h4>⚡ Battery = Multiple Cells</h4><p>When cells are connected <b>end to end (series)</b>, voltages add up. A 9V battery has <b style="color:var(--neon-yellow)">6 cells</b> (6 × 1.5V = 9V). A car battery has <b>6 lead-acid cells</b> = 12V.</p></div>
+        <div class="mini-card"><h4>🔵 Primary vs Secondary</h4><p><b style="color:var(--neon-cyan)">Primary cells</b> (torch batteries) — use once, throw away.<br><b style="color:var(--neon-green)">Secondary cells</b> (phone battery) — rechargeable, reusable!</p></div>
+        <div class="mini-card"><h4>☀️ Fun Fact</h4><p>The first battery was invented by <b style="color:var(--neon-yellow)">Alessandro Volta</b> in 1800 — it was a stack of zinc and copper discs soaked in salt water!</p></div>
+      </div>
+    </div>`;
+      cellCount = 1; renderCells();
+    }
+    function renderCells() {
+      const row = document.getElementById('cellRow');
+      const vFill = document.getElementById('vFill');
+      const vVal = document.getElementById('vVal');
+      const cons = document.getElementById('battConsole');
+      if (!row) return;
+      row.innerHTML = '';
+      for (let i = 0; i < cellCount; i++) {
+        const c = document.createElement('div');
+        c.className = 'cell-body'; c.style.marginRight = '18px'; c.textContent = 'CELL';
+        row.appendChild(c);
+      }
+      const v = cellCount * 1.5;
+      if (vFill) vFill.style.width = Math.min(cellCount * 10, 100) + '%';
+      if (vVal) vVal.textContent = v.toFixed(1) + ' V';
+      if (cons) cons.textContent = `${cellCount} cell(s) in series → Total Voltage = ${v.toFixed(1)} V`;
+    }
+    function addCell() {
+      if (cellCount >= 6) { showToast('Max 6 cells! That\'s a 9V battery!', 'var(--neon-orange)'); return; }
+      cellCount++; renderCells(); addXP(5, 'Cell added!');
+      if (cellCount === 4) { markDone(3); showToast('🔋 Battery expert! +10 XP bonus', 'var(--neon-yellow)'); addXP(10); }
+    }
+    function resetCells() { cellCount = 1; renderCells(); }
+    let m3done = false;
+    function mod3Quiz() {
+      if (m3done) return;
+      document.getElementById('m3quiz').innerHTML = `
+    <div style="margin-top:14px;font-size:13px;color:#fff;margin-bottom:10px;">A 9V battery has how many 1.5V cells?</div>
+    <div class="quiz-option" onclick="checkM3(this,false)">4 cells</div>
+    <div class="quiz-option" onclick="checkM3(this,true)">6 cells</div>
+    <div class="quiz-option" onclick="checkM3(this,false)">9 cells</div>`;
+    }
+    function checkM3(el, correct) {
+      if (m3done) return;
+      el.parentElement.querySelectorAll('.quiz-option').forEach(e => e.style.pointerEvents = 'none');
+      if (correct) { el.classList.add('correct'); correctCount++; addXP(35, '🔋 Battery Scientist!'); }
+      else { el.classList.add('wrong'); el.parentElement.querySelectorAll('.quiz-option')[1].classList.add('correct'); showToast('Incorrect — 9 ÷ 1.5 = 6!', 'var(--neon-magenta)'); }
+      m3done = true; markDone(3); updateHUD();
+    }
+
+    // ===== MODULE 4: CONDUCTORS & INSULATORS =====
+    const items4 = [
+      { name: 'Copper Wire', type: 'conductor' }, { name: 'Rubber Band', type: 'insulator' },
+      { name: 'Iron Nail', type: 'conductor' }, { name: 'Plastic Spoon', type: 'insulator' },
+      { name: 'Aluminium Foil', type: 'conductor' }, { name: 'Glass Rod', type: 'insulator' },
+      { name: 'Graphite (Pencil)', type: 'conductor' }, { name: 'Wooden Stick', type: 'insulator' },
+    ];
+    let placed4 = { conductor: [], insulator: [] }, done4 = new Set();
+    function mod4(wb) {
+      wb.innerHTML = `
+    <div class="section-title">🔌 Conductors and Insulators</div>
+    <div class="section-sub">Sort the materials! Conductors allow current to flow. Insulators block it. Click a material, then click the correct zone.</div>
+    <div style="margin-bottom:14px;"><div style="font-size:12px;color:var(--text-dim);margin-bottom:8px;">📦 Materials to Sort:</div><div class="item-pool" id="pool4"></div></div>
+    <div class="sort-game">
+      <div class="drop-zone conductor-zone" id="condZone" onclick="dropToZone('conductor')"><h3>⚡ CONDUCTORS<br><span style="font-size:10px;color:var(--text-dim);">Allow current to flow</span></h3><div id="condList"></div></div>
+      <div class="drop-zone insulator-zone" id="insulZone" onclick="dropToZone('insulator')"><h3>🛑 INSULATORS<br><span style="font-size:10px;color:var(--text-dim);">Block current flow</span></h3><div id="insulList"></div></div>
+    </div>
+    <div class="console" id="sortConsole">Select a material from the pool, then click the correct zone!</div>`;
+      placed4 = { conductor: [], insulator: [] }; done4 = new Set(); selectedItem4 = null;
+      renderPool4();
+    }
+    let selectedItem4 = null;
+    function renderPool4() {
+      const pool = document.getElementById('pool4');
+      if (!pool) return;
+      pool.innerHTML = '';
+      items4.forEach(item => {
+        if (done4.has(item.name)) return;
+        const el = document.createElement('div');
+        el.className = 'drag-item' + (selectedItem4 === item ? ' selected' : '');
+        if (selectedItem4 === item) { el.style.borderColor = 'var(--neon-yellow)'; el.style.background = 'rgba(255,230,0,.08)'; }
+        el.textContent = item.name;
+        el.onclick = () => { selectedItem4 = item; renderPool4(); document.getElementById('sortConsole').textContent = `"${item.name}" selected! Click the correct zone above.`; };
+        pool.appendChild(el);
+      });
+    }
+    function dropToZone(zone) {
+      if (!selectedItem4) { showToast('Select a material first!', 'var(--neon-orange)'); return; }
+      const item = selectedItem4; selectedItem4 = null;
+      done4.add(item.name);
+      const correct = item.type === zone;
+      const listId = zone === 'conductor' ? 'condList' : 'insulList';
+      const li = document.createElement('div');
+      li.className = 'placed-item ' + (correct ? 'correct' : 'wrong');
+      li.textContent = (correct ? '✅ ' : '❌ ') + item.name;
+      document.getElementById(listId).appendChild(li);
+      if (correct) { correctCount++; addXP(8, 'Good sort!'); document.getElementById('sortConsole').textContent = `✅ Correct! ${item.name} is a ${zone}.`; }
+      else { showToast(`❌ ${item.name} is actually a ${item.type}!`, 'var(--neon-magenta)'); document.getElementById('sortConsole').textContent = `❌ ${item.name} is a ${item.type}, not ${zone}.`; }
+      renderPool4(); updateHUD();
+      if (done4.size === items4.length) { markDone(4); addXP(20, '🔌 Sorting Master!'); showToast('All items sorted!', 'var(--neon-green)'); }
+    }
+
+    // ===== MODULE 5: CIRCUIT DIAGRAMS =====
+    const symbols5 = [
+      { id: 'cell', label: 'Cell', svg: `<svg width="60" height="40"><line x1="5" y1="20" x2="55" y2="20" stroke="#00e5ff" stroke-width="2"/><line x1="25" y1="8" x2="25" y2="32" stroke="#00e5ff" stroke-width="4"/><line x1="35" y1="13" x2="35" y2="27" stroke="#00e5ff" stroke-width="2"/></svg>` },
+      { id: 'bulb', label: 'Bulb', svg: `<svg width="60" height="40"><circle cx="30" cy="20" r="14" fill="none" stroke="#ffe600" stroke-width="2"/><line x1="5" y1="20" x2="16" y2="20" stroke="#ffe600" stroke-width="2"/><line x1="44" y1="20" x2="55" y2="20" stroke="#ffe600" stroke-width="2"/><line x1="24" y1="15" x2="36" y2="25" stroke="#ffe600" stroke-width="1.5"/><line x1="36" y1="15" x2="24" y2="25" stroke="#ffe600" stroke-width="1.5"/></svg>` },
+      { id: 'switch', label: 'Switch', svg: `<svg width="60" height="40"><line x1="5" y1="28" x2="20" y2="28" stroke="#39ff14" stroke-width="2"/><line x1="40" y1="28" x2="55" y2="28" stroke="#39ff14" stroke-width="2"/><circle cx="20" cy="28" r="3" fill="#39ff14"/><circle cx="40" cy="28" r="3" fill="#39ff14"/><line x1="20" y1="28" x2="38" y2="14" stroke="#39ff14" stroke-width="2"/></svg>` },
+      { id: 'wire', label: 'Wire', svg: `<svg width="60" height="40"><line x1="5" y1="20" x2="55" y2="20" stroke="#6b7c96" stroke-width="3"/></svg>` },
+    ];
+    let selSym = null, matched5 = new Set();
+    function mod5(wb) {
+      wb.innerHTML = `
+    <div class="section-title">📐 Circuit Diagrams & Symbols</div>
+    <div class="section-sub">Match each circuit symbol on the left with its correct name on the right. Click a symbol, then click the name!</div>
+    <div class="symbol-match">
+      <div><div style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Circuit Symbols:</div><div class="symbol-grid" id="symGrid"></div></div>
+      <div><div style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Component Names:</div><div class="name-grid" id="nameGrid"></div></div>
+    </div>
+    <div class="console" id="sym5Console">Select a symbol on the left, then match it to its name!</div>
+    <div id="m5bonus"></div>`;
+      selSym = null; matched5 = new Set();
+      renderSymbols5();
+    }
+    function renderSymbols5() {
+      const sg = document.getElementById('symGrid'), ng = document.getElementById('nameGrid');
+      if (!sg || !ng) return;
+      sg.innerHTML = ''; ng.innerHTML = '';
+      symbols5.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'symbol-card' + (matched5.has(s.id) ? ' matched' : selSym === s.id ? ' selected' : '');
+        card.innerHTML = s.svg + `<div class="sym-label">${matched5.has(s.id) ? '✅ ' + s.label : '?'}</div>`;
+        if (!matched5.has(s.id)) card.onclick = () => { selSym = s.id; renderSymbols5(); document.getElementById('sym5Console').textContent = `Symbol selected! Now click its name →`; };
+        sg.appendChild(card);
+      });
+      // Shuffled names
+      const shuffled = [...symbols5].sort(() => Math.random() - .5);
+      shuffled.forEach(s => {
+        const chip = document.createElement('div');
+        chip.className = 'name-chip' + (matched5.has(s.id) ? ' matched' : '');
+        chip.textContent = matched5.has(s.id) ? '✅ ' + s.label : s.label;
+        if (!matched5.has(s.id)) chip.onclick = () => checkSym5(s.id, chip);
+        ng.appendChild(chip);
+      });
+    }
+    function checkSym5(nameId, chip) {
+      if (!selSym) { showToast('Select a symbol first!', 'var(--neon-orange)'); return; }
+      if (selSym === nameId) {
+        matched5.add(nameId); correctCount++; addXP(15, 'Symbol matched!');
+        document.getElementById('sym5Console').textContent = `✅ Correct! That's the symbol for "${symbols5.find(s => s.id === nameId).label}"`;
+        selSym = null; renderSymbols5();
+        if (matched5.size === symbols5.length) { markDone(5); addXP(20, '📐 Diagram Expert!'); document.getElementById('m5bonus').innerHTML = `<div style="text-align:center;margin-top:16px;padding:16px;background:rgba(57,255,20,.06);border:1px solid var(--neon-green);border-radius:12px;"><span style="font-family:'Orbitron';color:var(--neon-green);">🏆 ALL SYMBOLS MATCHED! Module Complete!</span></div>`; }
+      } else {
+        showToast('Wrong match! Try again.', 'var(--neon-magenta)');
+        chip.style.animation = 'shake .3s'; setTimeout(() => chip.style.animation = '', 300);
+        selSym = null; renderSymbols5();
+      }
+      updateHUD();
+    }
+
+    // ===== MODULE 6: SWITCHES & SAFETY =====
+    let switchOn = false;
+    const safetyQs = [
+      { q: "You see a wire sparking on the road. What should you do?", opts: [{ t: "Touch it to check if it's live", c: false }, { t: "Stay far away and call an adult/authority", c: true }, { t: "Pour water on it to cool it down", c: false }] },
+      { q: "Why should electrical switches be turned OFF before replacing a fuse?", opts: [{ t: "To save energy while working", c: false }, { t: "To prevent electric shock while handling live wires", c: true }, { t: "Switches have no effect on safety", c: false }] },
+    ];
+    let sqIdx = 0, sqDone = false;
+    function mod6(wb) {
+      wb.innerHTML = `
+    <div class="section-title">🛡️ Switches and Safety Measures</div>
+    <div class="section-sub">A switch controls the flow of current. Learn how switches work and practice electrical safety!</div>
+    <div class="safety-lab">
+      <div class="switch-demo">
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">🔘 Interactive Switch Demo</div>
+        <div class="switch-body" id="switchEl" onclick="toggleSwitch6()"><div class="switch-knob"></div></div>
+        <div style="font-family:'Orbitron';font-size:13px;" id="switchState" style="color:var(--text-dim);">OPEN (OFF)</div>
+        <div class="circuit-light" id="circLight">💡</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:10px;text-align:center;">Click the switch!</div>
+        <div class="console" id="sw6Console" style="font-size:11px;margin-top:12px;">Switch is OPEN → Circuit is broken → No current flows → Bulb is OFF</div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;width:100%;">
+          <div class="mini-card"><h4 style="color:var(--neon-cyan);">⚡ Key Safety Rules</h4><p style="font-size:11px;">• Never touch live wires<br>• Always use insulated tools<br>• Switch OFF before repairs<br>• Use correct fuse ratings<br>• Keep water away from electricity</p></div>
+        </div>
+      </div>
+      <div class="safety-quiz">
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">🧠 Safety Knowledge Check</div>
+        <div id="sqDisplay"></div>
+      </div>
+    </div>`;
+      sqIdx = 0; sqDone = false; switchOn = false;
+      renderSQ();
+    }
+    function toggleSwitch6() {
+      switchOn = !switchOn;
+      const sw = document.getElementById('switchEl');
+      const light = document.getElementById('circLight');
+      const st = document.getElementById('switchState');
+      const con = document.getElementById('sw6Console');
+      sw.classList.toggle('on', switchOn);
+      light.classList.toggle('on', switchOn);
+      if (switchOn) { st.textContent = 'CLOSED (ON)'; st.style.color = 'var(--neon-green)'; con.textContent = 'Switch is CLOSED → Circuit is complete → Current flows → Bulb GLOWS! 💡'; addXP(5, 'Switch toggled!'); }
+      else { st.textContent = 'OPEN (OFF)'; st.style.color = 'var(--text-dim)'; con.textContent = 'Switch is OPEN → Circuit is broken → No current flows → Bulb is OFF'; }
+    }
+    function renderSQ() {
+      const d = document.getElementById('sqDisplay');
+      if (!d) return;
+      if (sqIdx >= safetyQs.length) {
+        d.innerHTML = `<div style="text-align:center;padding:30px;"><div style="font-size:36px;">🛡️</div><div style="font-family:'Orbitron';color:var(--neon-green);font-size:14px;margin-top:10px;">Safety Expert!</div></div>`;
+        markDone(6); return;
+      }
+      const q = safetyQs[sqIdx];
+      d.innerHTML = `<div class="safety-scenario"><h4>⚠️ Safety Scenario ${sqIdx + 1}</h4><p>${q.q}</p></div>` +
+        q.opts.map((o, i) => `<div class="quiz-option" onclick="checkSQ(${i})">${o.t}</div>`).join('');
+    }
+    function checkSQ(i) {
+      if (sqDone) return;
+      const q = safetyQs[sqIdx];
+      const opts = document.querySelectorAll('#sqDisplay .quiz-option');
+      opts.forEach(e => e.style.pointerEvents = 'none');
+      if (q.opts[i].c) { opts[i].classList.add('correct'); correctCount++; addXP(25, '🛡️ Safety Smart!'); }
+      else { opts[i].classList.add('wrong'); q.opts.forEach((o, j) => { if (o.c) opts[j].classList.add('correct'); }); showToast('Careful! Safety first!', 'var(--neon-magenta)'); }
+      updateHUD();
+      sqDone = true;
+      setTimeout(() => { sqIdx++; sqDone = false; renderSQ(); }, 1200);
+    }
+
+    // ===== MODULE 7: SERIES & PARALLEL =====
+    let seriesBulbs = [true, true, true], parallelBulbs = [true, true, true];
+    function mod7(wb) {
+      wb.innerHTML = `
+    <div class="section-title">🔀 Series and Parallel Connections</div>
+    <div class="section-sub">In series, components form one path. In parallel, they form multiple paths. Click bulbs to "remove" them and see the difference!</div>
+    <div class="sp-layout">
+      <div class="circuit-type-card series-card">
+        <h3>⛓️ SERIES CONNECTION</h3>
+        <svg width="100%" height="130" viewBox="0 0 280 130" id="seriesSvg"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><div class="stat-v" id="sVolt">4.5</div><div class="stat-l">Voltage (V)</div></div>
+          <div class="stat-box"><div class="stat-v" id="sCurr">1.0</div><div class="stat-l">Current (A)</div></div>
+        </div>
+        <div class="console" id="seriesMsg">All 3 bulbs ON — current flows through each one.</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.6;">Click a bulb to remove it. See what happens!</div>
+      </div>
+      <div class="circuit-type-card parallel-card">
+        <h3>⚡ PARALLEL CONNECTION</h3>
+        <svg width="100%" height="130" viewBox="0 0 280 130" id="parallelSvg"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><div class="stat-v" id="pVolt">1.5</div><div class="stat-l">Voltage (V)</div></div>
+          <div class="stat-box"><div class="stat-v" id="pCurr" style="color:var(--neon-magenta)">3.0</div><div class="stat-l">Current (A)</div></div>
+        </div>
+        <div class="console" id="parallelMsg">All 3 bulbs ON — each gets full voltage!</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.6;">Click a bulb to remove it. Other bulbs stay ON!</div>
+      </div>
+    </div>
+    <div id="m7quiz" style="margin-top:18px;"></div>`;
+      seriesBulbs = [true, true, true]; parallelBulbs = [true, true, true];
+      drawSeries(); drawParallel();
+      setTimeout(() => {
+        markDone(7); document.getElementById('m7quiz').innerHTML = `
+    <div style="font-family:'Orbitron';font-size:13px;color:var(--neon-yellow);margin-bottom:12px;">🏆 Final Challenge!</div>
+    <div style="font-size:13px;color:#fff;margin-bottom:10px;">In which connection does removing one bulb NOT affect the others?</div>
+    <div class="quiz-option" onclick="checkM7(this,false)">Series — one path for all</div>
+    <div class="quiz-option" onclick="checkM7(this,true)">Parallel — each has its own path</div>`;
+      }, 400);
+    }
+    function drawSeries() {
+      const svg = document.getElementById('seriesSvg'); if (!svg) return;
+      const on = seriesBulbs.every(b => b);
+      svg.innerHTML = '';
+      const color = on ? '#00e5ff' : '#1c2e4e';
+      // Main wire
+      addSvgEl(svg, 'line', { x1: 10, y1: 65, x2: 270, y2: 65, stroke: color, 'stroke-width': 3 });
+      // Bulbs
+      [70, 140, 210].forEach((x, i) => {
+        const bOn = seriesBulbs[i] && on;
+        const bc = seriesBulbs[i] ? '#ffe600' : '#1c2e4e';
+        addSvgEl(svg, 'circle', { cx: x, cy: 65, r: 20, fill: 'none', stroke: bc, 'stroke-width': 3, cursor: 'pointer', style: `filter:${seriesBulbs[i] && on ? 'drop-shadow(0 0 8px #ffe600)' : 'none'}` });
+        if (seriesBulbs[i]) { addSvgEl(svg, 'text', { x: x, y: 70, fill: bc, 'font-size': 14, 'text-anchor': 'middle', cursor: 'pointer' }, bOn ? '💡' : '⚫'); }
+        else { addSvgEl(svg, 'text', { x: x, y: 70, fill: '#6b7c96', 'font-size': 14, 'text-anchor': 'middle' }, '✕'); }
+        // Click target
+        const rect = addSvgEl(svg, 'circle', { cx: x, cy: 65, r: 22, fill: 'transparent', cursor: 'pointer' });
+        rect.onclick = () => { seriesBulbs[i] = !seriesBulbs[i]; drawSeries(); updateSeriesStats(); };
+      });
+      // Labels
+      addSvgEl(svg, 'text', { x: 140, y: 18, fill: '#6b7c96', 'font-size': 9, 'text-anchor': 'middle' }, 'Single path — current same everywhere');
+    }
+    function updateSeriesStats() {
+      const onCount = seriesBulbs.filter(b => b).length;
+      const on = onCount === 3;
+      document.getElementById('sVolt').textContent = on ? '4.5' : '0.0';
+      document.getElementById('sCurr').textContent = on ? '1.0' : '0.0';
+      document.getElementById('seriesMsg').textContent = on ? 'All bulbs ON — series complete!' : onCount === 0 ? 'No bulbs — circuit open!' : 'One bulb removed → ALL bulbs OFF! That\'s the drawback of series!';
+      if (!on && onCount < 3) { addXP(5, 'Series observation!'); showToast('Series: one broken = all off!', 'var(--neon-cyan)'); }
+    }
+    function drawParallel() {
+      const svg = document.getElementById('parallelSvg'); if (!svg) return;
+      svg.innerHTML = '';
+      // Main rails
+      addSvgEl(svg, 'line', { x1: 30, y1: 20, x2: 30, y2: 110, stroke: '#ff007f', 'stroke-width': 3 });
+      addSvgEl(svg, 'line', { x1: 250, y1: 20, x2: 250, y2: 110, stroke: '#ff007f', 'stroke-width': 3 });
+      addSvgEl(svg, 'line', { x1: 30, y1: 20, x2: 250, y2: 20, stroke: '#ff007f', 'stroke-width': 3 });
+      addSvgEl(svg, 'line', { x1: 30, y1: 110, x2: 250, y2: 110, stroke: '#ff007f', 'stroke-width': 3 });
+      // Branches
+      [40, 65, 90].forEach((y, i) => {
+        const bOn = parallelBulbs[i];
+        const bc = bOn ? '#ffe600' : '#1c2e4e';
+        addSvgEl(svg, 'line', { x1: 30, y1: y, x2: 90, y2: y, stroke: bc, 'stroke-width': 2 });
+        addSvgEl(svg, 'line', { x1: 190, y1: y, x2: 250, y2: y, stroke: bc, 'stroke-width': 2 });
+        addSvgEl(svg, 'circle', { cx: 140, cy: y, r: 16, fill: 'none', stroke: bc, 'stroke-width': 2.5, cursor: 'pointer', style: `filter:${bOn ? 'drop-shadow(0 0 6px #ffe600)' : 'none'}` });
+        addSvgEl(svg, 'text', { x: 140, y: y + 5, fill: bc, 'font-size': 12, 'text-anchor': 'middle', cursor: 'pointer' }, bOn ? '💡' : '✕');
+        const ct = addSvgEl(svg, 'circle', { cx: 140, cy: y, r: 18, fill: 'transparent', cursor: 'pointer' });
+        ct.onclick = () => { parallelBulbs[i] = !parallelBulbs[i]; drawParallel(); updateParallelStats(); };
+      });
+      addSvgEl(svg, 'text', { x: 140, y: 125, fill: '#6b7c96', 'font-size': 9, 'text-anchor': 'middle' }, 'Multiple paths — each gets full voltage');
+    }
+    function updateParallelStats() {
+      const onCount = parallelBulbs.filter(b => b).length;
+      document.getElementById('pVolt').textContent = '1.5';
+      document.getElementById('pCurr').textContent = (onCount * 1.0).toFixed(1);
+      document.getElementById('parallelMsg').textContent = onCount === 0 ? 'All removed — circuit open!' : onCount === 3 ? 'All bulbs ON — each gets full voltage!' :
+        `${onCount} bulb(s) ON — others removed but remaining stay BRIGHT! That\'s parallel!`;
+      if (onCount < 3) { addXP(5, 'Parallel observation!'); showToast('Parallel: one removed = others stay lit!', 'var(--neon-magenta)'); }
+    }
+    function addSvgEl(parent, tag, attrs, text) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      if (text !== undefined) el.textContent = text;
+      parent.appendChild(el); return el;
+    }
+    let m7done = false;
+    function checkM7(el, correct) {
+      if (m7done) return;
+      el.parentElement.querySelectorAll('.quiz-option').forEach(e => e.style.pointerEvents = 'none');
+      if (correct) {
+        el.classList.add('correct'); correctCount++; addXP(40, '🔀 Circuit Champion!');
+        setTimeout(() => showCompletion(), 800);
+      }
+      else { el.classList.add('wrong'); el.parentElement.querySelectorAll('.quiz-option')[1].classList.add('correct'); showToast('Think again!', 'var(--neon-magenta)'); }
+      m7done = true; updateHUD();
+    }
+    function showCompletion() {
+      if (moduleDone.size < 7) return;
+      document.getElementById('wb').innerHTML = `
+    <div class="completion-screen">
+      <div class="trophy">🏆</div>
+      <h2>CHAPTER COMPLETE!</h2>
+      <p>You've mastered all 7 subtopics of Electricity: Circuits & Components!</p>
+      <div style="font-family:'Orbitron';font-size:24px;color:var(--neon-yellow);margin-top:16px;">${xp} XP TOTAL</div>
+      <div class="badge-row">
+        <div class="badge">⚡</div><div class="badge">🔁</div><div class="badge">🔋</div>
+        <div class="badge">🔌</div><div class="badge">📐</div><div class="badge">🛡️</div><div class="badge">🔀</div>
+      </div>
+      <p style="margin-top:16px;font-size:13px;color:var(--text-dim);">You earned all 7 module badges! You are an Electricity Expert!</p>
+      <button class="action-btn primary" style="margin-top:20px;" onclick="goTab(1)">🔄 Replay Chapter</button>
+    </div>`;
+    }
+
+    // Init
+    goTab(1);
+  </script>
+</body>
+
+</html>

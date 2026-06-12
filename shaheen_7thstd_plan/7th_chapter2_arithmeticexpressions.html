@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaheen Digital Academy – Ch2: Arithmetic Expressions (Enhanced)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;800&display=swap');
+
+    :root {
+      --bg: #0a0e1a;
+      --panel: #111827;
+      --border: #1e3a5f;
+      --cyan: #00e5ff;
+      --gold: #ffd600;
+      --green: #00e676;
+      --red: #ff1744;
+      --purple: #d500f9;
+      --text: #e0f7fa;
+      --sub: #607d8b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    canvas#stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    /* HEADER */
+    .hdr {
+      text-align: center;
+      padding: 18px 0 10px
+    }
+
+    .badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      background: rgba(0, 229, 255, .1);
+      border: 1px solid var(--cyan);
+      padding: 3px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 8px
+    }
+
+    .hdr h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(18px, 4vw, 28px);
+      color: #fff;
+      text-shadow: 0 0 20px var(--cyan)
+    }
+
+    .hdr p {
+      color: var(--sub);
+      font-size: 13px;
+      margin-top: 4px
+    }
+
+    /* BODMAS CHIP BAR (new) */
+    .bodmas-bar {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin: 14px 0;
+      flex-wrap: wrap
+    }
+
+    .b-chip {
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      border: 1.5px solid transparent;
+      background: rgba(255, 255, 255, .04);
+      cursor: default;
+      transition: transform .2s
+    }
+
+    .b-chip:hover {
+      transform: scale(1.05)
+    }
+
+    .b-b {
+      background: rgba(0, 229, 255, .12);
+      border-color: rgba(0, 229, 255, .3);
+      color: var(--cyan)
+    }
+
+    .b-o {
+      background: rgba(0, 230, 118, .12);
+      border-color: rgba(0, 230, 118, .3);
+      color: var(--green)
+    }
+
+    .b-d {
+      background: rgba(255, 214, 0, .12);
+      border-color: rgba(255, 214, 0, .3);
+      color: var(--gold)
+    }
+
+    .b-m {
+      background: rgba(255, 23, 68, .12);
+      border-color: rgba(255, 23, 68, .3);
+      color: var(--red)
+    }
+
+    .b-a {
+      background: rgba(213, 0, 249, .12);
+      border-color: rgba(213, 0, 249, .3);
+      color: var(--purple)
+    }
+
+    .b-s {
+      background: rgba(96, 125, 139, .12);
+      border-color: rgba(96, 125, 139, .3);
+      color: #b0bec5
+    }
+
+    /* STAT BAR */
+    .stats {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 18px;
+      text-align: center;
+      min-width: 90px
+    }
+
+    .stat .val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      color: var(--gold)
+    }
+
+    .stat .lbl {
+      font-size: 10px;
+      color: var(--sub);
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    /* TABS (original 3 + 3 new) */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap
+    }
+
+    .tab {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s;
+      color: var(--sub)
+    }
+
+    .tab.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, .08);
+      box-shadow: 0 0 12px rgba(0, 229, 255, .2)
+    }
+
+    /* GAME CARD */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 14px;
+      animation: fadeIn .3s ease
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* CONCEPT BOX */
+    .concept {
+      background: rgba(0, 229, 255, .05);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #b0bec5
+    }
+
+    .question {
+      font-size: clamp(18px, 4vw, 26px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      font-family: 'Orbitron', sans-serif;
+      word-break: break-word
+    }
+
+    /* OPTIONS */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .opt {
+      background: rgba(255, 255, 255, .04);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      transition: .2s;
+      color: #cfd8dc
+    }
+
+    .opt:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, .08);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .opt.correct {
+      border-color: var(--green) !important;
+      background: rgba(0, 230, 118, .15) !important;
+      color: var(--green) !important
+    }
+
+    .opt.wrong {
+      border-color: var(--red) !important;
+      background: rgba(255, 23, 68, .1) !important;
+      color: var(--red) !important
+    }
+
+    .opt.disabled {
+      pointer-events: none;
+      opacity: .6
+    }
+
+    /* INPUT & BUTTON */
+    .inp-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px
+    }
+
+    .inp {
+      background: rgba(255, 255, 255, .05);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 20px;
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      width: 140px;
+      outline: none;
+      text-align: center
+    }
+
+    .inp:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, .3)
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #000;
+      cursor: pointer;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      transition: .2s
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 229, 255, .4)
+    }
+
+    .btn:disabled {
+      opacity: .4;
+      pointer-events: none
+    }
+
+    /* FEEDBACK */
+    .feedback {
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 14px;
+      display: none
+    }
+
+    .feedback.show {
+      display: block
+    }
+
+    .feedback.ok {
+      background: rgba(0, 230, 118, .15);
+      border: 1px solid var(--green);
+      color: var(--green)
+    }
+
+    .feedback.ko {
+      background: rgba(255, 23, 68, .1);
+      border: 1px solid var(--red);
+      color: var(--red)
+    }
+
+    /* PROGRESS */
+    .prog-wrap {
+      background: rgba(255, 255, 255, .05);
+      border-radius: 20px;
+      height: 6px;
+      margin-bottom: 16px;
+      overflow: hidden
+    }
+
+    .prog-bar {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      transition: width .4s ease
+    }
+
+    /* EXPRESSION BUILDER (original) */
+    .expr-builder {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: rgba(0, 0, 0, .3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px
+    }
+
+    .expr-token {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+      color: #cfd8dc
+    }
+
+    .expr-token:hover {
+      border-color: var(--gold);
+      color: var(--gold)
+    }
+
+    .expr-token.placed {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, .1)
+    }
+
+    /* STEP TRACKER (new) */
+    .step-track {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub)
+    }
+
+    .step-dot.done {
+      border-color: var(--green);
+      background: rgba(0, 230, 118, .15);
+      color: var(--green)
+    }
+
+    .step-dot.current {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, .15);
+      color: var(--cyan)
+    }
+
+    /* CHAIN CALCULATOR (original) */
+    .chain-display {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: var(--gold);
+      text-align: right;
+      margin-bottom: 12px
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px
+    }
+
+    .calc-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #cfd8dc;
+      transition: .2s
+    }
+
+    .calc-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, .08)
+    }
+
+    /* BURST & MODAL */
+    .burst {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 60px;
+      font-weight: 900;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0;
+      transition: all .6s ease
+    }
+
+    .burst.show {
+      opacity: 1;
+      transform: translate(-50%, -80%)
+    }
+
+    .next-btn {
+      display: none;
+      width: 100%;
+      margin-top: 10px
+    }
+
+    .next-btn.show {
+      display: block
+    }
+
+    .lb {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px
+    }
+
+    .lb-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--sub)
+    }
+
+    .lb-item span {
+      color: var(--gold);
+      font-weight: 700
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .85);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      display: none
+    }
+
+    .overlay.show {
+      display: flex
+    }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--cyan);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      max-width: 420px;
+      width: 90%
+    }
+
+    .modal h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 12px
+    }
+
+    /* TOAST (new) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--panel);
+      border-left: 4px solid var(--cyan);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--cyan);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(30px);
+      transition: all .3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .5)
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0)
+    }
+
+    .toast.correct {
+      border-left-color: var(--green);
+      color: var(--green)
+    }
+
+    .toast.wrong {
+      border-left-color: var(--red);
+      color: var(--red)
+    }
+
+    @media(max-width:500px) {
+      .options {
+        grid-template-columns: 1fr
+      }
+
+      .question {
+        font-size: 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="stars"></canvas>
+  <div id="app">
+    <div class="hdr">
+      <div class="badge">Shaheen Digital Academy • Class 7 CBSE</div>
+      <h1>⚡ Chapter 2: Arithmetic Expressions</h1>
+      <p>BODMAS • Brackets • Order of Operations</p>
+    </div>
+
+    <!-- BODMAS Chip Bar (new) -->
+    <div class="bodmas-bar">
+      <div class="b-chip b-b">B — Brackets</div>
+      <div class="b-chip b-o">O — Of</div>
+      <div class="b-chip b-d">D — Division</div>
+      <div class="b-chip b-m">M — Multiplication</div>
+      <div class="b-chip b-a">A — Addition</div>
+      <div class="b-chip b-s">S — Subtraction</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="val" id="score">0</div>
+        <div class="lbl">Score</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="streak">0🔥</div>
+        <div class="lbl">Streak</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="qnum">1/10</div>
+        <div class="lbl">Question</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="timer">30</div>
+        <div class="lbl">Seconds</div>
+      </div>
+    </div>
+
+    <!-- TABS (original 3 + 3 new modes) -->
+    <div class="tabs">
+      <div class="tab active" data-mode="mcq">🎯 MCQ Battle</div>
+      <div class="tab" data-mode="build">🔧 Build It</div>
+      <div class="tab" data-mode="calc">🧮 Calculator</div>
+      <div class="tab" data-mode="step">🪜 Step by Step</div>
+      <div class="tab" data-mode="error">🔍 Spot Error</div>
+      <div class="tab" data-mode="missing">❓ Missing Number</div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-bar" id="prog" style="width:10%"></div>
+    </div>
+    <div class="card" id="gameArea"></div>
+    <div class="lb" id="lb">
+      <div class="lb-item">Arjun <span>850</span></div>
+      <div class="lb-item">Priya <span>790</span></div>
+      <div class="lb-item">You <span id="youScore">0</span></div>
+      <div class="lb-item">Rahul <span>620</span></div>
+    </div>
+  </div>
+
+  <div class="burst" id="burst">+10</div>
+  <div class="toast" id="toast"></div>
+  <div class="overlay" id="endModal">
+    <div class="modal">
+      <div class="trophy" id="trophy">🏆</div>
+      <h2 id="endTitle">Mission Complete!</h2>
+      <p id="endMsg"></p>
+      <button class="btn" onclick="restartGame()">🚀 Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    // ── STARFIELD (unchanged) ──
+    const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    const stars = Array.from({ length: 150 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.5, s: Math.random() * .3 + .1 }));
+    function drawStars() { ctx.clearRect(0, 0, cv.width, cv.height); stars.forEach(s => { s.y -= s.s; if (s.y < 0) s.y = cv.height; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(0,229,255,${Math.random() * .5 + .2})`; ctx.fill() }); requestAnimationFrame(drawStars) }
+    drawStars();
+
+    // ── DATA (original + new banks) ──
+    const MCQ_QUESTIONS = [
+      { q: "What is <span class='hl'>4 + 3 × 2</span>?", ans: 10, opts: [7, 10, 14, 11], exp: "Multiply first: 3×2=6, then 4+6=10" },
+      { q: "Solve <span class='hl'>20 ÷ (2 + 3)</span>", ans: 4, opts: [4, 10, 7, 5], exp: "Bracket first: 2+3=5, then 20÷5=4" },
+      { q: "What is <span class='hl'>6² ÷ 4 − 3</span>?", ans: 6, opts: [6, 9, 3, 12], exp: "6²=36, then 36÷4=9, then 9-3=6" },
+      { q: "<span class='hl'>(5 + 3) × (7 − 4)</span> = ?", ans: 24, opts: [24, 26, 21, 30], exp: "(5+3)=8, (7-4)=3, 8×3=24" },
+      { q: "<span class='hl'>2 + 3² × 4 ÷ 6</span> = ?", ans: 8, opts: [8, 10, 6, 12], exp: "3²=9, 9×4=36, 36÷6=6, 2+6=8" },
+      { q: "Value of <span class='hl'>100 − 4 × 5 + 10</span>?", ans: 90, opts: [90, 460, 60, 110], exp: "4×5=20, 100-20=80, 80+10=90" },
+      { q: "<span class='hl'>3 × {4 + [2 × (1+3)]}</span> = ?", ans: 36, opts: [36, 30, 42, 24], exp: "(1+3)=4, 2×4=8, 4+8=12, 3×12=36" },
+      { q: "Which is LARGER: <span class='hl'>4+3×5</span> OR <span class='hl'>(4+3)×5</span>?", ans: 35, opts: [19, 35, "Equal", "Can't say"], exp: "4+3×5=19 vs (4+3)×5=35. Brackets win!" },
+      { q: "<span class='hl'>48 ÷ 2 × (9 + 3)</span> = ?", ans: 288, opts: [288, 2, 24, 48], exp: "(9+3)=12, 48÷2=24, 24×12=288" },
+      { q: "<span class='hl'>5 + 2³ − 4 × 2</span> = ?", ans: 5, opts: [5, 11, 7, 3], exp: "2³=8, 4×2=8, 5+8-8=5" },
+    ];
+
+    const BUILD_QUESTIONS = [
+      { q: "Arrange to get <b style='color:var(--gold)'>14</b>: use 2, 3, 4 and +, ×", tokens: ['2', '3', '4', '+', '×'], answer: '2 + 3 × 4', hint: "Multiply first!" },
+      { q: "Arrange to get <b style='color:var(--gold)'>20</b>: use 5, 3, 1 and +, ×", tokens: ['5', '3', '1', '+', '×'], answer: '(5+3)×1... try: 4×5=20', hint: "Think carefully about order" },
+      { q: "Which expression equals <b style='color:var(--gold)'>12</b>: brackets matter!", tokens: ['2', '5', '1', '+', '×'], answer: '2×(5+1)', hint: "Use brackets to change order" },
+    ];
+
+    const CALC_CHALLENGES = [
+      { q: "Evaluate step-by-step: <b style='color:var(--gold)'>3 + 4 × 5 − 2</b>", answer: 21, steps: ["4×5=20", "3+20=23", "23−2=21"] },
+      { q: "Evaluate: <b style='color:var(--gold)'>(10 + 2) × 3 ÷ 4</b>", answer: 9, steps: ["10+2=12", "12×3=36", "36÷4=9"] },
+      { q: "Evaluate: <b style='color:var(--gold)'>5² − (3 + 2) × 4</b>", answer: 5, steps: ["5²=25", "3+2=5", "5×4=20", "25−20=5"] },
+    ];
+
+    // NEW: Step-by-Step questions
+    const STEP_QUESTIONS = [
+      {
+        expr: "5 + 3 × 6 − 4", steps: [
+          { q: "What do you evaluate FIRST?", correct: "3 × 6 = 18", opts: ["3×6=18", "5+3=8", "6−4=2", "5+3×6"] },
+          { q: "After step 1, the expression becomes:", correct: "5 + 18 − 4", opts: ["5+18−4", "8×6−4", "5+18+4", "23−4"] },
+          { q: "Final answer:", correct: "19", opts: ["19", "23", "9", "27"] }
+        ]
+      },
+      {
+        expr: "(10 + 2) × 3 − 6", steps: [
+          { q: "What goes first? (Brackets)", correct: "10 + 2 = 12", opts: ["10+2=12", "2×3=6", "3−6=−3", "12×3"] },
+          { q: "Now the expression is:", correct: "12 × 3 − 6", opts: ["12×3−6", "12+3−6", "10×3−6", "12×3+6"] },
+          { q: "Multiply next:", correct: "36 − 6", opts: ["36−6", "12−6", "18−6", "36+6"] },
+          { q: "Final answer:", correct: "30", opts: ["30", "36", "24", "42"] }
+        ]
+      },
+      {
+        expr: "24 ÷ (4 + 2) + 5", steps: [
+          { q: "Brackets first:", correct: "4 + 2 = 6", opts: ["4+2=6", "24÷4=6", "24÷2=12", "4+5=9"] },
+          { q: "Now divide:", correct: "24 ÷ 6 = 4", opts: ["24÷6=4", "24÷4=6", "24÷2=12", "6+5=11"] },
+          { q: "Final answer:", correct: "9", opts: ["9", "11", "4", "29"] }
+        ]
+      }
+    ];
+
+    // NEW: Spot the Error questions
+    const ERROR_QUESTIONS = [
+      { expr: "8 + 4 × 2 = 24", correct: "Error: should multiply 4×2=8 first, answer is 16", opts: ["Correct — answer is 24", "Error: should multiply 4×2=8 first, answer is 16", "Error: should do 8+4=12 first", "Error: 4×2 should be 4+2"] },
+      { expr: "(6 + 4) ÷ 2 × 3 = 9", correct: "Error: answer should be 15", opts: ["Correct — answer is 9", "Error: answer should be 15", "Error: answer should be 5", "Error: should not use brackets"] },
+      { expr: "20 − 3 × 4 + 1 = 69", correct: "Error: multiply first, answer is 9", opts: ["Correct — answer is 69", "Error: multiply first, answer is 9", "Error: subtract first, answer is 65", "Error: add first, answer is 21"] },
+      { expr: "10 ÷ 2 + 3 = 2", correct: "Error: divide first, 10÷2=5, answer is 8", opts: ["Correct — answer is 2", "Error: divide first, 10÷2=5, answer is 8", "Error: should be 5", "Error: answer is 30"] }
+    ];
+
+    // NEW: Missing Number questions
+    const MISSING_QUESTIONS = [
+      { expr: "? + 4 × 3 = 17", answer: "5", opts: ["5", "3", "7", "9"], hint: "4×3=12, so ?=17−12" },
+      { expr: "(8 + ?) × 2 = 22", answer: "3", opts: ["3", "5", "6", "2"], hint: "22÷2=11, so 8+?=11" },
+      { expr: "30 ÷ ? − 2 = 4", answer: "5", opts: ["5", "3", "6", "10"], hint: "30÷?=6, so ?=30÷6" },
+      { expr: "? × (5 + 1) = 24", answer: "4", opts: ["4", "6", "3", "8"], hint: "Bracket=6, so ?×6=24" },
+      { expr: "15 − ? × 3 = 6", answer: "3", opts: ["3", "2", "4", "5"], hint: "?×3=9, so ?=3" }
+    ];
+
+    // ── STATE ──
+    let mode = 'mcq', qIdx = 0, score = 0, streak = 0, timer = 30, timerInterval, answered = false;
+    let stepCurrentIdx = 0, currentStepObj = null; // for step mode
+
+    function updateStats() {
+      document.getElementById('score').textContent = score;
+      document.getElementById('streak').textContent = streak + '🔥';
+      document.getElementById('youScore').textContent = score;
+      let total = (mode === 'mcq' ? MCQ_QUESTIONS.length : mode === 'build' ? BUILD_QUESTIONS.length : mode === 'calc' ? CALC_CHALLENGES.length : mode === 'step' ? STEP_QUESTIONS.length : mode === 'error' ? ERROR_QUESTIONS.length : MISSING_QUESTIONS.length);
+      document.getElementById('qnum').textContent = (qIdx + 1) + '/' + total;
+      document.getElementById('prog').style.width = ((qIdx / total) * 100 + 10) + '%';
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timer = 30;
+      document.getElementById('timer').textContent = timer;
+      timerInterval = setInterval(() => {
+        timer--;
+        document.getElementById('timer').textContent = timer;
+        if (timer <= 0) { clearInterval(timerInterval); if (!answered) timeOut() }
+      }, 1000);
+    }
+    function timeOut() { answered = true; showFeedback(false, "⏰ Time's up! Moving on…"); setTimeout(nextQ, 1500); }
+
+    function showFeedback(ok, msg) {
+      const fb = document.getElementById('fb');
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
+    }
+    function showBurst(txt) {
+      const b = document.getElementById('burst');
+      b.textContent = txt; b.style.color = 'var(--gold)';
+      b.classList.add('show');
+      setTimeout(() => b.classList.remove('show'), 800);
+    }
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'toast show ' + type;
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+    function addPoints(isCorrect) {
+      if (isCorrect) {
+        let add = streak >= 2 ? 15 : 10;
+        score += add; streak++; showBurst('+' + add); showToast('Correct! +' + add, 'correct');
+      } else { streak = 0; showToast('Wrong! Keep practicing', 'wrong'); }
+      updateStats();
+    }
+
+    // ── RENDER based on mode (original + new) ──
+    function renderQ() {
+      answered = false;
+      updateStats();
+      if (mode === 'mcq') renderMCQ();
+      else if (mode === 'build') renderBuild();
+      else if (mode === 'calc') renderCalc();
+      else if (mode === 'step') renderStep();
+      else if (mode === 'error') renderError();
+      else renderMissing();
+      startTimer();
+    }
+
+    // ---- ORIGINAL RENDERS (unchanged except adding next button handler) ----
+    function renderMCQ() {
+      const q = MCQ_QUESTIONS[qIdx % MCQ_QUESTIONS.length];
+      document.getElementById('gameArea').innerHTML = `
+    <div class="concept">📖 <strong>BODMAS Rule:</strong> Brackets → Orders → Division → Multiplication → Addition → Subtraction.</div>
+    <div class="q-label">Question ${qIdx + 1}</div>
+    <div class="question">${q.q}</div>
+    <div class="options" id="opts">${q.opts.map(o => `<div class="opt" onclick="checkMCQ(this,'${o}','${q.ans}','${q.exp}')">${o}</div>`).join('')}</div>
+    <div class="feedback" id="fb"></div>
+    <button class="btn next-btn" id="nxt" onclick="nextQ()">Next ▶</button>
+  `;
+    }
+    function checkMCQ(el, chosen, ans, exp) {
+      if (answered) return;
+      answered = true; clearInterval(timerInterval);
+      document.querySelectorAll('.opt').forEach(o => o.classList.add('disabled'));
+      const correct = String(chosen) === String(ans);
+      el.classList.add(correct ? 'correct' : 'wrong');
+      if (!correct) document.querySelectorAll('.opt').forEach(o => { if (o.textContent == ans) o.classList.add('correct') });
+      if (correct) { addPoints(true); showFeedback(true, `✅ Correct! ${exp}`); } else { addPoints(false); showFeedback(false, `❌ Wrong. ${exp}`); }
+      document.getElementById('nxt').classList.add('show');
+    }
+    function renderBuild() {
+      const q = BUILD_QUESTIONS[qIdx % BUILD_QUESTIONS.length];
+      document.getElementById('gameArea').innerHTML = `
+    <div class="concept">🔧 <strong>Build the Expression:</strong> Click tokens to build. Press Check when ready.</div>
+    <div class="question" style="font-size:16px">${q.q}</div>
+    <div class="expr-builder" id="exprBuilder">${q.tokens.map(t => `<div class="expr-token" onclick="toggleToken(this,'${t}')">${t}</div>`).join('')}</div>
+    <div style="color:var(--sub);font-size:13px;margin-bottom:8px">💡 Hint: ${q.hint}</div>
+    <div class="feedback" id="fb"></div>
+    <button class="btn" onclick="checkBuild('${q.answer}')">✅ Check Answer</button>
+    <button class="btn next-btn" id="nxt" onclick="nextQ()" style="margin-top:10px">Next ▶</button>
+    <div style="margin-top:16px"><div style="font-size:13px;color:var(--cyan);margin-bottom:8px">🧮 Or enter numeric answer:</div><input class="inp" id="buildAns" placeholder="??" type="number"><button class="btn" onclick="checkBuildNum('${q.answer}')">Submit</button></div>
+  `;
+    }
+    function toggleToken(el, t) { el.classList.toggle('placed') }
+    function checkBuild(ans) { showFeedback(true, `💡 Answer: ${ans}. Remember BODMAS!`); document.getElementById('nxt').classList.add('show') }
+    function checkBuildNum(ans) { const v = document.getElementById('buildAns').value; showFeedback(true, `You entered ${v}. Expected: ${ans}`); score += 5; updateStats(); document.getElementById('nxt').classList.add('show'); }
+    function renderCalc() {
+      const q = CALC_CHALLENGES[qIdx % CALC_CHALLENGES.length];
+      document.getElementById('gameArea').innerHTML = `
+    <div class="concept">🧮 <strong>Step-by-Step Calculator:</strong> Evaluate the expression following BODMAS.</div>
+    <div class="q-label">Calculator Challenge</div>
+    <div class="question" style="font-size:16px">${q.q}</div>
+    <div style="background:rgba(0,229,255,.05);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px"><div style="font-size:12px;color:var(--cyan);margin-bottom:6px">📋 Steps (revealed after attempt):</div><div id="stepsReveal" style="display:none">${q.steps.map(s => `<div style="color:#b0bec5;font-size:13px;">🔹 ${s}</div>`).join('')}</div></div>
+    <div class="inp-row"><input class="inp" id="calcAns" placeholder="Answer?" type="number" style="width:180px"><button class="btn" onclick="checkCalc(${q.answer})">Submit</button></div>
+    <div class="feedback" id="fb"></div>
+    <button class="btn next-btn" id="nxt" onclick="nextQ()">Next ▶</button>
+  `;
+    }
+    function checkCalc(ans) {
+      if (answered) return; answered = true; clearInterval(timerInterval);
+      const v = parseInt(document.getElementById('calcAns').value);
+      const ok = v === ans;
+      if (ok) { addPoints(true); showFeedback(true, `✅ Brilliant! Answer is ${ans}`); } else { addPoints(false); showFeedback(false, `❌ The answer is ${ans}. Review BODMAS.`); }
+      document.getElementById('stepsReveal').style.display = 'block';
+      document.getElementById('nxt').classList.add('show');
+    }
+
+    // ---- NEW MODE: STEP BY STEP ----
+    function renderStep() {
+      const q = STEP_QUESTIONS[qIdx % STEP_QUESTIONS.length];
+      stepCurrentIdx = 0;
+      renderStepPart(q);
+    }
+    function renderStepPart(q) {
+      const step = q.steps[stepCurrentIdx];
+      const dots = q.steps.map((_, i) => `<div class="step-dot ${i < stepCurrentIdx ? 'done' : i === stepCurrentIdx ? 'current' : ''}">${i + 1}</div>`).join('');
+      document.getElementById('gameArea').innerHTML = `
+    <div class="concept">🪜 <strong>Step-by-Step BODMAS</strong> – Solve one part at a time.</div>
+    <div class="expr-display" style="font-family:'Orbitron',sans-serif;font-size:20px;text-align:center;background:rgba(0,0,0,.3);padding:12px;border-radius:12px;">${q.expr}</div>
+    <div class="step-track">${dots}</div>
+    <div class="question" style="font-size:18px;text-align:center;">${step.q}</div>
+    <div class="options" id="stepOpts" style="grid-template-columns:1fr 1fr;"></div>
+    <div class="feedback" id="fb"></div>
+    <button class="btn next-btn" id="stepNextBtn" style="display:none;" onclick="nextQ()">Next →</button>
+  `;
+      const optsDiv = document.getElementById('stepOpts');
+      step.opts.forEach(opt => {
+        const btn = document.createElement('div');
+        btn.className = 'opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkStep(btn, opt, step.correct, q);
+        optsDiv.appendChild(btn);
+      });
+    }
+    function checkStep(btn, chosen, correct, q) {
+      if (answered && stepCurrentIdx === q.steps.length - 1) return;
+      const allOpts = document.querySelectorAll('#stepOpts .opt');
+      if (answered) return;
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        if (stepCurrentIdx < q.steps.length - 1) {
+          stepCurrentIdx++;
+          renderStepPart(q);
+        } else {
+          answered = true; clearInterval(timerInterval);
+          addPoints(true);
+          showFeedback(true, '🎉 Perfect! You solved the whole expression!');
+          document.getElementById('stepNextBtn').style.display = 'block';
+          document.getElementById('stepNextBtn').onclick = nextQ;
+        }
+      } else {
+        answered = true; clearInterval(timerInterval);
+        btn.classList.add('wrong');
+        addPoints(false);
+        showFeedback(false, `❌ That's not right. The correct step: ${correct}`);
+        allOpts.forEach(o => { if (o.textContent === correct) o.classList.add('correct') });
+        document.getElementById('stepNextBtn').style.display = 'block';
+        document.getElementById('stepNextBtn').onclick = nextQ;
+      }
+    }
+
+    // ---- NEW MODE: SPOT THE ERROR ----
+    function renderError() {
+      const q = ERROR_QUESTIONS[qIdx % ERROR_QUESTIONS.length];
+      document.getElementById('gameArea').innerHTML = `
+    <div class="concept">🔍 <strong>Spot the Error</strong> – Find the mistake and choose the correct explanation.</div>
+    <div class="expr-display" style="font-size:22px;text-align:center;">${q.expr}</div>
+    <div class="options" id="errorOpts"></div>
+    <div class="feedback" id="fb"></div>
+    <button class="btn next-btn" id="nxt" onclick="nextQ()">Next ▶</button>
+  `;
+      const optsDiv = document.getElementById('errorOpts');
+      q.opts.forEach(opt => {
+        const btn = document.createElement('div');
+        btn.className = 'opt';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true; clearInterval(timerInterval);
+          const isCorrect = (opt === q.correct);
+          if (isCorrect) { addPoints(true); showFeedback(true, '✅ Correct! You spotted the error.'); }
+          else { addPoints(false); showFeedback(false, `❌ The correct explanation: ${q.correct}`); }
+          btn.classList.add(isCorrect ? 'correct' : 'wrong');
+          document.querySelectorAll('#errorOpts .opt').forEach(el => { if (el.textContent === q.correct) el.classList.add('correct'); });
+          document.getElementById('nxt').classList.add('show');
+        };
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    // ---- NEW MODE: MISSING NUMBER ----
+    function renderMissing() {
+      const q = MISSING_QUESTIONS[qIdx % MISSING_QUESTIONS.length];
+      document.getElementById('gameArea').innerHTML = `
+    <div class="concept">❓ <strong>Find the Missing Number</strong> – Use BODMAS to solve for ?</div>
+    <div class="expr-display" style="font-size:24px;text-align:center;">${q.expr}</div>
+    <div class="options" id="missingOpts"></div>
+    <div class="feedback" id="fb"></div>
+    <div class="hint-t" style="color:var(--gold);margin-top:8px;">💡 Hint: ${q.hint}</div>
+    <button class="btn next-btn" id="nxt" onclick="nextQ()">Next ▶</button>
+  `;
+      const optsDiv = document.getElementById('missingOpts');
+      q.opts.forEach(opt => {
+        const btn = document.createElement('div');
+        btn.className = 'opt';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true; clearInterval(timerInterval);
+          const isCorrect = (opt === q.answer);
+          if (isCorrect) { addPoints(true); showFeedback(true, '✅ Correct!'); }
+          else { addPoints(false); showFeedback(false, `❌ The missing number is ${q.answer}.`); }
+          btn.classList.add(isCorrect ? 'correct' : 'wrong');
+          document.querySelectorAll('#missingOpts .opt').forEach(el => { if (el.textContent === q.answer) el.classList.add('correct'); });
+          document.getElementById('nxt').classList.add('show');
+        };
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    function nextQ() {
+      let total = (mode === 'mcq' ? MCQ_QUESTIONS.length : mode === 'build' ? BUILD_QUESTIONS.length : mode === 'calc' ? CALC_CHALLENGES.length : mode === 'step' ? STEP_QUESTIONS.length : mode === 'error' ? ERROR_QUESTIONS.length : MISSING_QUESTIONS.length);
+      qIdx++;
+      if (qIdx >= total) { endGame(); } else { renderQ(); }
+    }
+    function endGame() {
+      clearInterval(timerInterval);
+      const t = document.getElementById('trophy');
+      const msg = score >= 80 ? '🌟 Legend! You mastered BODMAS!' : score >= 50 ? '💪 Great job! Keep practising!' : '📚 Keep going! You\'re learning!';
+      t.textContent = score >= 80 ? '🏆' : score >= 50 ? '🥈' : '📖';
+      document.getElementById('endTitle').textContent = 'Chapter 2 Complete!';
+      document.getElementById('endMsg').innerHTML = `You scored <b style="color:var(--gold)">${score} points</b>!<br>${msg}`;
+      document.getElementById('endModal').classList.add('show');
+    }
+    function restartGame() { qIdx = 0; score = 0; streak = 0; document.getElementById('endModal').classList.remove('show'); renderQ(); }
+    function setMode(m) {
+      mode = m;
+      document.querySelectorAll('.tab').forEach((tab, i) => {
+        const modes = ['mcq', 'build', 'calc', 'step', 'error', 'missing'];
+        tab.classList.toggle('active', modes[i] === m);
+      });
+      qIdx = 0; score = 0; streak = 0; answered = false;
+      updateStats();
+      renderQ();
+    }
+    // attach event listeners (dynamic)
+    document.querySelectorAll('.tab').forEach((tab, idx) => {
+      const modes = ['mcq', 'build', 'calc', 'step', 'error', 'missing'];
+      tab.onclick = () => setMode(modes[idx]);
+    });
+    renderQ();
+  </script>
+</body>
+
+</html>

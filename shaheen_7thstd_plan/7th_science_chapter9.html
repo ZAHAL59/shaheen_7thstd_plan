@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 9: Life Processes in Animals</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05080e;
+      --card: #0b1018;
+      --card2: #0f1520;
+      --green: #00e676;
+      --teal: #00bcd4;
+      --red: #ff5252;
+      --orange: #ff9800;
+      --purple: #ce93d8;
+      --yellow: #ffeb3b;
+      --blue: #42a5f5;
+      --pink: #f48fb1;
+      --text: #e8f5e9;
+      --muted: #546e60;
+      --gg: 0 0 24px #00e67644;
+      --gt: 0 0 24px #00bcd444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* animated cell bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 20% 10%, #00e67608, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 90%, #00bcd408, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 54px 20px 30px;
+      position: relative;
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      color: #000;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 22px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.9rem, 5vw, 3.4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--green) 0%, var(--teal) 60%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .xp-bar-wrap {
+      max-width: 380px;
+      margin: 0 auto 6px;
+    }
+
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .xp-track {
+      background: #060e0a;
+      border-radius: 3px;
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid #00e67622;
+    }
+
+    .xp-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--green), var(--teal));
+      transition: width .6s cubic-bezier(.34, 1.56, .64, 1);
+      width: 0%;
+      box-shadow: 0 0 10px #00e67677;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 9px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: var(--gg);
+      background: #0b1810;
+    }
+
+    /* SECTIONS */
+    .section {
+      display: none;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 18px 60px;
+      animation: fadeUp .4s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sec-head {
+      margin-bottom: 20px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000c;
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card2);
+      border: 1px solid var(--green);
+      border-radius: 14px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+      animation: popIn .3s cubic-bezier(.34, 1.56, .64, 1);
+      box-shadow: 0 0 50px #00e67622;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(.85);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #1a2a1e;
+      border: none;
+      color: var(--green);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--green);
+      color: #000;
+    }
+
+    .modal h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .ai-resp {
+      background: #030a05;
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .ai-loading {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-9px);
+      }
+    }
+
+    /* ─── EXPLORE ─── */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 13px;
+    }
+
+    .exp-card {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-card:hover {
+      border-color: var(--green);
+      box-shadow: var(--gg);
+      transform: translateY(-3px);
+    }
+
+    .exp-card .eicon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .exp-card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 5px;
+    }
+
+    .exp-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .exp-card button {
+      margin-top: 10px;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      border: none;
+      color: #000;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    /* ─── DIGESTION GAME ─── */
+    .dig-game {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    /* food drag */
+    .food-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+      min-height: 56px;
+    }
+
+    .food-item {
+      background: #0f1c12;
+      border: 2px solid #1a2a1e;
+      border-radius: 50px;
+      padding: 9px 18px;
+      font-size: 1rem;
+      cursor: grab;
+      transition: all .2s;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .food-item:hover {
+      border-color: var(--green);
+      transform: scale(1.07);
+    }
+
+    .food-item.dragging {
+      opacity: .4;
+      transform: scale(.9);
+    }
+
+    /* GI tract canvas */
+    #gi-canvas {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      background: #030a05;
+      cursor: crosshair;
+    }
+
+    .gi-info {
+      margin-top: 12px;
+      padding: 13px;
+      background: #030a05;
+      border-left: 3px solid var(--teal);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.75;
+      display: none;
+    }
+
+    .gi-info.show {
+      display: block;
+    }
+
+    .organ-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .organ-btn {
+      background: #0f1c12;
+      border: 1px solid #1a2a1e;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .organ-btn:hover,
+    .organ-btn.lit {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: #1a1205;
+    }
+
+    /* ─── HEARTBEAT / CIRCULATION ─── */
+    .heart-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media(max-width:600px) {
+      .heart-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #heart-canvas {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      background: #030a05;
+    }
+
+    .blood-facts {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fact-chip {
+      background: #0a0f18;
+      border: 1px solid #1a2a1e;
+      border-radius: 10px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .fact-chip:hover {
+      border-color: var(--red);
+      box-shadow: 0 0 14px #ff525233;
+    }
+
+    .fact-chip .fc-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .fact-chip .fc-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .fact-chip p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .bpm-slider-wrap {
+      margin-top: 12px;
+    }
+
+    .bpm-slider-wrap label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    /* ─── BREATHING LAB ─── */
+    .breath-lab {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    #lung-canvas {
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+      background: #030a05;
+    }
+
+    .breath-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .breath-btn {
+      background: transparent;
+      border: 2px solid var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .breath-btn:hover,
+    .breath-btn.active {
+      background: #00285a33;
+      box-shadow: 0 0 18px #42a5f544;
+    }
+
+    .breath-btn.exhale-btn {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .breath-btn.exhale-btn:hover {
+      background: #00253333;
+      box-shadow: 0 0 18px var(--teal)44;
+    }
+
+    .o2-meter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .o2-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .o2-bar {
+      width: 160px;
+      height: 12px;
+      background: #060e0a;
+      border-radius: 50px;
+      overflow: hidden;
+      border: 1px solid #00e67622;
+    }
+
+    .o2-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      transition: width .5s ease;
+      box-shadow: 0 0 8px #42a5f555;
+    }
+
+    .resp-types {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .resp-pill {
+      background: #0f1520;
+      border: 2px solid #1a2a1e;
+      border-radius: 50px;
+      padding: 9px 20px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all .2s;
+      color: var(--muted);
+    }
+
+    .resp-pill:hover,
+    .resp-pill.active {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .resp-desc {
+      margin-top: 14px;
+      padding: 13px;
+      background: #030a05;
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.75;
+      display: none;
+    }
+
+    .resp-desc.show {
+      display: block;
+    }
+
+    /* ─── KIDNEY FILTER ─── */
+    .kidney-lab {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    #kidney-canvas {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      background: #030a05;
+    }
+
+    .waste-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .waste-tag {
+      background: #0f1520;
+      border: 2px solid #1a2a1e;
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all .2s;
+      color: var(--muted);
+    }
+
+    .waste-tag:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .waste-tag.filtered {
+      border-color: var(--green);
+      color: var(--green);
+      background: #061208;
+    }
+
+    .waste-tag.excreted {
+      border-color: var(--red);
+      color: var(--red);
+      background: #120608;
+    }
+
+    .filter-result {
+      margin-top: 12px;
+      padding: 13px;
+      background: #030a05;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.7;
+      display: none;
+    }
+
+    /* ─── FOOD SORT GAME ─── */
+    .sort-game {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .sort-plates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sort-plate {
+      background: #030a05;
+      border: 2px dashed #1a2a1e;
+      border-radius: 14px;
+      min-height: 110px;
+      padding: 12px;
+      text-align: center;
+      transition: border-color .2s;
+    }
+
+    .sort-plate.drag-over {
+      border-color: var(--green);
+      background: #061208;
+    }
+
+    .sort-plate h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .sort-plate.herb h4 {
+      color: var(--green);
+    }
+
+    .sort-plate.carn h4 {
+      color: var(--red);
+    }
+
+    .sort-plate.omni h4 {
+      color: var(--orange);
+    }
+
+    .sort-items-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .sort-item {
+      background: #0f1520;
+      border: 2px solid #1a2a1e;
+      border-radius: 50px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: grab;
+      user-select: none;
+      transition: all .2s;
+    }
+
+    .sort-item:hover {
+      transform: scale(1.1);
+    }
+
+    .sort-item.placed {
+      opacity: .3;
+      pointer-events: none;
+    }
+
+    .sort-score {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--green);
+      display: none;
+    }
+
+    /* ─── DISEASE MATCH ─── */
+    .disease-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media(max-width:600px) {
+      .disease-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .disease-left,
+    .disease-right {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dis-card {
+      background: var(--card);
+      border: 2px solid #1a2a1e;
+      border-radius: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .dis-card:hover {
+      border-color: var(--red);
+      box-shadow: 0 0 16px #ff525233;
+    }
+
+    .dis-card.selected {
+      border-color: var(--orange);
+    }
+
+    .dis-card.matched {
+      border-color: var(--green);
+      background: #061208;
+      pointer-events: none;
+    }
+
+    .dis-card.wrong-flash {
+      border-color: var(--red);
+      animation: wrongFlash .4s ease;
+    }
+
+    @keyframes wrongFlash {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-8px);
+      }
+
+      75% {
+        transform: translateX(8px);
+      }
+    }
+
+    .dis-card h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .dis-card p {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .match-score {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-top: 10px;
+    }
+
+    /* ─── QUIZ ─── */
+    .quiz-container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .topic-pill {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .topic-pill:hover,
+    .topic-pill.selected {
+      border-color: var(--green);
+      color: var(--green);
+      background: #0b1810;
+    }
+
+    .quiz-topic-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .start-quiz-btn {
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      border: none;
+      color: #000;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 13px 34px;
+      border-radius: 50px;
+      cursor: pointer;
+      display: block;
+      margin: 16px auto;
+      transition: all .3s;
+      box-shadow: var(--gg);
+    }
+
+    .start-quiz-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid #1a2a1e;
+      border-radius: 14px;
+      padding: 24px;
+      animation: fadeUp .4s ease;
+    }
+
+    .question-num {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .question-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      background: #030a05;
+      border: 1px solid #1a2a1e;
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all .2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--green);
+      background: #0b1810;
+    }
+
+    .option-btn.correct {
+      border-color: var(--green);
+      background: #061208;
+      color: #a5d6a7;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--red);
+      background: #120608;
+      color: #ef9a9a;
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 12px;
+      background: #030a05;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 3px solid var(--teal);
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      border: none;
+      color: #000;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 26px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all .2s;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .score-card {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--green);
+      border-radius: 18px;
+      padding: 40px 22px;
+      animation: popIn .4s ease;
+      box-shadow: var(--gg);
+    }
+
+    .score-emoji {
+      font-size: 3.8rem;
+      margin-bottom: 12px;
+    }
+
+    .score-num {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .score-label {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .ask-ai-btn {
+      background: transparent;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 7px 16px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ask-ai-btn:hover {
+      background: #00253333;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1a2a1e;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="chapter-badge">CHAPTER 9 · CLASS 7 · BIOLOGY</div>
+    <h1>Life Processes<br>in Animals 🐾</h1>
+    <p class="hero-sub">Drag food, pump the heart, breathe with the lungs, filter the kidneys!</p>
+    <div class="xp-bar-wrap">
+      <div class="xp-label"><span>🌿 XP</span><span id="xp-text">0 / 120 XP</span></div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xp-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('explore')">🔍 Explore</button>
+    <button class="tab-btn" onclick="showTab('nutrition')">🍽️ Sort Animals</button>
+    <button class="tab-btn" onclick="showTab('digestion')">🫃 Digestion Lab</button>
+    <button class="tab-btn" onclick="showTab('heart')">🫀 Heartbeat</button>
+    <button class="tab-btn" onclick="showTab('breathing')">🫁 Breathing Lab</button>
+    <button class="tab-btn" onclick="showTab('kidney')">🫘 Kidney Filter</button>
+    <button class="tab-btn" onclick="showTab('disease')">🦠 Disease Match</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+  </div>
+
+  <!-- ════ EXPLORE ════ -->
+  <section id="sec-explore" class="section active">
+    <div class="sec-head">
+      <h2>🔍 Explore Life Processes</h2>
+      <p>Click any topic for an AI explanation!</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="eicon">🍽️</div>
+        <h3>Nutrition</h3>
+        <p>How animals obtain and use food energy.</p><button
+          onclick="openModal('nutrition','Explain Nutrition in Animals for 7th grade — herbivore, carnivore, omnivore, holozoic nutrition with Indian examples. Under 160 words.')">✨
+          Ask AI</button>
+      </div>
+      <div class="exp-card">
+        <div class="eicon">🫃</div>
+        <h3>Digestive System</h3>
+        <p>Mouth → Stomach → Intestines — a 9m journey!</p><button
+          onclick="openModal('digestive','Explain the human digestive system for 7th grade — organs, enzymes, absorption. Under 160 words.')">✨
+          Ask AI</button>
+      </div>
+      <div class="exp-card">
+        <div class="eicon">🫁</div>
+        <h3>Respiration</h3>
+        <p>Oxygen in, carbon dioxide out — every single cell!</p><button
+          onclick="openModal('respiration','Explain Respiration (aerobic vs anaerobic, breathing vs respiration) for 7th grade with examples. Under 160 words.')">✨
+          Ask AI</button>
+      </div>
+      <div class="exp-card">
+        <div class="eicon">🫀</div>
+        <h3>Circulation</h3>
+        <p>The heart pumps 100,000 times a day!</p><button
+          onclick="openModal('circulation','Explain Circulatory System — heart, blood, arteries, veins, double circulation for 7th grade. Under 160 words.')">✨
+          Ask AI</button>
+      </div>
+      <div class="exp-card">
+        <div class="eicon">🫘</div>
+        <h3>Excretion</h3>
+        <p>Kidneys filter 180 litres of blood daily!</p><button
+          onclick="openModal('excretion','Explain Excretion — kidneys, urea, urine formation for 7th grade students. Under 160 words.')">✨
+          Ask AI</button>
+      </div>
+      <div class="exp-card">
+        <div class="eicon">🧠</div>
+        <h3>Coordination</h3>
+        <p>Nervous system — brain, reflexes, senses.</p><button
+          onclick="openModal('coordination','Explain Coordination and nervous system — brain, spinal cord, reflex action for 7th grade. Under 160 words.')">✨
+          Ask AI</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ NUTRITION SORT GAME ════ -->
+  <section id="sec-nutrition" class="section">
+    <div class="sec-head">
+      <h2>🍽️ Animal Sort Game</h2>
+      <p>Drag each animal into the correct feeding category!</p>
+    </div>
+    <div class="sort-game">
+      <div class="sort-plates">
+        <div class="sort-plate herb" id="plate-herb" ondragover="allowDrop(event)" ondrop="dropAnimal(event,'herb')">
+          <h4>🌿 HERBIVORE</h4>
+          <div class="dropped-zone" id="zone-herb"></div>
+        </div>
+        <div class="sort-plate carn" id="plate-carn" ondragover="allowDrop(event)" ondrop="dropAnimal(event,'carn')">
+          <h4>🥩 CARNIVORE</h4>
+          <div class="dropped-zone" id="zone-carn"></div>
+        </div>
+        <div class="sort-plate omni" id="plate-omni" ondragover="allowDrop(event)" ondrop="dropAnimal(event,'omni')">
+          <h4>🍱 OMNIVORE</h4>
+          <div class="dropped-zone" id="zone-omni"></div>
+        </div>
+      </div>
+      <div class="sort-items-pool" id="sort-pool"></div>
+      <div class="sort-score" id="sort-score"></div>
+      <button class="ask-ai-btn" style="display:block;margin:14px auto 0;"
+        onclick="openModal('foodchain','Explain food chains and food webs with 2 Indian examples for 7th grade. Under 180 words.')">🤖
+        Ask AI: Food Chains</button>
+    </div>
+  </section>
+
+  <!-- ════ DIGESTION LAB ════ -->
+  <section id="sec-digestion" class="section">
+    <div class="sec-head">
+      <h2>🫃 Digestion Lab</h2>
+      <p>Click each organ below the diagram to see what it does. Then drag food into the mouth!</p>
+    </div>
+    <div class="dig-game">
+      <p style="color:var(--muted);font-size:0.82rem;margin-bottom:10px;">🍱 Drag a food item into the mouth to start
+        the journey!</p>
+      <div class="food-tray" id="food-tray">
+        <div class="food-item" draggable="true" data-name="Idli 🍚" ondragstart="startFoodDrag(event)">Idli 🍚</div>
+        <div class="food-item" draggable="true" data-name="Apple 🍎" ondragstart="startFoodDrag(event)">Apple 🍎</div>
+        <div class="food-item" draggable="true" data-name="Dal 🫘" ondragstart="startFoodDrag(event)">Dal 🫘</div>
+        <div class="food-item" draggable="true" data-name="Milk 🥛" ondragstart="startFoodDrag(event)">Milk 🥛</div>
+      </div>
+      <canvas id="gi-canvas" width="800" height="360" ondragover="allowDrop(event)" ondrop="dropFood(event)"></canvas>
+      <div class="organ-btns">
+        <button class="organ-btn" onclick="highlightOrgan('mouth')">👄 Mouth</button>
+        <button class="organ-btn" onclick="highlightOrgan('oeso')">🔴 Oesophagus</button>
+        <button class="organ-btn" onclick="highlightOrgan('stomach')">🟡 Stomach</button>
+        <button class="organ-btn" onclick="highlightOrgan('small')">🟢 Small Intestine</button>
+        <button class="organ-btn" onclick="highlightOrgan('large')">🔵 Large Intestine</button>
+        <button class="organ-btn" onclick="highlightOrgan('liver')">🟤 Liver</button>
+      </div>
+      <div class="gi-info" id="gi-info"></div>
+      <button class="ask-ai-btn" style="margin-top:10px;"
+        onclick="openModal('enzymes','Explain digestive enzymes — amylase, pepsin, lipase — for 7th grade with simple examples. Under 160 words.')">🤖
+        Ask AI: Enzymes</button>
+    </div>
+  </section>
+
+  <!-- ════ HEART ════ -->
+  <section id="sec-heart" class="section">
+    <div class="sec-head">
+      <h2>🫀 Heartbeat Simulator</h2>
+      <p>Control the heart rate. Click the heart to pump it manually!</p>
+    </div>
+    <div class="heart-section">
+      <div>
+        <canvas id="heart-canvas" width="340" height="320"></canvas>
+        <div class="bpm-slider-wrap">
+          <label>❤️ Heart Rate: <strong id="bpm-val" style="color:var(--red)">72</strong> BPM
+            <span style="font-size:0.72rem;color:var(--muted);margin-left:8px;" id="bpm-state">Normal Resting</span>
+          </label>
+          <input type="range" min="40" max="180" value="72" id="bpm-slider" oninput="setBPM(this.value)">
+        </div>
+      </div>
+      <div class="blood-facts">
+        <div class="fact-chip"
+          onclick="openModal('heartfact','Explain how the human heart pumps blood — chambers, valves, systole, diastole for 7th grade. Under 140 words.')">
+          <div class="fc-label">Daily Heartbeats</div>
+          <div class="fc-val">~100,000</div>
+          <p>The heart beats about 100,000 times every day without stopping!</p>
+        </div>
+        <div class="fact-chip"
+          onclick="openModal('bloodvessels','Explain arteries, veins and capillaries differences for 7th grade. Under 140 words.')">
+          <div class="fc-label">Blood Vessels</div>
+          <div class="fc-val">Arteries | Veins | Capillaries</div>
+          <p>Arteries carry oxygenated blood away from heart. Veins return deoxygenated blood back.</p>
+        </div>
+        <div class="fact-chip"
+          onclick="openModal('bloodcells','Explain RBC, WBC and platelets for 7th grade students. Under 140 words.')">
+          <div class="fc-label">Blood Components</div>
+          <div class="fc-val">RBC · WBC · Platelets</div>
+          <p>Red cells carry O₂. White cells fight infections. Platelets help clotting.</p>
+        </div>
+        <div class="fact-chip"
+          onclick="openModal('doublecirculation','Explain double circulation in humans for 7th grade. Under 140 words.')">
+          <div class="fc-label">Double Circulation</div>
+          <div class="fc-val">Pulmonary + Systemic</div>
+          <p>Blood goes through the heart twice for every full circuit of the body!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ BREATHING LAB ════ -->
+  <section id="sec-breathing" class="section">
+    <div class="sec-head">
+      <h2>🫁 Breathing Lab</h2>
+      <p>Click Inhale / Exhale to animate the lungs. Explore respiration types below!</p>
+    </div>
+    <div class="breath-lab">
+      <canvas id="lung-canvas" width="500" height="280"></canvas>
+      <div class="o2-meter">
+        <span class="o2-label">O₂ Level</span>
+        <div class="o2-bar">
+          <div class="o2-fill" id="o2-fill" style="width:60%"></div>
+        </div>
+        <span style="font-size:0.8rem;color:var(--blue);" id="o2-pct">60%</span>
+      </div>
+      <div class="breath-controls">
+        <button class="breath-btn" id="inhale-btn" onclick="triggerBreathe('inhale')">🌬️ INHALE</button>
+        <button class="breath-btn exhale-btn" id="exhale-btn" onclick="triggerBreathe('exhale')">💨 EXHALE</button>
+        <button class="breath-btn" style="border-color:var(--purple);color:var(--purple);"
+          onclick="startAutoBreath()">🔄 AUTO BREATHE</button>
+      </div>
+      <div style="color:var(--muted);font-size:0.8rem;margin-top:8px;" id="breath-tip">Click Inhale to fill the lungs
+        with oxygen!</div>
+      <div class="resp-types">
+        <div class="resp-pill active" onclick="setRespType('aerobic',this)">🔴 Aerobic</div>
+        <div class="resp-pill" onclick="setRespType('anaerobic',this)">⚡ Anaerobic</div>
+        <div class="resp-pill" onclick="setRespType('fish',this)">🐟 Fish (Gills)</div>
+        <div class="resp-pill" onclick="setRespType('insect',this)">🐛 Insect (Tracheae)</div>
+        <div class="resp-pill" onclick="setRespType('earthworm',this)">🪱 Earthworm (Skin)</div>
+      </div>
+      <div class="resp-desc show" id="resp-desc">
+        <strong style="color:var(--red);">🔴 Aerobic Respiration</strong><br>
+        Glucose + Oxygen → Carbon dioxide + Water + Energy (ATP)<br>
+        Happens in cells when oxygen is available. Produces maximum energy. Occurs in mitochondria.<br>
+        <em style="color:var(--muted);">Example: Normal breathing, walking, studying</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ KIDNEY FILTER ════ -->
+  <section id="sec-kidney" class="section">
+    <div class="sec-head">
+      <h2>🫘 Kidney Filter Lab</h2>
+      <p>Click each substance below — the kidney decides to reabsorb or excrete it!</p>
+    </div>
+    <div class="kidney-lab">
+      <canvas id="kidney-canvas" width="800" height="300"></canvas>
+      <p style="color:var(--muted);font-size:0.82rem;margin:12px 0;">Click a substance to send it through the kidney
+        filtration process:</p>
+      <div class="waste-items">
+        <div class="waste-tag" onclick="filterSubstance(this,'urea','excrete')">🟡 Urea</div>
+        <div class="waste-tag" onclick="filterSubstance(this,'glucose','reabsorb')">🍬 Glucose</div>
+        <div class="waste-tag" onclick="filterSubstance(this,'water','reabsorb')">💧 Water</div>
+        <div class="waste-tag" onclick="filterSubstance(this,'salts','partial')">🧂 Excess Salts</div>
+        <div class="waste-tag" onclick="filterSubstance(this,'protein','reabsorb')">🥩 Proteins</div>
+        <div class="waste-tag" onclick="filterSubstance(this,'creatinine','excrete')">🔴 Creatinine</div>
+        <div class="waste-tag" onclick="filterSubstance(this,'ammonia','excrete')">⚗️ Ammonia</div>
+        <div class="waste-tag" onclick="filterSubstance(this,'rbc','reabsorb')">🔴 Red Blood Cells</div>
+      </div>
+      <div class="filter-result" id="filter-result"></div>
+      <button class="ask-ai-btn" style="margin-top:8px;"
+        onclick="openModal('kidney','Explain kidney structure — cortex, medulla, nephron, Bowman capsule — for 7th grade. Under 160 words.')">🤖
+        Ask AI: Nephron Structure</button>
+    </div>
+  </section>
+
+  <!-- ════ DISEASE MATCH ════ -->
+  <section id="sec-disease" class="section">
+    <div class="sec-head">
+      <h2>🦠 Disease Match Challenge</h2>
+      <p>Match each disease on the left to its cause/prevention on the right!</p>
+    </div>
+    <div class="disease-section">
+      <div class="disease-left" id="dis-left"></div>
+      <div class="disease-right" id="dis-right"></div>
+    </div>
+    <div class="match-score" id="match-score"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:center;">
+      <button class="ask-ai-btn"
+        onclick="openModal('malaria','Explain Malaria — cause, spread, symptoms, prevention for 7th grade. Under 130 words.')">🦟
+        Malaria</button>
+      <button class="ask-ai-btn"
+        onclick="openModal('typhoid','Explain Typhoid — cause, spread, prevention for 7th grade. Under 130 words.')">💧
+        Typhoid</button>
+      <button class="ask-ai-btn"
+        onclick="openModal('immunity','Explain immunity and how vaccines work for 7th grade. Under 150 words.')">💉
+        Immunity</button>
+      <button class="ask-ai-btn"
+        onclick="openModal('cholera','Explain Cholera and ORS for 7th grade. Under 130 words.')">🚰 Cholera</button>
+      <button
+        style="background:linear-gradient(135deg,var(--green),var(--teal));border:none;color:#000;font-weight:700;font-size:0.75rem;padding:7px 16px;border-radius:50px;cursor:pointer;"
+        onclick="resetDisGame()">🔄 New Round</button>
+    </div>
+  </section>
+
+  <!-- ════ QUIZ ════ -->
+  <section id="sec-quiz" class="section">
+    <div class="sec-head">
+      <h2>🎯 Quiz Time!</h2>
+      <p>AI-generated questions per topic.</p>
+    </div>
+    <div class="quiz-container">
+      <div id="quiz-setup">
+        <div class="quiz-topic-select">
+          <div class="topic-pill selected" data-topic="Nutrition in animals herbivore carnivore omnivore">🍽️ Nutrition
+          </div>
+          <div class="topic-pill" data-topic="Human digestive system organs enzymes">🫃 Digestion</div>
+          <div class="topic-pill" data-topic="Respiration aerobic anaerobic breathing">🫁 Respiration</div>
+          <div class="topic-pill" data-topic="Circulatory system heart blood vessels">🫀 Circulation</div>
+          <div class="topic-pill" data-topic="Excretion kidneys urine formation nephron">🫘 Excretion</div>
+          <div class="topic-pill" data-topic="Diseases prevention immunity vaccination">🦠 Diseases</div>
+        </div>
+        <button class="start-quiz-btn" onclick="startQuiz()">🚀 Start Quiz!</button>
+      </div>
+      <div id="quiz-area" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modal-bg" onclick="closeModalBg(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // ── GLOBALS ──
+    let xp = 0;
+    function addXP(n) { xp = Math.min(120, xp + n); document.getElementById('xp-fill').style.width = (xp / 120 * 100) + '%'; document.getElementById('xp-text').textContent = xp + ' / 120 XP'; }
+    function showTab(t) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.getElementById('sec-' + t).classList.add('active'); event.target.classList.add('active'); }
+
+    // ── MODAL ──
+    const titleMap = { nutrition: 'Nutrition in Animals', digestive: 'Digestive System', respiration: 'Respiration', circulation: 'Circulatory System', excretion: 'Excretion', coordination: 'Coordination & Nervous System', foodchain: 'Food Chains', enzymes: 'Digestive Enzymes', heartfact: 'The Human Heart', bloodvessels: 'Blood Vessels', bloodcells: 'Blood Components', doublecirculation: 'Double Circulation', malaria: 'Malaria', typhoid: 'Typhoid', immunity: 'Immunity & Vaccines', cholera: 'Cholera', kidney: 'Nephron Structure' };
+    async function openModal(key, prompt) {
+      document.getElementById('modal-bg').classList.add('open');
+      document.getElementById('modal-title').textContent = titleMap[key] || 'Learning...';
+      document.getElementById('modal-body').innerHTML = `<div class="ai-loading"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:8px;">AI is thinking...</span></div>`;
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 320, system: 'You are a friendly biology teacher for 7th grade students in India. Use simple language, Indian food examples (idli, dal, roti), and emojis. Be accurate and engaging.', messages: [{ role: 'user', content: prompt }] }) });
+        const data = await res.json();
+        document.getElementById('modal-body').innerHTML = `<div class="ai-resp">${data.content?.[0]?.text || 'Error.'}</div>`;
+        addXP(8);
+      } catch (e) { document.getElementById('modal-body').innerHTML = `<div class="ai-resp">⚠️ Could not connect to AI.</div>`; }
+    }
+    function closeModal() { document.getElementById('modal-bg').classList.remove('open'); }
+    function closeModalBg(e) { if (e.target === document.getElementById('modal-bg')) closeModal(); }
+
+    // ══════════════════════════════════════════
+    // NUTRITION SORT GAME
+    // ══════════════════════════════════════════
+    const animals = [
+      { name: '🐄 Cow', type: 'herb' }, { name: '🐰 Rabbit', type: 'herb' }, { name: '🦒 Giraffe', type: 'herb' }, { name: '🐘 Elephant', type: 'herb' },
+      { name: '🦁 Lion', type: 'carn' }, { name: '🐯 Tiger', type: 'carn' }, { name: '🦅 Eagle', type: 'carn' }, { name: '🐊 Crocodile', type: 'carn' },
+      { name: '🧑 Human', type: 'omni' }, { name: '🐻 Bear', type: 'omni' }, { name: '🐦 Crow', type: 'omni' }, { name: '🐷 Pig', type: 'omni' },
+    ];
+    let sortCorrect = 0, sortTotal = 0;
+    function buildSortGame() {
+      sortCorrect = 0; sortTotal = 0;
+      ['herb', 'carn', 'omni'].forEach(z => { document.getElementById('zone-' + z).innerHTML = ''; });
+      document.getElementById('sort-score').style.display = 'none';
+      const pool = document.getElementById('sort-pool');
+      pool.innerHTML = '';
+      const shuffled = [...animals].sort(() => Math.random() - .5);
+      shuffled.forEach(a => {
+        const el = document.createElement('div');
+        el.className = 'sort-item'; el.draggable = true; el.textContent = a.name;
+        el.dataset.type = a.type;
+        el.ondragstart = e => { e.dataTransfer.setData('animal', JSON.stringify(a)); e.dataTransfer.setData('elId', Math.random()); el.classList.add('dragging'); sortDragEl = el; };
+        el.ondragend = () => el.classList.remove('dragging');
+        pool.appendChild(el);
+      });
+    }
+    let sortDragEl = null;
+    function allowDrop(e) { e.preventDefault(); }
+    function dropAnimal(e, zone) {
+      e.preventDefault();
+      const a = JSON.parse(e.dataTransfer.getData('animal'));
+      const el = sortDragEl;
+      if (!el) return;
+      const correct = a.type === zone;
+      sortTotal++;
+      if (correct) {
+        sortCorrect++;
+        el.style.opacity = '1'; el.style.pointerEvents = 'none';
+        el.style.background = '#061208'; el.style.borderColor = 'var(--green)';
+        document.getElementById('zone-' + zone).appendChild(el);
+        addXP(4);
+      } else {
+        el.style.borderColor = 'var(--red)';
+        setTimeout(() => { el.style.borderColor = ''; }, 600);
+      }
+      if (sortTotal === animals.length || (sortCorrect + sortTotal - sortCorrect >= animals.length)) {
+        const sc = document.getElementById('sort-score');
+        sc.style.display = 'block';
+        sc.textContent = `🎉 ${sortCorrect}/${animals.length} correct! ${sortCorrect >= 10 ? 'Excellent! 🏆' : sortCorrect >= 6 ? 'Good job! 👍' : 'Keep practicing! 💪'}`;
+      }
+    }
+    buildSortGame();
+
+    // ══════════════════════════════════════════
+    // DIGESTION CANVAS
+    // ══════════════════════════════════════════
+    const giC = document.getElementById('gi-canvas');
+    const giCtx = giC.getContext('2d');
+    let activeFoodName = ''; let foodParticles = []; let activeOrgan = '';
+
+    const organInfo = {
+      mouth: { label: '👄 Mouth', color: '#ff9800', text: 'The mouth is the entry point. Teeth break food mechanically. Salivary glands release saliva containing salivary amylase, which begins digesting starch into sugar. The tongue forms a bolus (food ball) and pushes it back.' },
+      oeso: { label: '🔴 Oesophagus', color: '#e53935', text: 'A 25 cm muscular tube. No digestion here — just transport. Peristalsis (wave-like muscle contractions) pushes the food bolus downward into the stomach. Takes about 8 seconds.' },
+      stomach: { label: '🟡 Stomach', color: '#f9a825', text: 'A J-shaped muscular bag. Churns food for 2–4 hours with gastric juice: HCl (kills bacteria, pH 1.5–2) and pepsin enzyme (digests proteins). Food becomes semi-liquid chyme.' },
+      small: { label: '🟢 Small Intestine', color: '#43a047', text: '6–7 metres long — the main digestion site! Receives bile from liver (emulsifies fats) and pancreatic juice. Tiny villi increase surface area for absorbing glucose, amino acids, fatty acids into blood. Most nutrients absorbed here!' },
+      large: { label: '🔵 Large Intestine', color: '#1e88e5', text: '~1.5 metres. Absorbs water and minerals from remaining matter. Bacteria here produce vitamin K. Forms faeces stored in rectum until excreted through anus.' },
+      liver: { label: '🟤 Liver', color: '#8d6e63', text: 'Largest internal organ! Produces bile which is stored in the gallbladder and released into small intestine to emulsify (break down) fats. Also detoxifies blood, stores glycogen, and produces blood proteins.' },
+    };
+
+    function highlightOrgan(o) {
+      activeOrgan = o;
+      document.querySelectorAll('.organ-btn').forEach(b => b.classList.remove('lit'));
+      event.target.classList.add('lit');
+      const info = document.getElementById('gi-info');
+      const d = organInfo[o];
+      info.className = 'gi-info show';
+      info.innerHTML = `<strong style="color:${d.color}">${d.label}</strong><br>${d.text}`;
+      addXP(3);
+    }
+
+    // Food drag
+    let dragFoodName = '';
+    function startFoodDrag(e) { dragFoodName = e.target.dataset.name; }
+    function dropFood(e) {
+      e.preventDefault();
+      if (!dragFoodName) return;
+      activeFoodName = dragFoodName;
+      foodParticles = [];
+      for (let i = 0; i < 12; i++) foodParticles.push({ x: 0, y: 0, prog: 0, speed: 0.003 + Math.random() * 0.002, active: i < 3 });
+      addXP(6);
+    }
+
+    function drawGI() {
+      const W = giC.width, H = giC.height;
+      giCtx.clearRect(0, 0, W, H);
+      giCtx.fillStyle = '#030a05'; giCtx.fillRect(0, 0, W, H);
+
+      // helper
+      const isHigh = (o) => activeOrgan === o;
+      function orgCol(o, base) { return isHigh(o) ? organInfo[o].color : base; }
+
+      // Oesophagus
+      giCtx.strokeStyle = orgCol('oeso', '#4a1e1e'); giCtx.lineWidth = isHigh('oeso') ? 10 : 7;
+      giCtx.beginPath(); giCtx.moveTo(W * .28, H * .04); giCtx.bezierCurveTo(W * .28, H * .04, W * .28, H * .22, W * .28, H * .26); giCtx.stroke();
+
+      // Stomach
+      const stCol = orgCol('stomach', '#2a1e00');
+      giCtx.fillStyle = stCol; giCtx.strokeStyle = isHigh('stomach') ? '#f9a825' : '#3a2a00'; giCtx.lineWidth = isHigh('stomach') ? 3 : 2;
+      giCtx.beginPath(); giCtx.ellipse(W * .3, H * .38, W * .1, H * .12, 0.3, 0, Math.PI * 2); giCtx.fill(); giCtx.stroke();
+      giCtx.fillStyle = 'rgba(249,168,37,0.15)'; giCtx.beginPath(); giCtx.ellipse(W * .3, H * .38, W * .07, H * .08, 0.3, 0, Math.PI * 2); giCtx.fill();
+
+      // Liver
+      const livCol = orgCol('liver', '#1a1008');
+      giCtx.fillStyle = livCol; giCtx.strokeStyle = isHigh('liver') ? '#8d6e63' : '#2a1a08'; giCtx.lineWidth = 2;
+      giCtx.beginPath(); giCtx.ellipse(W * .5, H * .3, W * .14, H * .1, -0.2, 0, Math.PI * 2); giCtx.fill(); giCtx.stroke();
+      giCtx.fillStyle = 'rgba(141,110,99,0.15)'; giCtx.beginPath(); giCtx.ellipse(W * .5, H * .3, W * .10, H * .07, -0.2, 0, Math.PI * 2); giCtx.fill();
+
+      // Small intestine (coiled)
+      giCtx.strokeStyle = orgCol('small', '#1a3a1a'); giCtx.lineWidth = isHigh('small') ? 9 : 6; giCtx.lineCap = 'round';
+      giCtx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const cy = H * (0.46 + i * 0.045);
+        if (i % 2 === 0) giCtx.arc(W * .35, cy, W * .12, Math.PI, 0);
+        else giCtx.arc(W * .47, cy, W * .12, 0, Math.PI);
+      }
+      giCtx.stroke();
+
+      // Large intestine (frame)
+      giCtx.strokeStyle = orgCol('large', '#1a1a3a'); giCtx.lineWidth = isHigh('large') ? 11 : 8;
+      giCtx.beginPath();
+      giCtx.moveTo(W * .62, H * .44); giCtx.lineTo(W * .62, H * .85);
+      giCtx.lineTo(W * .18, H * .85); giCtx.lineTo(W * .18, H * .56);
+      giCtx.stroke();
+
+      // Mouth circle
+      const mCol = orgCol('mouth', '#2a1400');
+      giCtx.fillStyle = mCol; giCtx.strokeStyle = isHigh('mouth') ? '#ff9800' : '#4a2400'; giCtx.lineWidth = 2;
+      giCtx.beginPath(); giCtx.arc(W * .28, H * .06, W * .05, 0, Math.PI * 2); giCtx.fill(); giCtx.stroke();
+
+      // Labels
+      const labels = [
+        { t: '👄', x: W * .28, y: H * .06 }, { t: 'Oesophagus', x: W * .18, y: H * .18 },
+        { t: 'Stomach', x: W * .3, y: H * .38 }, { t: 'Liver', x: W * .5, y: H * .3 },
+        { t: 'Small\nIntestine', x: W * .68, y: H * .58 }, { t: 'Large\nIntestine', x: W * .1, y: H * .72 },
+      ];
+      giCtx.font = 'bold 11px Sora'; giCtx.textAlign = 'center';
+      labels.forEach(l => {
+        giCtx.fillStyle = '#546e60';
+        l.t.split('\n').forEach((ln, i) => giCtx.fillText(ln, l.x, l.y + i * 13));
+      });
+
+      // Food particles along GI path
+      const path = [
+        { x: W * .28, y: H * .06 }, { x: W * .28, y: H * .26 },
+        { x: W * .3, y: H * .38 }, { x: W * .3, y: H * .46 },
+        { x: W * .23, y: H * .5 }, { x: W * .47, y: H * .52 },
+        { x: W * .62, y: H * .5 }, { x: W * .62, y: H * .85 }, { x: W * .18, y: H * .85 }
+      ];
+
+      if (activeFoodName) {
+        foodParticles.forEach((fp, idx) => {
+          if (!fp.active) return;
+          fp.prog = Math.min(1, fp.prog + fp.speed);
+          const segCount = path.length - 1;
+          const globalProg = fp.prog * segCount;
+          const seg = Math.min(Math.floor(globalProg), segCount - 1);
+          const t = globalProg - seg;
+          const p0 = path[seg], p1 = path[seg + 1];
+          const px = p0.x + (p1.x - p0.x) * t;
+          const py = p0.y + (p1.y - p0.y) * t;
+          giCtx.fillStyle = `rgba(0,230,118,${0.9 - idx * 0.05})`;
+          giCtx.beginPath(); giCtx.arc(px, py, 6, 0, Math.PI * 2); giCtx.fill();
+          if (fp.prog >= 1 && idx + 3 < foodParticles.length) foodParticles[idx + 3].active = true;
+        });
+        giCtx.fillStyle = '#00e676'; giCtx.font = 'bold 11px Sora'; giCtx.textAlign = 'left';
+        giCtx.fillText('🍱 ' + activeFoodName + ' travelling...', 10, H - 10);
+      }
+
+      requestAnimationFrame(drawGI);
+    }
+    drawGI();
+
+    // ══════════════════════════════════════════
+    // HEARTBEAT CANVAS
+    // ══════════════════════════════════════════
+    const hC = document.getElementById('heart-canvas');
+    const hCtx = hC.getContext('2d');
+    let bpm = 72, heartPhase = 0, heartClickBeat = false;
+    let ecgPoints = []; let ecgT = 0;
+
+    hC.addEventListener('click', () => { heartClickBeat = true; addXP(2); });
+
+    function setBPM(v) {
+      bpm = parseInt(v);
+      document.getElementById('bpm-val').textContent = bpm;
+      const state = bpm < 60 ? 'Bradycardia (Low)' : bpm <= 100 ? 'Normal Resting' : bpm <= 140 ? 'Exercise Level' : 'Tachycardia (High)';
+      document.getElementById('bpm-state').textContent = state;
+    }
+
+    function drawHeart() {
+      const W = hC.width, H = hC.height;
+      hCtx.clearRect(0, 0, W, H);
+      hCtx.fillStyle = '#030a05'; hCtx.fillRect(0, 0, W, H);
+
+      const speed = bpm / 60 * (heartClickBeat ? 3 : 1);
+      heartPhase = (heartPhase + speed * 0.035) % (Math.PI * 2);
+      if (heartClickBeat && heartPhase > 0.3) heartClickBeat = false;
+      const pulse = Math.max(0, Math.sin(heartPhase));
+      const scale = 1 + pulse * 0.12;
+
+      const cx = W / 2, cy = H * .44;
+
+      // Glow
+      const grd = hCtx.createRadialGradient(cx, cy, 10, cx, cy, 90);
+      grd.addColorStop(0, `rgba(255,82,82,${0.15 + pulse * 0.25})`); grd.addColorStop(1, 'transparent');
+      hCtx.fillStyle = grd; hCtx.beginPath(); hCtx.arc(cx, cy, 90, 0, Math.PI * 2); hCtx.fill();
+
+      // Heart shape
+      hCtx.save(); hCtx.translate(cx, cy); hCtx.scale(scale, scale);
+      const s = 70;
+      hCtx.fillStyle = `rgb(${Math.floor(180 + 75 * pulse)},${Math.floor(30 + 20 * pulse)},${Math.floor(30 + 20 * pulse)})`;
+      hCtx.beginPath();
+      hCtx.moveTo(0, s * .3);
+      hCtx.bezierCurveTo(-s * .05, -s * .1, -s * .8, -s * .1, -s * .8, s * .3);
+      hCtx.bezierCurveTo(-s * .8, s * .7, -s * .05, s * 1.1, 0, s * 1.3);
+      hCtx.bezierCurveTo(s * .05, s * 1.1, s * .8, s * .7, s * .8, s * .3);
+      hCtx.bezierCurveTo(s * .8, -s * .1, s * .05, -s * .1, 0, s * .3);
+      hCtx.fill();
+      // Highlight
+      hCtx.fillStyle = 'rgba(255,200,200,0.18)';
+      hCtx.beginPath(); hCtx.ellipse(-s * .2, -s * .05, s * .22, s * .14, -.5, 0, Math.PI * 2); hCtx.fill();
+      hCtx.restore();
+
+      // Chambers labels
+      hCtx.font = 'bold 10px Sora'; hCtx.textAlign = 'center';
+      hCtx.fillStyle = 'rgba(255,200,200,0.6)';
+      hCtx.fillText('Left', cx - 20, cy + 30); hCtx.fillText('Right', cx + 22, cy + 30);
+      hCtx.fillStyle = 'rgba(255,200,200,0.4)';
+      hCtx.fillText('Ventricle', cx - 20, cy + 43); hCtx.fillText('Ventricle', cx + 22, cy + 43);
+      hCtx.fillText('L Atrium', cx - 20, cy + 5); hCtx.fillText('R Atrium', cx + 22, cy + 5);
+
+      // Arrows: blood flow in/out
+      hCtx.strokeStyle = `rgba(66,165,245,${0.4 + pulse * 0.5})`; hCtx.lineWidth = 2.5;
+      hCtx.beginPath(); hCtx.moveTo(cx - 50, cy - 70); hCtx.lineTo(cx - 50, cy - 30);
+      hCtx.moveTo(cx - 50, cy - 40); hCtx.lineTo(cx - 42, cy - 50);
+      hCtx.moveTo(cx - 50, cy - 40); hCtx.lineTo(cx - 58, cy - 50); hCtx.stroke();
+      hCtx.fillStyle = 'rgba(66,165,245,0.7)'; hCtx.font = '9px Sora'; hCtx.fillText('from lungs', cx - 50, cy - 78);
+
+      hCtx.strokeStyle = `rgba(255,82,82,${0.4 + pulse * 0.5})`;
+      hCtx.beginPath(); hCtx.moveTo(cx + 48, cy - 30); hCtx.lineTo(cx + 48, cy - 70);
+      hCtx.moveTo(cx + 48, cy - 70); hCtx.lineTo(cx + 40, cy - 60);
+      hCtx.moveTo(cx + 48, cy - 70); hCtx.lineTo(cx + 56, cy - 60); hCtx.stroke();
+      hCtx.fillStyle = 'rgba(255,82,82,0.7)'; hCtx.fillText('to body', cx + 48, cy - 78);
+
+      // ECG strip at bottom
+      const ecgH = 50, ecgY = H - ecgH - 10, ecgW = W - 20;
+      hCtx.fillStyle = '#06100a'; hCtx.beginPath(); hCtx.roundRect(10, ecgY, ecgW, ecgH, 6); hCtx.fill();
+      hCtx.strokeStyle = '#1a2a1e'; hCtx.lineWidth = .5;
+      for (let g = 0; g < ecgW; g += 20) { hCtx.beginPath(); hCtx.moveTo(10 + g, ecgY); hCtx.lineTo(10 + g, ecgY + ecgH); hCtx.stroke(); }
+
+      ecgT += bpm / 60 * 0.04;
+      if (ecgPoints.length > ecgW) ecgPoints.shift();
+      const ecgVal = (() => {
+        const t = ecgT % (1);
+        if (t < .1) return 0; if (t < .15) return 0.3; if (t < .2) return 0;
+        if (t < .25) return -0.15; if (t < .28) return 1; if (t < .31) return -0.3;
+        if (t < .36) return 0.15; if (t < .45) return 0.15; return 0;
+      })();
+      ecgPoints.push(ecgVal);
+
+      hCtx.strokeStyle = `rgba(0,230,118,${0.7 + pulse * 0.3})`; hCtx.lineWidth = 1.8; hCtx.beginPath();
+      ecgPoints.forEach((v, i) => {
+        const x = 10 + i, y = ecgY + ecgH / 2 - v * ecgH * .45;
+        i === 0 ? hCtx.moveTo(x, y) : hCtx.lineTo(x, y);
+      });
+      hCtx.stroke();
+      hCtx.fillStyle = '#00e676'; hCtx.font = '9px Sora'; hCtx.textAlign = 'left';
+      hCtx.fillText('ECG', 12, ecgY + 10);
+
+      requestAnimationFrame(drawHeart);
+    }
+    drawHeart();
+
+    // ══════════════════════════════════════════
+    // LUNG CANVAS
+    // ══════════════════════════════════════════
+    const lgC = document.getElementById('lung-canvas');
+    const lgCtx = lgC.getContext('2d');
+    let lungSize = 0.6, lungTarget = 0.6, o2Level = 60, autoBreath = false, autoPhase = 0, autoRaf;
+
+    function triggerBreathe(type) {
+      if (type === 'inhale') {
+        lungTarget = 1; o2Level = Math.min(100, o2Level + 18);
+        document.getElementById('breath-tip').textContent = '✅ O₂ absorbed through alveoli into bloodstream!';
+      } else {
+        lungTarget = 0.3; o2Level = Math.max(20, o2Level - 14);
+        document.getElementById('breath-tip').textContent = '💨 CO₂ expelled out — waste gas removed!';
+      }
+      updateO2(); addXP(2);
+    }
+
+    function startAutoBreath() {
+      if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = null; document.getElementById('breath-tip').textContent = 'Auto breath stopped.'; return; }
+      let phase = 0;
+      function cycle() {
+        phase += 0.015;
+        const s = Math.sin(phase);
+        lungTarget = 0.6 + s * 0.4;
+        o2Level = 60 + s * 20;
+        updateO2();
+        autoRaf = requestAnimationFrame(cycle);
+      }
+      cycle(); addXP(3);
+    }
+
+    function updateO2() {
+      document.getElementById('o2-fill').style.width = o2Level + '%';
+      document.getElementById('o2-pct').textContent = Math.round(o2Level) + '%';
+    }
+
+    const respInfo = {
+      aerobic: { col: 'var(--red)', html: '<strong style="color:var(--red)">🔴 Aerobic Respiration</strong><br>Glucose + O₂ → CO₂ + H₂O + Energy (ATP)<br>Occurs in mitochondria with oxygen. Produces 36–38 ATP. Most common in humans, animals.<br><em style="color:var(--muted)">Example: Normal activity, studying, walking</em>' },
+      anaerobic: { col: '#ff9800', html: '<strong style="color:#ff9800">⚡ Anaerobic Respiration</strong><br>Glucose → Lactic acid + Energy (small)<br>Occurs without oxygen. Produces only 2 ATP. Causes muscle cramps!<br><em style="color:var(--muted)">Example: Sprinting, heavy lifting — legs burn!</em>' },
+      fish: { col: 'var(--blue)', html: '<strong style="color:var(--blue)">🐟 Fish — Gill Respiration</strong><br>Fish extract dissolved O₂ from water using gills (lamellae). Water flows over gill filaments; O₂ diffuses into blood, CO₂ out.<br><em style="color:var(--muted)">Gills are highly vascular — red colour!</em>' },
+      insect: { col: 'var(--purple)', html: '<strong style="color:var(--purple)">🐛 Insects — Tracheal System</strong><br>No lungs! Air enters through spiracles (tiny pores) into tracheal tubes that deliver O₂ directly to cells.<br><em style="color:var(--muted)">Very efficient — no blood needed for gas transport!</em>' },
+      earthworm: { col: 'var(--green)', html: '<strong style="color:var(--green)">🪱 Earthworm — Skin Respiration</strong><br>Moist skin allows gas exchange by diffusion. O₂ diffuses in, CO₂ out directly through the skin.<br><em style="color:var(--muted)">That\'s why earthworms must stay moist — dry skin = suffocation!</em>' },
+    };
+    function setRespType(t, el) {
+      document.querySelectorAll('.resp-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      const info = respInfo[t];
+      const d = document.getElementById('resp-desc');
+      d.className = 'resp-desc show'; d.innerHTML = info.html; addXP(4);
+    }
+
+    function drawLung() {
+      const W = lgC.width, H = lgC.height;
+      lgCtx.clearRect(0, 0, W, H); lgCtx.fillStyle = '#030a05'; lgCtx.fillRect(0, 0, W, H);
+      lungSize += (lungTarget - lungSize) * 0.06;
+
+      const cx = W / 2, cy = H * .48;
+      const lw = W * .18 * lungSize, lh = H * .38 * lungSize;
+
+      // Trachea
+      lgCtx.strokeStyle = '#546e60'; lgCtx.lineWidth = 10; lgCtx.lineCap = 'round';
+      lgCtx.beginPath(); lgCtx.moveTo(cx, H * .08); lgCtx.lineTo(cx, H * .28); lgCtx.stroke();
+      // Bronchi
+      lgCtx.lineWidth = 7;
+      lgCtx.beginPath(); lgCtx.moveTo(cx, H * .28); lgCtx.bezierCurveTo(cx, H * .32, cx - lw * .7, H * .32, cx - lw * .9, H * .36); lgCtx.stroke();
+      lgCtx.beginPath(); lgCtx.moveTo(cx, H * .28); lgCtx.bezierCurveTo(cx, H * .32, cx + lw * .7, H * .32, cx + lw * .9, H * .36); lgCtx.stroke();
+
+      // LEFT LUNG
+      const lg = lgCtx.createRadialGradient(cx - lw, cy, lw * .1, cx - lw, cy, lw);
+      lg.addColorStop(0, `rgba(200,80,80,${0.7 + lungSize * .3})`); lg.addColorStop(.7, `rgba(180,50,50,${0.5 + lungSize * .2})`); lg.addColorStop(1, `rgba(100,20,20,0.3)`);
+      lgCtx.fillStyle = lg;
+      lgCtx.beginPath(); lgCtx.ellipse(cx - lw, cy, lw, lh, 0, 0, Math.PI * 2); lgCtx.fill();
+      lgCtx.strokeStyle = 'rgba(255,120,120,0.4)'; lgCtx.lineWidth = 2;
+      lgCtx.beginPath(); lgCtx.ellipse(cx - lw, cy, lw, lh, 0, 0, Math.PI * 2); lgCtx.stroke();
+
+      // RIGHT LUNG
+      const rg = lgCtx.createRadialGradient(cx + lw, cy, lw * .1, cx + lw, cy, lw);
+      rg.addColorStop(0, `rgba(200,80,80,${0.7 + lungSize * .3})`); rg.addColorStop(.7, `rgba(180,50,50,${0.5 + lungSize * .2})`); rg.addColorStop(1, `rgba(100,20,20,0.3)`);
+      lgCtx.fillStyle = rg;
+      lgCtx.beginPath(); lgCtx.ellipse(cx + lw, cy, lw, lh, 0, 0, Math.PI * 2); lgCtx.fill();
+      lgCtx.strokeStyle = 'rgba(255,120,120,0.4)'; lgCtx.lineWidth = 2;
+      lgCtx.beginPath(); lgCtx.ellipse(cx + lw, cy, lw, lh, 0, 0, Math.PI * 2); lgCtx.stroke();
+
+      // Bronchioles (decorative lines inside lungs)
+      lgCtx.strokeStyle = 'rgba(255,160,160,0.2)'; lgCtx.lineWidth = 1.5;
+      [-1, 1].forEach(side => {
+        const bx = cx + side * lw;
+        for (let a = -60; a <= 60; a += 20) {
+          const rad = a * Math.PI / 180;
+          lgCtx.beginPath(); lgCtx.moveTo(bx, cy - lh * .3); lgCtx.lineTo(bx + Math.sin(rad) * lw * .6 * side, cy + Math.cos(rad) * lh * .5); lgCtx.stroke();
+        }
+      });
+
+      // O2/CO2 bubbles
+      if (lungSize > 0.75) {
+        for (let i = 0; i < 6; i++) {
+          const bx = cx + [-1, 1][i % 2] * lw * (0.3 + Math.random() * .5), by = cy + lh * (-.4 + Math.random() * .8);
+          lgCtx.fillStyle = 'rgba(66,165,245,0.5)'; lgCtx.beginPath(); lgCtx.arc(bx, by, 4, 0, Math.PI * 2); lgCtx.fill();
+          lgCtx.fillStyle = 'rgba(66,165,245,0.8)'; lgCtx.font = '8px Sora'; lgCtx.textAlign = 'center'; lgCtx.fillText('O₂', bx, by + 3);
+        }
+      } else if (lungSize < 0.45) {
+        for (let i = 0; i < 5; i++) {
+          const bx = cx + [-1, 1][i % 2] * lw * (0.3 + Math.random() * .5), by = cy + lh * (-.4 + Math.random() * .8);
+          lgCtx.fillStyle = 'rgba(158,158,158,0.5)'; lgCtx.beginPath(); lgCtx.arc(bx, by, 4, 0, Math.PI * 2); lgCtx.fill();
+          lgCtx.fillStyle = 'rgba(200,200,200,0.8)'; lgCtx.font = '8px Sora'; lgCtx.textAlign = 'center'; lgCtx.fillText('CO₂', bx, by + 3);
+        }
+      }
+
+      // Diaphragm
+      lgCtx.strokeStyle = `rgba(84,110,96,${0.4 + lungSize * .3})`; lgCtx.lineWidth = 6; lgCtx.lineCap = 'round';
+      lgCtx.beginPath();
+      lgCtx.quadraticCurveTo(cx, cy + lh * (1 + lungSize * .1) + 20, cx + lw * 1.4, cy + lh);
+      lgCtx.moveTo(cx - lw * 1.4, cy + lh);
+      lgCtx.quadraticCurveTo(cx, cy + lh * (1 + lungSize * .1) + 20, cx, cy + lh * (1 + lungSize * .08) + 20);
+      lgCtx.stroke();
+
+      lgCtx.fillStyle = '#546e60'; lgCtx.font = '11px Sora'; lgCtx.textAlign = 'center';
+      lgCtx.fillText('Trachea', cx + 36, H * .16);
+      lgCtx.fillText('Left Lung', cx - lw, cy + lh + 14);
+      lgCtx.fillText('Right Lung', cx + lw, cy + lh + 14);
+      lgCtx.fillText('Diaphragm', cx, cy + lh * (1 + lungSize * .12) + 34);
+
+      requestAnimationFrame(drawLung);
+    }
+    drawLung();
+
+    // ══════════════════════════════════════════
+    // KIDNEY CANVAS
+    // ══════════════════════════════════════════
+    const kdC = document.getElementById('kidney-canvas');
+    const kdCtx = kdC.getContext('2d');
+    let kdParticles = []; let kdFilter = null;
+
+    const filterData = {
+      urea: { result: 'excrete', label: 'Urea', msg: '🔴 EXCRETED: Urea is a nitrogenous waste produced from protein breakdown in the liver. Kidneys filter it out into urine. High urea levels in blood = kidney problem!' },
+      glucose: { result: 'reabsorb', label: 'Glucose', msg: '🟢 REABSORBED: Glucose is valuable energy! Even though filtered, the nephron tubules reabsorb all glucose back into blood. Glucose in urine = sign of diabetes.' },
+      water: { result: 'reabsorb', label: 'Water', msg: '🟢 REABSORBED: Most water is reabsorbed to prevent dehydration. ADH hormone controls how much water is kept. Only excess water goes into urine.' },
+      salts: { result: 'partial', label: 'Excess Salts', msg: '🟡 PARTIALLY EXCRETED: Essential salts are reabsorbed; excess salts are excreted. Kidneys maintain perfect salt-water balance (osmoregulation).' },
+      protein: { result: 'reabsorb', label: 'Proteins', msg: '🟢 REABSORBED: Large proteins cannot pass through Bowman\'s capsule filter. They stay in blood. Protein in urine = kidney damage warning sign!' },
+      creatinine: { result: 'excrete', label: 'Creatinine', msg: '🔴 EXCRETED: Creatinine is a waste from muscle metabolism. It\'s actively secreted into nephron tubules and fully excreted in urine. Doctors test creatinine to check kidney health.' },
+      ammonia: { result: 'excrete', label: 'Ammonia', msg: '🔴 EXCRETED: Toxic ammonia from amino acid breakdown is converted to urea in liver, then excreted by kidneys. Kidneys protect brain from ammonia toxicity.' },
+      rbc: { result: 'reabsorb', label: 'Red Blood Cells', msg: '🟢 NOT FILTERED (Reabsorbed): Red blood cells are too large to pass through the glomerulus. They stay in blood vessels. Blood in urine = serious kidney injury!' },
+    };
+
+    function filterSubstance(el, key, result) {
+      const d = filterData[key];
+      el.classList.remove('filtered', 'excreted');
+      el.classList.add(d.result === 'excrete' ? 'excreted' : d.result === 'reabsorb' ? 'filtered' : '');
+      kdFilter = { key, result: d.result, label: d.label };
+      kdParticles = Array.from({ length: 18 }, (_, i) => ({ x: 0, y: 0, prog: 0, speed: .004 + Math.random() * .003, active: i < 4, branch: Math.random() > .5 }));
+      const fr = document.getElementById('filter-result');
+      fr.style.display = 'block';
+      const col = d.result === 'excrete' ? 'var(--red)' : d.result === 'reabsorb' ? 'var(--green)' : 'var(--yellow)';
+      fr.innerHTML = `<strong style="color:${col}">${d.msg}</strong>`;
+      addXP(5);
+    }
+
+    function drawKidney() {
+      const W = kdC.width, H = kdC.height;
+      kdCtx.clearRect(0, 0, W, H); kdCtx.fillStyle = '#030a05'; kdCtx.fillRect(0, 0, W, H);
+
+      // ─ LEFT KIDNEY (cross-section) ─
+      const kx = W * .18, ky = H * .5, kw = W * .12, kh = H * .38;
+      // Outer
+      const og = kdCtx.createRadialGradient(kx, ky, kh * .1, kx, ky, kh);
+      og.addColorStop(0, '#8b3a00'); og.addColorStop(1, '#4a1a00');
+      kdCtx.fillStyle = og; kdCtx.beginPath(); kdCtx.ellipse(kx, ky, kw, kh, .15, 0, Math.PI * 2); kdCtx.fill();
+      kdCtx.strokeStyle = '#ff9800'; kdCtx.lineWidth = 1.5; kdCtx.beginPath(); kdCtx.ellipse(kx, ky, kw, kh, .15, 0, Math.PI * 2); kdCtx.stroke();
+      // Cortex ring
+      kdCtx.fillStyle = 'rgba(200,100,0,0.3)'; kdCtx.beginPath(); kdCtx.ellipse(kx, ky, kw * .78, kh * .78, .15, 0, Math.PI * 2); kdCtx.fill();
+      // Medulla
+      kdCtx.fillStyle = 'rgba(150,60,0,0.5)'; kdCtx.beginPath(); kdCtx.ellipse(kx, ky, kw * .5, kh * .5, .15, 0, Math.PI * 2); kdCtx.fill();
+      // Pelvis (centre)
+      kdCtx.fillStyle = 'rgba(255,200,100,0.25)'; kdCtx.beginPath(); kdCtx.ellipse(kx + kw * .2, ky, kw * .22, kh * .25, .15, 0, Math.PI * 2); kdCtx.fill();
+      // Labels
+      kdCtx.font = '9px Sora'; kdCtx.fillStyle = '#ff9800'; kdCtx.textAlign = 'center';
+      kdCtx.fillText('Cortex', kx - kw * .3, ky - kh * .6);
+      kdCtx.fillText('Medulla', kx, ky);
+      kdCtx.fillText('Renal Pelvis', kx + kw * .4, ky + kh * .6);
+
+      // ─ RIGHT KIDNEY ─
+      const kx2 = W * .32, ky2 = H * .5;
+      const og2 = kdCtx.createRadialGradient(kx2, ky2, kh * .1, kx2, ky2, kh);
+      og2.addColorStop(0, '#8b3a00'); og2.addColorStop(1, '#4a1a00');
+      kdCtx.fillStyle = og2; kdCtx.beginPath(); kdCtx.ellipse(kx2, ky2, kw, kh, -.15, 0, Math.PI * 2); kdCtx.fill();
+      kdCtx.strokeStyle = '#ff9800'; kdCtx.lineWidth = 1.5; kdCtx.beginPath(); kdCtx.ellipse(kx2, ky2, kw, kh, -.15, 0, Math.PI * 2); kdCtx.stroke();
+      kdCtx.fillStyle = 'rgba(200,100,0,0.3)'; kdCtx.beginPath(); kdCtx.ellipse(kx2, ky2, kw * .78, kh * .78, -.15, 0, Math.PI * 2); kdCtx.fill();
+      kdCtx.fillStyle = 'rgba(150,60,0,0.5)'; kdCtx.beginPath(); kdCtx.ellipse(kx2, ky2, kw * .5, kh * .5, -.15, 0, Math.PI * 2); kdCtx.fill();
+
+      // Ureter tubes from kidneys to bladder
+      kdCtx.strokeStyle = '#ff980088'; kdCtx.lineWidth = 5; kdCtx.lineCap = 'round';
+      kdCtx.beginPath(); kdCtx.moveTo(kx + kw * .8, ky + kh * .3); kdCtx.bezierCurveTo(W * .3, ky + kh * .5, W * .44, H * .82, W * .48, H * .9); kdCtx.stroke();
+      kdCtx.beginPath(); kdCtx.moveTo(kx2 + kw * .5, ky2 + kh * .3); kdCtx.bezierCurveTo(W * .38, ky2 + kh * .5, W * .5, H * .82, W * .52, H * .9); kdCtx.stroke();
+
+      // ─ BLADDER ─
+      const bx = W * .5, by = H * .82, br = H * .09;
+      const bg = kdCtx.createRadialGradient(bx, by, br * .1, bx, by, br);
+      bg.addColorStop(0, 'rgba(255,235,59,0.4)'); bg.addColorStop(1, 'rgba(180,140,0,0.15)');
+      kdCtx.fillStyle = bg; kdCtx.beginPath(); kdCtx.ellipse(bx, by, br, br * .8, 0, 0, Math.PI * 2); kdCtx.fill();
+      kdCtx.strokeStyle = '#eab308'; kdCtx.lineWidth = 1.5; kdCtx.beginPath(); kdCtx.ellipse(bx, by, br, br * .8, 0, 0, Math.PI * 2); kdCtx.stroke();
+      kdCtx.fillStyle = '#eab308'; kdCtx.font = 'bold 10px Sora'; kdCtx.textAlign = 'center';
+      kdCtx.fillText('Urinary', bx, by - 4); kdCtx.fillText('Bladder', bx, by + 8);
+
+      // Urethra
+      kdCtx.strokeStyle = '#eab30888'; kdCtx.lineWidth = 4;
+      kdCtx.beginPath(); kdCtx.moveTo(bx, by + br * .8); kdCtx.lineTo(bx, H * .99); kdCtx.stroke();
+
+      // ─ NEPHRON DIAGRAM ─
+      const nx = W * .62, ny = H * .18;
+      // Bowman's capsule
+      const bcR = H * .09;
+      kdCtx.strokeStyle = '#42a5f5'; kdCtx.lineWidth = 2;
+      kdCtx.beginPath(); kdCtx.arc(nx, ny, bcR, 0, Math.PI * 2); kdCtx.stroke();
+      kdCtx.fillStyle = 'rgba(66,165,245,0.08)'; kdCtx.beginPath(); kdCtx.arc(nx, ny, bcR, 0, Math.PI * 2); kdCtx.fill();
+      // Glomerulus
+      kdCtx.fillStyle = 'rgba(255,82,82,0.4)'; kdCtx.beginPath(); kdCtx.arc(nx, ny, bcR * .55, 0, Math.PI * 2); kdCtx.fill();
+      kdCtx.strokeStyle = 'rgba(255,82,82,0.8)'; kdCtx.lineWidth = 1.5; kdCtx.beginPath(); kdCtx.arc(nx, ny, bcR * .55, 0, Math.PI * 2); kdCtx.stroke();
+      // Tubules (coiled)
+      kdCtx.strokeStyle = '#00bcd4'; kdCtx.lineWidth = 3;
+      kdCtx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const ty = ny + bcR + i * 16;
+        if (i % 2 === 0) kdCtx.arc(nx + 14, ty, 14, Math.PI, 0);
+        else kdCtx.arc(nx - 14, ty, 14, 0, Math.PI);
+      }
+      kdCtx.stroke();
+      // Loop of Henle
+      const loopY = ny + bcR + 85;
+      kdCtx.strokeStyle = '#00e676'; kdCtx.lineWidth = 3;
+      kdCtx.beginPath(); kdCtx.moveTo(nx + 28, loopY); kdCtx.arc(nx + 18, loopY + 16, 16, Math.PI * 1.5, Math.PI * .5); kdCtx.stroke();
+
+      // Collecting duct
+      kdCtx.strokeStyle = '#ff9800'; kdCtx.lineWidth = 6;
+      kdCtx.beginPath(); kdCtx.moveTo(nx + 14, loopY + 32); kdCtx.lineTo(nx + 14, H * .96); kdCtx.stroke();
+
+      // Nephron labels
+      kdCtx.font = '9px Sora'; kdCtx.fillStyle = '#42a5f5'; kdCtx.textAlign = 'left';
+      kdCtx.fillText("Bowman's Capsule", nx + bcR + 4, ny);
+      kdCtx.fillStyle = '#ff5252'; kdCtx.fillText('Glomerulus', nx + bcR + 4, ny + 14);
+      kdCtx.fillStyle = '#00bcd4'; kdCtx.fillText('PCT / DCT', nx + bcR + 4, ny + bcR + 28);
+      kdCtx.fillStyle = '#00e676'; kdCtx.fillText("Loop of Henle", nx + bcR + 4, ny + bcR + 72);
+      kdCtx.fillStyle = '#ff9800'; kdCtx.fillText('Collecting Duct', nx + bcR + 4, ny + bcR + 90);
+
+      kdCtx.fillStyle = '#546e60'; kdCtx.font = 'bold 10px Sora'; kdCtx.textAlign = 'center';
+      kdCtx.fillText('Left Kidney', kx, ky - kh - .08 * H); kdCtx.fillText('Right Kidney', kx2, ky2 - kh - .08 * H);
+      kdCtx.fillText('NEPHRON', nx + 14, ny - bcR - 8);
+
+      // ─ Particle animation ─
+      if (kdFilter && kdParticles.length > 0) {
+        const fpath = [
+          { x: W * .05, y: H * .3 }, { x: kx - kw * .2, y: ky }, { x: nx, y: ny },
+          { x: nx, y: ny + bcR }, { x: nx + 28, y: loopY },
+          { x: kdFilter.result === 'excrete' ? W * .5 : W * .05, y: kdFilter.result === 'excrete' ? H * .82 : H * .3 }
+        ];
+        kdParticles.forEach((p, i) => {
+          if (!p.active) return;
+          p.prog = Math.min(1, p.prog + p.speed);
+          const total = fpath.length - 1;
+          const gp = p.prog * total;
+          const seg = Math.min(Math.floor(gp), total - 1);
+          const t = gp - seg;
+          const p0 = fpath[seg], p1 = fpath[seg + 1];
+          const px = p0.x + (p1.x - p0.x) * t;
+          const py = p0.y + (p1.y - p0.y) * t;
+          const col = kdFilter.result === 'excrete' ? `rgba(255,82,82,0.9)` : kdFilter.result === 'reabsorb' ? `rgba(0,230,118,0.9)` : `rgba(234,179,8,0.9)`;
+          kdCtx.fillStyle = col; kdCtx.beginPath(); kdCtx.arc(px, py, 5, 0, Math.PI * 2); kdCtx.fill();
+          if (p.prog >= 1 && i + 4 < kdParticles.length) kdParticles[i + 4].active = true;
+        });
+        // label
+        const col2 = kdFilter.result === 'excrete' ? '#ff5252' : kdFilter.result === 'reabsorb' ? '#00e676' : '#eab308';
+        kdCtx.fillStyle = col2; kdCtx.font = 'bold 11px Sora'; kdCtx.textAlign = 'left';
+        kdCtx.fillText(kdFilter.label + ' → ' + (kdFilter.result === 'excrete' ? 'Urine' : 'Reabsorbed'), W * .04, H * .98);
+      }
+
+      requestAnimationFrame(drawKidney);
+    }
+    drawKidney();
+
+    // ══════════════════════════════════════════
+    // DISEASE MATCH GAME
+    // ══════════════════════════════════════════
+    const diseases = [
+      { id: 'malaria', name: '🦟 Malaria', type: 'disease' },
+      { id: 'typhoid', name: '🦠 Typhoid', type: 'disease' },
+      { id: 'cholera', name: '💧 Cholera', type: 'disease' },
+      { id: 'dengue', name: '🩸 Dengue', type: 'disease' },
+      { id: 'tuberculosis', name: '🫁 Tuberculosis', type: 'disease' },
+      { id: 'jaundice', name: '🟡 Jaundice', type: 'disease' },
+    ];
+    const cures = [
+      { id: 'malaria', text: 'Plasmodium parasite via Anopheles mosquito bite' },
+      { id: 'typhoid', text: 'Salmonella bacteria in contaminated food/water' },
+      { id: 'cholera', text: 'Vibrio cholerae bacteria; treat with ORS' },
+      { id: 'dengue', text: 'Dengue virus via Aedes mosquito bite' },
+      { id: 'tuberculosis', text: 'Mycobacterium tuberculosis; airborne spread' },
+      { id: 'jaundice', text: 'Liver disorder; bile pigments in blood' },
+    ];
+    let selectedDis = null, matchedCount = 0;
+    function buildDisGame() {
+      selectedDis = null; matchedCount = 0;
+      document.getElementById('match-score').textContent = '';
+      const shuffledD = [...diseases].sort(() => Math.random() - .5);
+      const shuffledC = [...cures].sort(() => Math.random() - .5);
+      const L = document.getElementById('dis-left'), R = document.getElementById('dis-right');
+      L.innerHTML = ''; R.innerHTML = '';
+      shuffledD.forEach(d => {
+        const el = document.createElement('div'); el.className = 'dis-card';
+        el.innerHTML = `<h3>${d.name}</h3>`; el.dataset.id = d.id;
+        el.onclick = () => selectDis(el, d.id, 'left'); L.appendChild(el);
+      });
+      shuffledC.forEach(c => {
+        const el = document.createElement('div'); el.className = 'dis-card';
+        el.innerHTML = `<p>${c.text}</p>`; el.dataset.id = c.id;
+        el.onclick = () => selectDis(el, c.id, 'right'); R.appendChild(el);
+      });
+    }
+    function selectDis(el, id, side) {
+      if (el.classList.contains('matched')) return;
+      if (!selectedDis) {
+        document.querySelectorAll('.dis-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected'); selectedDis = { el, id, side };
+      } else {
+        if (selectedDis.side === side) { document.querySelectorAll('.dis-card').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); selectedDis = { el, id, side }; return; }
+        if (selectedDis.id === id) {
+          [el, selectedDis.el].forEach(e => { e.classList.remove('selected'); e.classList.add('matched'); });
+          matchedCount++; addXP(7);
+          if (matchedCount === diseases.length) document.getElementById('match-score').textContent = '🏆 Perfect! All matched! You know your diseases!';
+        } else {
+          [el, selectedDis.el].forEach(e => { e.classList.add('wrong-flash'); setTimeout(() => e.classList.remove('wrong-flash'), 500); });
+        }
+        selectedDis = null; document.querySelectorAll('.dis-card').forEach(c => c.classList.remove('selected'));
+      }
+    }
+    function resetDisGame() { buildDisGame(); }
+    buildDisGame();
+
+    // ── QUIZ ──
+    let selTopic = 'Nutrition in animals herbivore carnivore omnivore';
+    let cQ = { questions: [], index: 0, score: 0 };
+    document.querySelectorAll('.topic-pill').forEach(p => {
+      p.addEventListener('click', () => { document.querySelectorAll('.topic-pill').forEach(q => q.classList.remove('selected')); p.classList.add('selected'); selTopic = p.dataset.topic; });
+    });
+    async function startQuiz() {
+      document.getElementById('quiz-setup').style.display = 'none';
+      const area = document.getElementById('quiz-area');
+      area.style.display = 'block';
+      area.innerHTML = `<div class="ai-loading"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:8px;">Generating questions...</span></div>`;
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: 'You generate 5 MCQs for 7th grade Indian science students. Return ONLY valid JSON: {"questions":[{"q":"...","options":["A","B","C","D"],"answer":0,"explanation":"..."}]}. No markdown.', messages: [{ role: 'user', content: `Generate 5 MCQs about: ${selTopic}` }] }) });
+        const data = await res.json();
+        let text = (data.content?.[0]?.text || '{}').replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(text);
+        cQ = { questions: parsed.questions, index: 0, score: 0 }; renderQ();
+      } catch (e) { area.innerHTML = `<div class="question-card"><p style="color:#ef9a9a;">⚠️ Failed. Try again.</p><button class="next-btn" onclick="resetQuiz()">↩ Back</button></div>`; }
+    }
+    function renderQ() {
+      const area = document.getElementById('quiz-area'); const q = cQ.questions[cQ.index];
+      area.innerHTML = `<div class="question-card"><div class="question-num">Q${cQ.index + 1}/${cQ.questions.length}</div><div class="question-text">${q.q}</div><div class="options">${q.options.map((o, i) => `<button class="option-btn" onclick="selAns(${i})">${o}</button>`).join('')}</div><div id="qfb"></div></div>`;
+    }
+    function selAns(idx) {
+      const q = cQ.questions[cQ.index];
+      document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+      document.querySelectorAll('.option-btn')[idx].classList.add(idx === q.answer ? 'correct' : 'wrong');
+      document.querySelectorAll('.option-btn')[q.answer].classList.add('correct');
+      if (idx === q.answer) { cQ.score++; addXP(12); }
+      document.getElementById('qfb').innerHTML = `<div class="explanation">💡 ${q.explanation}</div><button class="next-btn" onclick="nextQ()">${cQ.index < cQ.questions.length - 1 ? 'Next →' : 'Finish'}</button>`;
+    }
+    function nextQ() { cQ.index++; cQ.index < cQ.questions.length ? renderQ() : showScore(); }
+    function showScore() {
+      const p = cQ.score / cQ.questions.length * 100;
+      document.getElementById('quiz-area').innerHTML = `<div class="score-card"><div class="score-emoji">${p >= 80 ? '🏆' : p >= 60 ? '😊' : '💪'}</div><div class="score-num">${cQ.score}/${cQ.questions.length}</div><div class="score-label">${p >= 80 ? 'Biology Champion!' : p >= 60 ? 'Good work! Keep going!' : 'Keep studying!'}</div><button class="start-quiz-btn" onclick="resetQuiz()">🔄 Try Again</button></div>`;
+      addXP(15);
+    }
+    function resetQuiz() { document.getElementById('quiz-setup').style.display = 'block'; document.getElementById('quiz-area').style.display = 'none'; }
+  </script>
+</body>
+
+</html>

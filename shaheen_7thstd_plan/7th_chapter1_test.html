@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1: Large Numbers Around Us | Shaheen Digital Academy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+    :root {
+      --bg: #0a0a0f;
+      --panel: #12121a;
+      --border: #2a2a4a;
+      --neon-yellow: #ffe600;
+      --neon-green: #39ff14;
+      --neon-pink: #ff2d78;
+      --neon-blue: #00e5ff;
+      --neon-orange: #ff6600;
+      --neon-purple: #bf5fff;
+      --text: #e0e0ff;
+      --dim: #5a5a8a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'VT323', monospace;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-size: 18px;
+    }
+
+    /* Scanlines effect */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.15) 2px,
+          rgba(0, 0, 0, 0.15) 4px);
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Pixel grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header {
+      text-align: center;
+      padding: 28px 20px 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .academy-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--neon-green);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-shadow: 0 0 10px var(--neon-green);
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(14px, 3vw, 28px);
+      color: var(--neon-yellow);
+      text-shadow: 0 0 20px var(--neon-yellow), 0 0 40px rgba(255, 230, 0, 0.4);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 22px;
+      color: var(--neon-pink);
+      text-shadow: 0 0 8px var(--neon-pink);
+    }
+
+    /* HUD */
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hud-box {
+      background: var(--panel);
+      border: 2px solid var(--neon-green);
+      box-shadow: 0 0 8px rgba(57, 255, 20, 0.3), inset 0 0 8px rgba(57, 255, 20, 0.05);
+      padding: 8px 16px;
+      text-align: center;
+      min-width: 90px;
+    }
+
+    .hud-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7px;
+      color: var(--neon-green);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hud-val {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 18px;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 8px var(--neon-yellow);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      border: 2px solid var(--dim);
+      color: var(--dim);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+      background: rgba(0, 229, 255, 0.05);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    }
+
+    .card h2 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--neon-blue);
+      text-shadow: 0 0 8px var(--neon-blue);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* Place Value Machine */
+    .pv-machine {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      justify-content: center;
+      margin: 16px 0;
+    }
+
+    .pv-slot {
+      border: 2px solid var(--border);
+      border-right: none;
+      text-align: center;
+      min-width: 52px;
+      transition: all 0.3s;
+    }
+
+    .pv-slot:last-child {
+      border-right: 2px solid var(--border);
+    }
+
+    .pv-slot.period-start {
+      border-left: 3px solid var(--neon-pink);
+    }
+
+    .pv-place {
+      background: rgba(0, 229, 255, 0.1);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 6px;
+      color: var(--neon-blue);
+      padding: 4px 2px;
+      line-height: 1.4;
+    }
+
+    .pv-digit {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 22px;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 10px var(--neon-yellow);
+      padding: 10px 4px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pv-period {
+      background: rgba(255, 45, 120, 0.1);
+      font-size: 11px;
+      color: var(--neon-pink);
+      padding: 3px 2px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 6px;
+    }
+
+    /* Number display */
+    .number-display {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(16px, 3vw, 28px);
+      color: var(--neon-green);
+      text-shadow: 0 0 14px var(--neon-green);
+      text-align: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--neon-green);
+      letter-spacing: 3px;
+      margin: 12px 0;
+      word-break: break-all;
+    }
+
+    /* Inputs */
+    input[type=text],
+    input[type=number] {
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid var(--dim);
+      color: var(--neon-green);
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      padding: 8px 12px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 8px rgba(57, 255, 20, 0.3);
+    }
+
+    /* Buttons */
+    .btn {
+      background: transparent;
+      border: 2px solid var(--neon-yellow);
+      color: var(--neon-yellow);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-shadow: 0 0 6px var(--neon-yellow);
+      box-shadow: 0 0 6px rgba(255, 230, 0, 0.2);
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: rgba(255, 230, 0, 0.15);
+      box-shadow: 0 0 16px rgba(255, 230, 0, 0.5);
+    }
+
+    .btn-green {
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      text-shadow: 0 0 6px var(--neon-green);
+      box-shadow: 0 0 6px rgba(57, 255, 20, 0.2);
+    }
+
+    .btn-green:hover {
+      background: rgba(57, 255, 20, 0.1);
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.4);
+    }
+
+    .btn-pink {
+      border-color: var(--neon-pink);
+      color: var(--neon-pink);
+      text-shadow: 0 0 6px var(--neon-pink);
+      box-shadow: 0 0 6px rgba(255, 45, 120, 0.2);
+    }
+
+    .btn-pink:hover {
+      background: rgba(255, 45, 120, 0.1);
+      box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    /* MCQ */
+    .mcq-q {
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      color: var(--neon-yellow);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media(max-width:480px) {
+      .opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt {
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-family: 'VT323', monospace;
+      font-size: 20px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+
+    .opt:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+    }
+
+    .opt.correct {
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      background: rgba(57, 255, 20, 0.1);
+    }
+
+    .opt.wrong {
+      border-color: var(--neon-pink);
+      color: var(--neon-pink);
+      background: rgba(255, 45, 120, 0.1);
+    }
+
+    .feedback {
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      padding: 12px;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .feedback.win {
+      color: var(--neon-green);
+      border: 1px solid var(--neon-green);
+      background: rgba(57, 255, 20, 0.08);
+      text-shadow: 0 0 8px var(--neon-green);
+    }
+
+    .feedback.loss {
+      color: var(--neon-pink);
+      border: 1px solid var(--neon-pink);
+      background: rgba(255, 45, 120, 0.08);
+    }
+
+    .progress-bar {
+      background: var(--border);
+      height: 6px;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 6px;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+      transition: width 0.5s;
+    }
+
+    .tip-box {
+      border-left: 4px solid var(--neon-orange);
+      padding: 12px 14px;
+      font-size: 20px;
+      color: #ccc;
+      background: rgba(255, 102, 0, 0.06);
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+
+    .tip-box strong {
+      color: var(--neon-orange);
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .mission-text {
+      flex: 1;
+      color: #aaa;
+    }
+
+    /* Comparison table */
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 18px;
+    }
+
+    .cmp-table th {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--neon-blue);
+      padding: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    .cmp-table td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .cmp-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .cmp-table .highlight {
+      color: var(--neon-yellow);
+      font-family: 'VT323';
+    }
+
+    /* Number builder game */
+    .digit-tiles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .digit-tile {
+      width: 52px;
+      height: 52px;
+      background: var(--panel);
+      border: 2px solid var(--neon-purple);
+      box-shadow: 0 0 8px rgba(191, 95, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 20px;
+      color: var(--neon-purple);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .digit-tile:hover {
+      background: rgba(191, 95, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    .digit-tile.used {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .answer-slots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .answer-slot {
+      width: 52px;
+      height: 52px;
+      border: 2px solid var(--dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 20px;
+      color: var(--neon-yellow);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .answer-slot.filled {
+      border-color: var(--neon-yellow);
+      box-shadow: 0 0 8px rgba(255, 230, 0, 0.3);
+    }
+
+    .answer-slot:hover {
+      border-color: var(--neon-pink);
+    }
+
+    /* Blinking cursor */
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .blink {
+      animation: blink 1s infinite;
+    }
+
+    /* Confetti */
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      animation: cfFall 1.5s ease forwards;
+    }
+
+    @keyframes cfFall {
+      0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .animate-in {
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pixel art decorations */
+    .pixel-deco {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: var(--dim);
+      text-align: center;
+      padding: 6px;
+      letter-spacing: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="academy-tag">▶ SHAHEEN DIGITAL ACADEMY · CLASS 7 CBSE MATHS</div>
+    <h1>LARGE NUMBERS<br>AROUND US</h1>
+    <div class="subtitle">◈ CHAPTER 1 · INSERT COIN TO PLAY ◈</div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-box"><span class="hud-label">SCORE</span><span class="hud-val" id="xp">000</span></div>
+    <div class="hud-box"><span class="hud-label">LEVEL</span><span class="hud-val" id="level">01</span></div>
+    <div class="hud-box"><span class="hud-label">STREAK</span><span class="hud-val" id="streak">0🔥</span></div>
+    <div class="hud-box"><span class="hud-label">STARS</span><span class="hud-val" id="stars">0⭐</span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('learn')">📚 LEARN</button>
+    <button class="tab-btn" onclick="showTab('place')">🔢 PLACE VAL</button>
+    <button class="tab-btn" onclick="showTab('build')">🏗 BUILD NUM</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 QUIZ</button>
+    <button class="tab-btn" onclick="showTab('missions')">🏆 MISSIONS</button>
+  </div>
+
+  <!-- ═══ LEARN ═══ -->
+  <div class="section active" id="tab-learn">
+
+    <div class="card animate-in">
+      <h2>▶ INDIAN VS INTERNATIONAL SYSTEM</h2>
+      <p style="color:#aaa;font-size:19px;line-height:1.5;margin-bottom:14px">
+        India uses a unique numbering system with <span style="color:var(--neon-yellow)">Ones, Tens, Hundreds,
+          Thousands, Ten-Thousands (Ten-Thousands = Ten Thousand), Lakhs, Ten Lakhs, Crores</span>. The International
+        system uses <span style="color:var(--neon-blue)">Thousands, Millions, Billions</span>.
+      </p>
+
+      <table class="cmp-table">
+        <tr>
+          <th>INDIAN NAME</th>
+          <th>NUMBER</th>
+          <th>INTERNATIONAL NAME</th>
+        </tr>
+        <tr>
+          <td>One</td>
+          <td class="highlight">1</td>
+          <td>One</td>
+        </tr>
+        <tr>
+          <td>Ten</td>
+          <td class="highlight">10</td>
+          <td>Ten</td>
+        </tr>
+        <tr>
+          <td>Hundred</td>
+          <td class="highlight">100</td>
+          <td>Hundred</td>
+        </tr>
+        <tr>
+          <td>One Thousand</td>
+          <td class="highlight">1,000</td>
+          <td>One Thousand</td>
+        </tr>
+        <tr>
+          <td>Ten Thousand</td>
+          <td class="highlight">10,000</td>
+          <td>Ten Thousand</td>
+        </tr>
+        <tr>
+          <td>One Lakh</td>
+          <td class="highlight">1,00,000</td>
+          <td>One Hundred Thousand</td>
+        </tr>
+        <tr>
+          <td>Ten Lakh</td>
+          <td class="highlight">10,00,000</td>
+          <td>One Million</td>
+        </tr>
+        <tr>
+          <td>One Crore</td>
+          <td class="highlight">1,00,00,000</td>
+          <td>Ten Million</td>
+        </tr>
+        <tr>
+          <td>Ten Crore</td>
+          <td class="highlight">10,00,00,000</td>
+          <td>One Hundred Million</td>
+        </tr>
+        <tr>
+          <td>One Arab (100 Crore)</td>
+          <td class="highlight">1,00,00,00,000</td>
+          <td>One Billion</td>
+        </tr>
+      </table>
+
+      <div class="tip-box">
+        <strong>💡 KEY TRICK:</strong> Indian commas go at 3, then every 2 digits from the right: 1,23,45,678<br>
+        International commas go every 3 digits from the right: 123,456,789
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h2>▶ ROUNDING LARGE NUMBERS</h2>
+      <p style="color:#aaa;font-size:19px;line-height:1.5;margin-bottom:14px">
+        To round a number, look at the digit <span style="color:var(--neon-yellow)">one place to the right</span> of
+        where you're rounding.
+        If it's ≥ 5, round UP. If it's &lt; 5, round DOWN (keep same).
+      </p>
+
+      <div style="background:rgba(0,0,0,0.4);border:1px solid var(--border);padding:16px;margin:10px 0;">
+        <div style="color:var(--neon-green);font-size:19px;margin-bottom:10px">Try rounding this number:</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+          <input type="number" id="round-num" value="45678" style="width:160px;" oninput="updateRounding()">
+          <span style="color:#aaa">Round to nearest:</span>
+          <select id="round-place"
+            style="background:rgba(0,0,0,0.6);border:2px solid var(--dim);color:var(--neon-green);font-family:'VT323',monospace;font-size:20px;padding:6px 10px;"
+            onchange="updateRounding()">
+            <option value="10">Ten</option>
+            <option value="100">Hundred</option>
+            <option value="1000">Thousand</option>
+            <option value="10000">Ten Thousand</option>
+            <option value="100000" selected>Lakh</option>
+          </select>
+        </div>
+        <div id="round-result"
+          style="font-family:'Press Start 2P',monospace;font-size:13px;color:var(--neon-yellow);text-shadow:0 0 8px var(--neon-yellow);padding:10px;background:rgba(0,0,0,0.5);">
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 REAL LIFE:</strong> India's population ~140 crore = 1.4 billion. Distance from Earth to Moon ≈
+        3,84,000 km. These are "large numbers around us"!
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h2>▶ ROMAN NUMERALS</h2>
+      <p style="color:#aaa;font-size:18px;margin-bottom:10px">Key symbols: I=1, V=5, X=10, L=50, C=100, D=500, M=1000
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input type="number" id="roman-in" value="2024" min="1" max="3999" style="width:120px" oninput="updateRoman()">
+        <span style="color:#aaa;font-size:18px">→</span>
+        <div id="roman-out"
+          style="font-family:'Press Start 2P',monospace;font-size:16px;color:var(--neon-purple);text-shadow:0 0 8px var(--neon-purple);">
+        </div>
+      </div>
+      <div class="tip-box" style="margin-top:12px">
+        <strong>Rule:</strong> Smaller numeral before larger = subtraction (IV=4, IX=9, XL=40, XC=90, CD=400,
+        CM=900).<br>
+        Smaller numeral after larger = addition (VI=6, XI=11).
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ PLACE VALUE ═══ -->
+  <div class="section" id="tab-place">
+    <div class="card animate-in">
+      <h2>▶ PLACE VALUE MACHINE</h2>
+      <p style="color:#aaa;font-size:18px;margin-bottom:12px">Enter any number (up to 9 digits) to see its place value
+        breakdown!</p>
+
+      <input type="number" id="pv-input" value="75643219" max="999999999" oninput="updatePlaceValue()">
+
+      <div class="pv-machine" id="pv-display" style="margin-top:16px;"></div>
+
+      <div id="pv-words"
+        style="margin-top:14px;padding:12px;border:1px solid var(--border);font-size:20px;color:var(--neon-green);line-height:1.6;">
+      </div>
+      <div id="pv-expanded"
+        style="margin-top:10px;padding:10px;border:1px solid var(--border);font-size:18px;color:var(--neon-purple);">
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h2>▶ COMMAS CHALLENGE</h2>
+      <p style="color:#aaa;font-size:18px;margin-bottom:12px">Type a number. We'll show Indian AND International comma
+        styles!</p>
+      <input type="number" id="comma-input" value="12345678" oninput="showCommas()">
+      <div id="comma-indian"
+        style="margin-top:12px;font-size:22px;color:var(--neon-yellow);padding:10px;border:1px solid var(--border);">
+        Indian: —</div>
+      <div id="comma-intl"
+        style="margin-top:8px;font-size:22px;color:var(--neon-blue);padding:10px;border:1px solid var(--border);">
+        International: —</div>
+      <button class="btn btn-green" style="margin-top:10px" onclick="commaChallengeNew()">▶ TEST ME!</button>
+      <div id="comma-challenge" style="display:none;margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- ═══ NUMBER BUILDER ═══ -->
+  <div class="section" id="tab-build">
+    <div class="card animate-in">
+      <h2>▶ NUMBER BUILDER GAME</h2>
+      <p style="color:#aaa;font-size:18px;margin-bottom:6px">Use the digit tiles to build the <span id="build-goal"
+          style="color:var(--neon-yellow);"></span> number possible!</p>
+      <p id="build-instruction" style="color:var(--neon-pink);font-size:18px;margin-bottom:12px;"></p>
+
+      <div style="font-family:'Press Start 2P',monospace;font-size:9px;color:#aaa;margin-bottom:8px">AVAILABLE DIGITS:
+      </div>
+      <div class="digit-tiles" id="digit-tiles"></div>
+
+      <div style="font-family:'Press Start 2P',monospace;font-size:9px;color:#aaa;margin-bottom:8px;margin-top:12px">
+        YOUR NUMBER (click to remove):</div>
+      <div class="answer-slots" id="answer-slots"></div>
+
+      <div id="build-display" class="number-display" style="min-height:60px;font-size:20px;letter-spacing:4px;">—</div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="checkBuild()">▶ CHECK</button>
+        <button class="btn btn-pink" onclick="clearBuild()">✕ CLEAR</button>
+        <button class="btn btn-green" onclick="newBuildChallenge()">↺ NEW</button>
+      </div>
+      <div id="build-feedback" class="feedback" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div class="section" id="tab-quiz">
+    <div class="card animate-in">
+      <h2>▶ QUIZ BATTLE</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--dim)">Q<span
+            id="qn">01</span>/10</span>
+        <span style="font-family:'Press Start 2P',monospace;font-size:10px;color:var(--neon-yellow)" id="qscore">000
+          PTS</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="qprog" style="width:10%;"></div>
+      </div>
+      <div class="mcq-q" id="quiz-q"></div>
+      <div class="opts" id="quiz-opts"></div>
+      <div id="qfb" class="feedback" style="display:none;"></div>
+      <div class="btn-row" style="justify-content:center;margin-top:14px;">
+        <button class="btn btn-green" id="qnext" onclick="nextQ()" style="display:none;">▶ NEXT</button>
+        <button class="btn btn-pink" id="qrestart" onclick="restartQ()" style="display:none;">↺ RETRY</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MISSIONS ═══ -->
+  <div class="section" id="tab-missions">
+    <div class="card animate-in">
+      <h2>▶ MISSION LOG</h2>
+      <div id="missions-list"></div>
+      <div style="margin-top:16px;">
+        <div class="progress-bar">
+          <div class="progress-fill" id="overall-prog" style="width:0%;"></div>
+        </div>
+        <div
+          style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--neon-green);margin-top:8px;text-align:center;"
+          id="overall-label">MISSIONS: 0/7</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti-wrap" id="confetti-wrap"></div>
+
+  <script>
+    // ── STATE ──
+    let S = {
+      xp: 0, level: 1, streak: 0, stars: 0,
+      qIdx: 0, qScore: 0, qAnswered: false,
+      buildDigits: [], buildAnswer: [], buildGoal: '',
+      missions: { learnedSystem: false, usedPV: false, builtNumber: false, usedRoman: false, quiz5: false, quiz8: false, perfect: false }
+    };
+
+    // Place value places must be available before any handlers run
+    const pvPlaces = [
+      { name: 'ONES', period: 'ONES', periodStart: false },
+      { name: 'TENS', period: '', periodStart: false },
+      { name: 'HUND.', period: '', periodStart: false },
+      { name: 'TH.', period: 'THOUSANDS', periodStart: true },
+      { name: 'TEN TH.', period: '', periodStart: false },
+      { name: 'LAKH', period: 'LAKHS', periodStart: true },
+      { name: '10 LAKH', period: '', periodStart: false },
+      { name: 'CRORE', period: 'CRORES', periodStart: true },
+      { name: '10 CR.', period: '', periodStart: false },
+    ];
+
+    function updateHUD() {
+      document.getElementById('xp').textContent = String(S.xp).padStart(3, '0');
+      document.getElementById('level').textContent = String(S.level).padStart(2, '0');
+      document.getElementById('streak').textContent = S.streak + '🔥';
+      document.getElementById('stars').textContent = S.stars + '⭐';
+      if (S.xp >= S.level * 100) { S.level++; confetti(); }
+      updateMissions();
+    }
+    function addXP(n) { S.xp += n; updateHUD(); }
+
+    function showTab(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // ── ROUNDING ──
+    function updateRounding() {
+      let n = parseInt(document.getElementById('round-num').value) || 0;
+      let p = parseInt(document.getElementById('round-place').value) || 10;
+      let rounded = Math.round(n / p) * p;
+      let digit = Math.floor((n % (p * 10)) / p);
+      let direction = digit >= 5 ? 'ROUND UP ▲' : 'ROUND DOWN ▼';
+      document.getElementById('round-result').innerHTML =
+        `${n} → rounded to nearest ${p.toLocaleString('en-IN')} → <span style="color:var(--neon-green)">${rounded.toLocaleString('en-IN')}</span><br>
+     <span style="font-size:10px;color:var(--neon-orange)">Key digit = ${digit} → ${direction}</span>`;
+      S.missions.learnedSystem = true; updateHUD();
+    }
+    updateRounding();
+
+    // ── ROMAN NUMERALS ──
+    function toRoman(num) {
+      const vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+      const syms = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I'];
+      let result = '';
+      for (let i = 0; i < vals.length; i++) {
+        while (num >= vals[i]) { result += syms[i]; num -= vals[i]; }
+      }
+      return result;
+    }
+    function updateRoman() {
+      let n = parseInt(document.getElementById('roman-in').value) || 1;
+      n = Math.min(3999, Math.max(1, n));
+      document.getElementById('roman-out').textContent = toRoman(n);
+      S.missions.usedRoman = true; updateHUD();
+    }
+    updateRoman();
+
+    // ── PLACE VALUE ──
+
+    function updatePlaceValue() {
+      let raw = document.getElementById('pv-input').value.replace(/\D/g, '').slice(0, 9);
+      if (!raw) raw = '0';
+      let digits = raw.split('').map(Number);
+      while (digits.length < 9) digits.unshift(0);
+
+      let html = '';
+      for (let i = 0; i < 9; i++) {
+        let place = pvPlaces[8 - i];
+        html += `<div class="pv-slot${place.periodStart ? ' period-start' : ''}">
+      <div class="pv-place">${place.name}</div>
+      <div class="pv-digit" style="${digits[i] ? '' : 'opacity:0.3'}">${digits[i]}</div>
+      <div class="pv-period">${place.period}</div>
+    </div>`;
+      }
+      document.getElementById('pv-display').innerHTML = html;
+
+      // Words
+      let n = parseInt(raw) || 0;
+      document.getElementById('pv-words').innerHTML =
+        '<span style="color:var(--neon-blue)">Indian: </span>' + toIndianWords(n) +
+        '<br><span style="color:var(--neon-purple)">Indian commas: </span>' + n.toLocaleString('en-IN') +
+        '<br><span style="color:var(--neon-orange)">International: </span>' + n.toLocaleString('en-US');
+
+      // Expanded form
+      let expanded = digits.map((d, i) => {
+        let place = pvPlaces[8 - i];
+        let val = d * Math.pow(10, 8 - i);
+        return d ? `<span style="color:var(--neon-yellow)">${val.toLocaleString('en-IN')}</span>` : '';
+      }).filter(Boolean).join(' + ');
+      document.getElementById('pv-expanded').textContent = 'Expanded: ' + (expanded || '0');
+      S.missions.usedPV = true; updateHUD();
+    }
+
+    function toIndianWords(n) {
+      if (n === 0) return 'Zero';
+      const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+        'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+      function below100(n) {
+        if (n < 20) return ones[n];
+        return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
+      }
+      let parts = [];
+      if (Math.floor(n / 1e7) > 0) { parts.push(below100(Math.floor(n / 1e7)) + ' Crore'); n %= 1e7; }
+      if (Math.floor(n / 1e5) > 0) { parts.push(below100(Math.floor(n / 1e5)) + ' Lakh'); n %= 1e5; }
+      if (Math.floor(n / 1000) > 0) { parts.push(below100(Math.floor(n / 1000)) + ' Thousand'); n %= 1000; }
+      if (Math.floor(n / 100) > 0) { parts.push(ones[Math.floor(n / 100)] + ' Hundred'); n %= 100; }
+      if (n > 0) parts.push(below100(n));
+      return parts.join(' ');
+    }
+    updatePlaceValue();
+
+    // ── COMMAS ──
+    function showCommas() {
+      let n = parseInt(document.getElementById('comma-input').value) || 0;
+      document.getElementById('comma-indian').textContent = 'Indian: ' + n.toLocaleString('en-IN');
+      document.getElementById('comma-intl').textContent = 'International: ' + n.toLocaleString('en-US');
+    }
+    showCommas();
+
+    let commaChallenge = null;
+    function commaChallengeNew() {
+      let nums = [12345678, 100050000, 75643219, 5400000, 98765432];
+      let n = nums[Math.floor(Math.random() * nums.length)];
+      commaChallenge = { n };
+      document.getElementById('comma-challenge').style.display = 'block';
+      document.getElementById('comma-challenge').innerHTML = `
+    <div style="color:var(--neon-yellow);font-size:20px;margin-bottom:10px">
+      Number: <strong style="font-family:'Press Start 2P',monospace">${n}</strong><br>
+      Write it with Indian commas:
+    </div>
+    <input type="text" id="comma-ans" placeholder="e.g. 1,23,45,678" style="width:220px;margin-right:10px">
+    <button class="btn btn-green" onclick="checkComma()">CHECK</button>
+    <div id="comma-ans-fb" style="margin-top:8px;font-size:19px;"></div>`;
+    }
+    function checkComma() {
+      if (!commaChallenge) return;
+      let ans = document.getElementById('comma-ans').value.trim();
+      let correct = commaChallenge.n.toLocaleString('en-IN');
+      let fb = document.getElementById('comma-ans-fb');
+      if (ans === correct) {
+        fb.innerHTML = `<span style="color:var(--neon-green)">✓ CORRECT! Indian format: ${correct}</span>`;
+        addXP(20); S.streak++; updateHUD();
+      } else {
+        fb.innerHTML = `<span style="color:var(--neon-pink)">✗ Correct answer: ${correct}</span>`;
+        S.streak = 0; updateHUD();
+      }
+    }
+
+    // ── NUMBER BUILDER ──
+    let buildTiles = [], buildAnswer = [], buildGoalType = '';
+
+    function newBuildChallenge() {
+      let goalTypes = ['largest', 'smallest'];
+      buildGoalType = goalTypes[Math.floor(Math.random() * 2)];
+      let count = Math.floor(Math.random() * 3) + 5; // 5-7 digits
+      buildTiles = [];
+      for (let i = 0; i < count; i++) {
+        buildTiles.push(Math.floor(Math.random() * 10));
+      }
+      // ensure no leading zero issues
+      if (!buildTiles.some(d => d > 0)) buildTiles[0] = Math.floor(Math.random() * 9) + 1;
+      buildAnswer = [];
+
+      document.getElementById('build-goal').textContent = buildGoalType.toUpperCase();
+      document.getElementById('build-instruction').textContent =
+        `Arrange the digits to form the ${buildGoalType} number!`;
+
+      renderBuildTiles();
+      renderAnswerSlots();
+      document.getElementById('build-display').textContent = '—';
+      document.getElementById('build-feedback').style.display = 'none';
+    }
+
+    function renderBuildTiles() {
+      let d = document.getElementById('digit-tiles');
+      d.innerHTML = buildTiles.map((t, i) =>
+        `<div class="digit-tile${buildAnswer.includes(i) ? ' used' : ''}" onclick="useTile(${i})">${t}</div>`
+      ).join('');
+    }
+
+    function renderAnswerSlots() {
+      let d = document.getElementById('answer-slots');
+      d.innerHTML = buildAnswer.map((idx, pos) =>
+        `<div class="answer-slot filled" onclick="removeTile(${pos})">${buildTiles[idx]}</div>`
+      ).join('');
+      if (buildAnswer.length < buildTiles.length) {
+        d.innerHTML += `<div class="answer-slot blink">_</div>`;
+      }
+      // update display
+      let numStr = buildAnswer.map(i => buildTiles[i]).join('');
+      document.getElementById('build-display').textContent = numStr || '—';
+    }
+
+    function useTile(i) {
+      if (buildAnswer.includes(i)) return;
+      buildAnswer.push(i);
+      renderBuildTiles();
+      renderAnswerSlots();
+    }
+
+    function removeTile(pos) {
+      buildAnswer.splice(pos, 1);
+      renderBuildTiles();
+      renderAnswerSlots();
+    }
+
+    function clearBuild() {
+      buildAnswer = [];
+      renderBuildTiles();
+      renderAnswerSlots();
+      document.getElementById('build-feedback').style.display = 'none';
+    }
+
+    function checkBuild() {
+      if (buildAnswer.length < buildTiles.length) { alert('Place ALL digits!'); return; }
+      let numStr = buildAnswer.map(i => buildTiles[i]).join('');
+      let userNum = parseInt(numStr);
+      let sorted = [...buildTiles].sort((a, b) => a - b);
+      let maxNum = parseInt([...buildTiles].sort((a, b) => b - a).join(''));
+      // For smallest, avoid leading zero
+      let minArr = [...buildTiles].sort((a, b) => a - b);
+      let firstNonZero = minArr.findIndex(d => d > 0);
+      if (firstNonZero > 0) { let tmp = minArr[0]; minArr[0] = minArr[firstNonZero]; minArr[firstNonZero] = tmp; }
+      let minNum = parseInt(minArr.join(''));
+
+      let correct = buildGoalType === 'largest' ? userNum === maxNum : userNum === minNum;
+      let fb = document.getElementById('build-feedback');
+      fb.style.display = 'block';
+      if (correct) {
+        fb.className = 'feedback win';
+        fb.textContent = `✓ CORRECT! ${buildGoalType.toUpperCase()} number = ${userNum.toLocaleString('en-IN')}`;
+        S.missions.builtNumber = true; S.streak++; addXP(30); confetti();
+      } else {
+        fb.className = 'feedback loss';
+        fb.textContent = `✗ Correct ${buildGoalType}= ${(buildGoalType === 'largest' ? maxNum : minNum).toLocaleString('en-IN')}`;
+        S.streak = 0;
+      }
+      updateHUD();
+    }
+    newBuildChallenge();
+
+    // ── QUIZ ──
+    const questions = [
+      { q: "What is the place value of 7 in 47,89,312?", opts: ["7 Lakhs", "70 Lakhs", "7 Crores", "7 Thousands"], ans: 0, exp: "The digit 7 is in the Lakhs place → 7,00,000" },
+      { q: "1 Crore = ? Lakhs", opts: ["10", "100", "1000", "10,000"], ans: 1, exp: "1 Crore = 100 Lakhs = 1,00,00,000" },
+      { q: "Write 75,00,000 in words (Indian system):", opts: ["Seven crore five lakh", "Seventy five lakh", "Seven million five hundred thousand", "Seventy five thousand"], ans: 1, exp: "75,00,000 = Seventy Five Lakh" },
+      { q: "1 Million = ?", opts: ["1 Lakh", "10 Lakh", "1 Crore", "100 Lakh"], ans: 1, exp: "10 Lakh = 10,00,000 = 1 Million (International)" },
+      { q: "Round 4,56,789 to the nearest Lakh:", opts: ["4,00,000", "5,00,000", "4,50,000", "5,50,000"], ans: 1, exp: "Digit after Lakh position is 5 (≥5), so round up → 5,00,000" },
+      { q: "Which is LARGEST?", opts: ["6,78,901", "67,890", "6,07,890", "6,78,091"], ans: 0, exp: "Compare digits left to right. 6,78,901 has more digits in Lakhs place." },
+      { q: "What does XC mean in Roman numerals?", opts: ["110", "90", "40", "50"], ans: 1, exp: "X before C means subtraction: 100-10 = 90" },
+      { q: "Expanded form of 3,05,402 = ?", opts: ["3L+5Th+4H+2", "3L+5Th+4H+2O", "3L+4H+2O", "3L+5H+4+2"], ans: 1, exp: "3,00,000 + 5,000 + 400 + 2" },
+      { q: "Predecessor of 10,00,000 is:", opts: ["9,99,999", "9,99,000", "10,00,001", "9,00,000"], ans: 0, exp: "Predecessor = number before = 10,00,000 - 1 = 9,99,999" },
+      { q: "How many 6-digit numbers are there?", opts: ["9,00,000", "9,99,999", "8,99,999", "10,00,000"], ans: 0, exp: "From 1,00,000 to 9,99,999 → 9,99,999 - 1,00,000 + 1 = 9,00,000 numbers" },
+    ];
+
+    let qIdx = 0, qScore = 0;
+    function loadQ(i) {
+      let q = questions[i];
+      document.getElementById('quiz-q').textContent = 'Q' + (i + 1) + '. ' + q.q;
+      document.getElementById('qn').textContent = String(i + 1).padStart(2, '0');
+      document.getElementById('qprog').style.width = ((i + 1) / questions.length * 100) + '%';
+      let d = document.getElementById('quiz-opts'); d.innerHTML = '';
+      q.opts.forEach((o, j) => { d.innerHTML += `<div class="opt" onclick="selOpt(${j})">[${String.fromCharCode(65 + j)}] ${o}</div>`; });
+      document.getElementById('qfb').style.display = 'none';
+      document.getElementById('qnext').style.display = 'none';
+      document.getElementById('qrestart').style.display = 'none';
+      S.qAnswered = false;
+    }
+    function selOpt(j) {
+      if (S.qAnswered) return; S.qAnswered = true;
+      let q = questions[qIdx];
+      document.querySelectorAll('.opt')[q.ans].classList.add('correct');
+      let fb = document.getElementById('qfb'); fb.style.display = 'block';
+      if (j === q.ans) {
+        document.querySelectorAll('.opt')[j].classList.add('correct');
+        fb.className = 'feedback win'; fb.textContent = '✓ CORRECT! ' + q.exp;
+        qScore += 20; S.streak++; addXP(20);
+      } else {
+        document.querySelectorAll('.opt')[j].classList.add('wrong');
+        fb.className = 'feedback loss'; fb.textContent = '✗ ' + q.exp;
+        S.streak = 0;
+      }
+      document.getElementById('qscore').textContent = String(qScore).padStart(3, '0') + ' PTS';
+      updateHUD();
+      if (qIdx < questions.length - 1) document.getElementById('qnext').style.display = 'inline-block';
+      else finalQ();
+    }
+    function nextQ() { qIdx++; loadQ(qIdx); }
+    function finalQ() {
+      let pct = Math.round(qScore / (questions.length * 20) * 100);
+      if (pct >= 100) { confetti(); S.missions.perfect = true; S.stars++; }
+      if (qScore >= 100) S.missions.quiz5 = true;
+      if (qScore >= 160) S.missions.quiz8 = true;
+      let fb = document.getElementById('qfb');
+      fb.className = 'feedback win';
+      fb.textContent = `GAME OVER! ${qScore}/${questions.length * 20} (${pct}%) ${pct >= 80 ? '⭐ HIGH SCORE!' : pct >= 50 ? 'GOOD GAME!' : 'GAME OVER. TRY AGAIN!'}`;
+      document.getElementById('qrestart').style.display = 'inline-block';
+      updateHUD();
+    }
+    function restartQ() { qIdx = 0; qScore = 0; document.getElementById('qscore').textContent = '000 PTS'; loadQ(0); }
+    loadQ(0);
+
+    // ── MISSIONS ──
+    const mDefs = [
+      { key: 'learnedSystem', icon: '📚', text: 'Try the rounding tool in Learn' },
+      { key: 'usedRoman', icon: '🔢', text: 'Use the Roman Numeral converter' },
+      { key: 'usedPV', icon: '🔎', text: 'Explore Place Value Machine' },
+      { key: 'builtNumber', icon: '🏗', text: 'Build a correct Largest/Smallest number' },
+      { key: 'quiz5', icon: '🎯', text: 'Score 100+ in Quiz' },
+      { key: 'quiz8', icon: '🌟', text: 'Score 160+ in Quiz' },
+      { key: 'perfect', icon: '💎', text: 'Get perfect quiz score' },
+    ];
+    function updateMissions() {
+      let done = Object.values(S.missions).filter(Boolean).length, total = mDefs.length;
+      document.getElementById('overall-prog').style.width = (done / total * 100) + '%';
+      document.getElementById('overall-label').textContent = `MISSIONS: ${done}/${total}`;
+      document.getElementById('missions-list').innerHTML = mDefs.map(m =>
+        `<div class="mission-item">
+      <span style="font-size:22px">${m.icon}</span>
+      <span class="mission-text">${m.text}</span>
+      <span style="font-family:'Press Start 2P',monospace;font-size:14px;color:${S.missions[m.key] ? 'var(--neon-green)' : 'var(--dim)'}">${S.missions[m.key] ? '[✓]' : '[ ]'}</span>
+    </div>`
+      ).join('');
+    }
+    updateMissions();
+
+    // ── CONFETTI ──
+    function confetti() {
+      let w = document.getElementById('confetti-wrap'); w.innerHTML = '';
+      const c = ['#ffe600', '#39ff14', '#ff2d78', '#00e5ff', '#bf5fff'];
+      for (let i = 0; i < 60; i++) {
+        let p = document.createElement('div'); p.className = 'confetti-piece';
+        p.style.cssText = `left:${Math.random() * 100}%;background:${c[i % c.length]};animation-delay:${Math.random() * 0.6}s;animation-duration:${1 + Math.random()}s;border-radius:${Math.random() > 0.5 ? '50%' : '2px'}`;
+        w.appendChild(p);
+      }
+      setTimeout(() => w.innerHTML = '', 3000);
+    }
+  </script>
+</body>
+
+</html>

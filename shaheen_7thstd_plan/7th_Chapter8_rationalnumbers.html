@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 8: Rational Numbers | Shaheen Digital Academy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+      --bg: #050510;
+      --card: #0c0c1e;
+      --border: rgba(100, 100, 255, 0.15);
+      --violet: #7c3aed;
+      --indigo: #4f46e5;
+      --sky: #0ea5e9;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --red: #ef4444;
+      --yellow: #eab308;
+      --pink: #ec4899;
+      --text: #e2e8f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Space/cosmos feel */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(124, 58, 237, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header {
+      text-align: center;
+      padding: 22px 20px 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(22px, 4.5vw, 46px);
+      background: linear-gradient(135deg, var(--violet), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: #4a5568;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hud-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 16px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      color: #4a5568;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hud-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 22px;
+      color: var(--cyan);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #4a5568;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: rgba(124, 58, 237, 0.2);
+      border-color: var(--violet);
+      color: var(--text);
+    }
+
+    .section {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-family: 'Space Mono', monospace;
+      font-size: 15px;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* Number line */
+    .nl-container {
+      position: relative;
+      height: 80px;
+      margin: 20px 0;
+    }
+
+    canvas#nl-canvas {
+      width: 100%;
+      height: 80px;
+    }
+
+    input[type=number],
+    input[type=text] {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 15px;
+      padding: 7px 10px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--violet);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--violet), var(--indigo));
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan), var(--sky));
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+
+    /* Fraction card */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      line-height: 1.1;
+      margin: 0 4px;
+    }
+
+    .frac .num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 6px;
+      font-size: 1em;
+    }
+
+    .frac .den {
+      padding: 0 6px;
+      font-size: 1em;
+    }
+
+    /* Number types */
+    .number-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .num-tile {
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .num-tile:hover {
+      transform: scale(1.04);
+    }
+
+    .nt1 {
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(124, 58, 237, 0.4);
+    }
+
+    .nt2 {
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .nt3 {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .nt4 {
+      background: rgba(236, 72, 153, 0.15);
+      border: 1px solid rgba(236, 72, 153, 0.3);
+    }
+
+    .nt-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .nt-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .nt-desc {
+      font-size: 11px;
+      color: #4a5568;
+      line-height: 1.4;
+    }
+
+    /* Operations display */
+    .op-display {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      color: var(--cyan);
+      margin: 12px 0;
+      min-height: 50px;
+      line-height: 1.8;
+    }
+
+    .mcq-q {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--yellow);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media(max-width:500px) {
+      .opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .opt:hover {
+      background: rgba(124, 58, 237, 0.15);
+      border-color: var(--violet);
+    }
+
+    .opt.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .opt.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .feedback {
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .feedback.win {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+    }
+
+    .feedback.loss {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red);
+    }
+
+    .progress-bar {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 30px;
+      height: 5px;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 5px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transition: width 0.5s;
+    }
+
+    .tip-box {
+      background: rgba(124, 58, 237, 0.08);
+      border-left: 3px solid var(--violet);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    .tip-box strong {
+      color: var(--violet);
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .mission-text {
+      flex: 1;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .animate-in {
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: cf 1.5s ease forwards;
+    }
+
+    @keyframes cf {
+      0% {
+        transform: translateY(-40px)rotate(0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh)rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Comparator game */
+    .cmp-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .cmp-frac {
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .cmp-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sym-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 22px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sym-btn:hover {
+      background: rgba(124, 58, 237, 0.3);
+      border-color: var(--violet);
+    }
+
+    .sym-btn.selected {
+      background: rgba(124, 58, 237, 0.4);
+      border-color: var(--violet);
+    }
+
+    /* Operations game */
+    .ops-q-display {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      color: var(--cyan);
+      margin: 16px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="tag">🦅 Shaheen Digital Academy · Class 7 CBSE Maths</div>
+    <h1>RATIONAL<br>NUMBERS</h1>
+    <div class="subtitle">Chapter 8 · Fractions, Negatives & The Number Line</div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-box">
+      <div class="hud-label">XP</div>
+      <div class="hud-val" id="xp">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Level</div>
+      <div class="hud-val" id="level">1</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Streak🔥</div>
+      <div class="hud-val" id="streak">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Stars⭐</div>
+      <div class="hud-val" id="stars">0</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('learn')">🔭 Learn</button>
+    <button class="tab-btn" onclick="showTab('numberline')">📏 Number Line</button>
+    <button class="tab-btn" onclick="showTab('compare')">⚖️ Compare</button>
+    <button class="tab-btn" onclick="showTab('ops')">➕ Operations</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+    <button class="tab-btn" onclick="showTab('missions')">🏆 Missions</button>
+  </div>
+
+  <!-- LEARN -->
+  <div class="section active" id="tab-learn">
+    <div class="card animate-in">
+      <h2>// WHAT IS A RATIONAL NUMBER?</h2>
+      <p style="color:#94a3b8;line-height:1.7;margin-bottom:14px">A <strong style="color:var(--cyan)">rational
+          number</strong> is any number that can be written as <span style="color:var(--violet)">p/q</span>, where p and
+        q are integers and <strong style="color:var(--pink)">q ≠ 0</strong>.</p>
+
+      <div style="background:rgba(0,0,0,0.4);border-radius:12px;padding:16px;margin-bottom:14px">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;color:#64748b;margin-bottom:8px">// Examples of
+          rational numbers:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <span
+            style="background:rgba(124,58,237,0.2);padding:6px 14px;border-radius:20px;font-family:'Space Mono',monospace">3/4</span>
+          <span
+            style="background:rgba(6,182,212,0.2);padding:6px 14px;border-radius:20px;font-family:'Space Mono',monospace">-2/5</span>
+          <span
+            style="background:rgba(16,185,129,0.2);padding:6px 14px;border-radius:20px;font-family:'Space Mono',monospace">7
+            = 7/1</span>
+          <span
+            style="background:rgba(236,72,153,0.2);padding:6px 14px;border-radius:20px;font-family:'Space Mono',monospace">0
+            = 0/1</span>
+          <span
+            style="background:rgba(234,179,8,0.2);padding:6px 14px;border-radius:20px;font-family:'Space Mono',monospace">-3
+            = -3/1</span>
+          <span
+            style="background:rgba(239,68,68,0.2);padding:6px 14px;border-radius:20px;font-family:'Space Mono',monospace">1.5
+            = 3/2</span>
+        </div>
+      </div>
+
+      <div class="number-map">
+        <div class="num-tile nt1" onclick="showNumType('natural')">
+          <div class="nt-icon">1️⃣</div>
+          <div class="nt-name">NATURAL</div>
+          <div class="nt-desc">1,2,3,4... counting numbers</div>
+        </div>
+        <div class="num-tile nt2" onclick="showNumType('whole')">
+          <div class="nt-icon">0️⃣</div>
+          <div class="nt-name">WHOLE</div>
+          <div class="nt-desc">0,1,2,3... naturals + zero</div>
+        </div>
+        <div class="num-tile nt3" onclick="showNumType('integer')">
+          <div class="nt-icon">-️3</div>
+          <div class="nt-name">INTEGER</div>
+          <div class="nt-desc">...,-2,-1,0,1,2,... includes negatives</div>
+        </div>
+        <div class="num-tile nt4" onclick="showNumType('rational')">
+          <div class="nt-icon">½</div>
+          <div class="nt-name">RATIONAL</div>
+          <div class="nt-desc">p/q form, q≠0, widest set!</div>
+        </div>
+      </div>
+      <div id="num-type-detail" style="display:none;margin-top:12px"></div>
+    </div>
+
+    <div class="card animate-in">
+      <h2>// PROPERTIES</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+        <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border:1px solid rgba(124,58,237,0.2)">
+          <div style="color:var(--violet);font-family:'Space Mono',monospace;font-size:12px;margin-bottom:6px">
+            COMMUTATIVE</div>
+          <div style="font-size:13px;color:#94a3b8">a+b = b+a<br>a×b = b×a<br><span style="color:#4a5568">(not for
+              subtraction/division)</span></div>
+        </div>
+        <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border:1px solid rgba(6,182,212,0.2)">
+          <div style="color:var(--cyan);font-family:'Space Mono',monospace;font-size:12px;margin-bottom:6px">ASSOCIATIVE
+          </div>
+          <div style="font-size:13px;color:#94a3b8">(a+b)+c = a+(b+c)<br>(a×b)×c = a×(b×c)</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border:1px solid rgba(16,185,129,0.2)">
+          <div style="color:var(--green);font-family:'Space Mono',monospace;font-size:12px;margin-bottom:6px">
+            DISTRIBUTIVE</div>
+          <div style="font-size:13px;color:#94a3b8">a×(b+c) = a×b + a×c</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 Key NCERT Rule:</strong> Every integer is a rational number (write n as n/1), but not every rational is
+      an integer. The set of rationals is BIGGER than integers!
+    </div>
+  </div>
+
+  <!-- NUMBER LINE -->
+  <div class="section" id="tab-numberline">
+    <div class="card animate-in">
+      <h2>// NUMBER LINE EXPLORER</h2>
+      <p style="color:#94a3b8;font-size:13px;margin-bottom:12px">See where rational numbers live on the number line.
+        Enter a fraction (like -3/4 or 5/2) to plot it!</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+        <input type="number" id="nl-num" value="-1" placeholder="numerator" style="width:90px">
+        <span style="font-size:20px;color:#4a5568">/</span>
+        <input type="number" id="nl-den" value="2" placeholder="denominator (≠0)" style="width:90px">
+        <button class="btn btn-sm" onclick="plotNumber()">📍 Plot!</button>
+        <button class="btn btn-sm btn-cyan" onclick="clearNL()">🗑 Clear</button>
+      </div>
+
+      <canvas id="nl-canvas" width="760" height="100"
+        style="width:100%;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,0.4)"></canvas>
+      <div id="nl-points" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+
+      <div style="margin-top:16px">
+        <div style="font-size:13px;color:#4a5568;margin-bottom:8px">🎮 Quick plot challenges:</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="quickPlot(1,2)">½</button>
+          <button class="btn btn-sm" onclick="quickPlot(-3,4)">-¾</button>
+          <button class="btn btn-sm" onclick="quickPlot(7,3)">7/3</button>
+          <button class="btn btn-sm" onclick="quickPlot(-5,2)">-5/2</button>
+          <button class="btn btn-sm" onclick="quickPlot(0,1)">0</button>
+          <button class="btn btn-sm" onclick="quickPlot(4,1)">4</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE -->
+  <div class="section" id="tab-compare">
+    <div class="card animate-in">
+      <h2>// COMPARE RATIONAL NUMBERS</h2>
+      <p style="color:#94a3b8;font-size:13px;margin-bottom:12px">Which fraction is bigger? Use cross-multiplication to
+        find out!</p>
+
+      <div class="cmp-box">
+        <div class="cmp-frac" id="cmp-A">3/4</div>
+        <div class="cmp-btn-group">
+          <button class="sym-btn" id="sym-lt" onclick="selectSym('<')"> &lt; </button>
+          <button class="sym-btn" id="sym-eq" onclick="selectSym('=')"> = </button>
+          <button class="sym-btn" id="sym-gt" onclick="selectSym('>')"> &gt; </button>
+        </div>
+        <div class="cmp-frac" id="cmp-B">5/6</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-sm" onclick="checkCompare()">✓ Check</button>
+        <button class="btn btn-sm btn-cyan" onclick="newCompare()">🔀 New</button>
+        <button class="btn btn-sm btn-green" onclick="showCmpHint()">💡 Hint</button>
+      </div>
+      <div id="cmp-feedback" class="feedback" style="display:none;margin-top:12px"></div>
+      <div id="cmp-hint" class="tip-box" style="display:none;margin-top:8px"></div>
+
+      <div class="tip-box" style="margin-top:16px">
+        <strong>💡 Method:</strong> To compare p/q and r/s: cross-multiply!<br>
+        If p×s > q×r, then p/q > r/s<br>
+        If p×s < q×r, then p/q < r/s </div>
+      </div>
+    </div>
+
+    <!-- OPERATIONS -->
+    <div class="section" id="tab-ops">
+      <div class="card animate-in">
+        <h2>// ARITHMETIC OPERATIONS</h2>
+        <p style="color:#94a3b8;font-size:13px;margin-bottom:12px">Practice adding, subtracting, multiplying, and
+          dividing rational numbers!</p>
+
+        <div id="ops-problem" class="ops-q-display">Click "New Problem" to start!</div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0">
+          <span style="font-size:14px;color:#4a5568">Your answer: </span>
+          <input type="number" id="ops-num" placeholder="num" style="width:80px">
+          <span style="font-size:18px;color:#4a5568">/</span>
+          <input type="number" id="ops-den" placeholder="den" style="width:80px">
+          <button class="btn btn-sm" onclick="checkOps()">✓ Check</button>
+          <button class="btn btn-sm btn-cyan" onclick="newOps()">🔀 New</button>
+        </div>
+        <div id="ops-feedback" class="feedback" style="display:none;"></div>
+
+        <div class="op-display" id="ops-step-display">
+          <span style="color:#4a5568">// Steps will appear here after checking</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="tab-quiz">
+      <div class="card animate-in">
+        <h2>// RATIONAL NUMBERS QUIZ</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font-size:12px;color:#4a5568;font-family:'Space Mono',monospace">Q<span
+              id="qn">01</span>/08</span>
+          <span style="font-family:'Space Mono',monospace;color:var(--cyan);font-size:13px" id="qscore">SCORE:
+            000</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="qprog" style="width:12.5%"></div>
+        </div>
+        <div class="mcq-q" id="quiz-q"></div>
+        <div class="opts" id="quiz-opts"></div>
+        <div id="qfb" class="feedback" style="display:none;"></div>
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn btn-sm" id="qnext" onclick="nextQ()" style="display:none">NEXT →</button>
+          <button class="btn btn-sm btn-cyan" id="qrestart" onclick="restartQ()" style="display:none">↺ RETRY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSIONS -->
+    <div class="section" id="tab-missions">
+      <div class="card animate-in">
+        <h2>// MISSION LOG</h2>
+        <div id="missions-list"></div>
+        <div style="margin-top:16px">
+          <div class="progress-bar">
+            <div class="progress-fill" id="overall-prog" style="width:0%"></div>
+          </div>
+          <div
+            style="font-family:'Space Mono',monospace;font-size:12px;color:var(--cyan);margin-top:6px;text-align:center"
+            id="overall-label">MISSIONS: 0/7</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="confetti-wrap" id="confetti-wrap"></div>
+
+    <script>
+      let S = {
+        xp: 0, level: 1, streak: 0, stars: 0, qScore: 0, qIdx: 0, qAns: false,
+        missions: { learnType: false, plotted: false, compared: false, opsOk: false, quiz5: false, perfect: false, allMissions: false }
+      };
+      function updateHUD() {
+        ['xp', 'level', 'streak', 'stars'].forEach(k => document.getElementById(k).textContent = S[k]);
+        if (S.xp >= S.level * 100) { S.level++; confetti(); }
+        updateMissions();
+      }
+      function addXP(n) { S.xp += n; updateHUD(); }
+      function showTab(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + id).classList.add('active');
+        event.target.classList.add('active');
+      }
+
+      // NUM TYPES
+      const numTypes = {
+        natural: { title: 'Natural Numbers', body: '1, 2, 3, 4, 5, ... — These are the counting numbers. Every natural number is also a whole number, integer, and rational number!' },
+        whole: { title: 'Whole Numbers', body: '0, 1, 2, 3, 4, ... — Natural numbers plus zero. Written as n/1, all are rational numbers.' },
+        integer: { title: 'Integers', body: '... -3, -2, -1, 0, 1, 2, 3 ... — All positive and negative whole numbers including zero. Every integer = n/1 is rational.' },
+        rational: { title: 'Rational Numbers', body: 'p/q where p,q are integers and q≠0. Examples: 1/2, -3/4, 0.75 (=3/4), -2 (=-2/1). This is the LARGEST set — includes all integers!' }
+      };
+      function showNumType(type) {
+        let d = document.getElementById('num-type-detail');
+        d.style.display = 'block';
+        d.innerHTML = `<div style="background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);border-radius:10px;padding:14px">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;color:var(--violet);margin-bottom:6px">${numTypes[type].title}</div>
+    <div style="font-size:13px;color:#94a3b8;line-height:1.6">${numTypes[type].body}</div></div>`;
+        S.missions.learnType = true; addXP(10); updateHUD();
+      }
+
+      // NUMBER LINE
+      let nlPoints = [];
+      function drawNL() {
+        let cv = document.getElementById('nl-canvas');
+        let ctx = cv.getContext('2d');
+        let W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        // axis
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(30, H / 2); ctx.lineTo(W - 30, H / 2); ctx.stroke();
+        // arrows
+        ctx.fillStyle = 'rgba(255,255,255,0.3)';
+        ctx.beginPath(); ctx.moveTo(W - 30, H / 2); ctx.lineTo(W - 40, H / 2 - 5); ctx.lineTo(W - 40, H / 2 + 5); ctx.fill();
+        // ticks from -5 to 5
+        let center = W / 2, scale = (W - 80) / 12;
+        for (let i = -5; i <= 5; i++) {
+          let x = center + i * scale;
+          ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, H / 2 - 8); ctx.lineTo(x, H / 2 + 8); ctx.stroke();
+          ctx.font = '11px Space Mono'; ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.textAlign = 'center';
+          ctx.fillText(i, x, H / 2 + 20);
+        }
+        // plot points
+        const colors = ['#7c3aed', '#06b6d4', '#10b981', '#ec4899', '#eab308', '#ef4444'];
+        nlPoints.forEach((p, i) => {
+          let x = center + (p.val) * scale;
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.beginPath(); ctx.arc(x, H / 2, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.font = 'bold 11px Space Mono'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+          ctx.fillText(p.label, x, H / 2 - 16);
+        });
+      }
+
+      function plotNumber() {
+        let n = parseInt(document.getElementById('nl-num').value);
+        let d = parseInt(document.getElementById('nl-den').value) || 1;
+        if (d === 0) { alert("Denominator can't be 0!"); return; }
+        let g = gcd(Math.abs(n), Math.abs(d));
+        let sn = n / g, sd = d / g;
+        if (sd < 0) { sn = -sn; sd = -sd; }
+        let label = sd === 1 ? `${sn}` : n === 0 ? '0' : `${sn}/${sd}`;
+        nlPoints.push({ val: n / d, label });
+        if (nlPoints.length > 6) nlPoints.shift();
+        drawNL();
+        let pts = document.getElementById('nl-points');
+        pts.innerHTML = nlPoints.map((p, i) => `<span style="background:rgba(124,58,237,0.2);padding:4px 10px;border-radius:20px;font-family:'Space Mono',monospace;font-size:12px">${p.label} = ${p.val.toFixed(3)}</span>`).join('');
+        S.missions.plotted = true; addXP(15); updateHUD();
+      }
+      function quickPlot(n, d) {
+        document.getElementById('nl-num').value = n;
+        document.getElementById('nl-den').value = d;
+        plotNumber();
+      }
+      function clearNL() { nlPoints = []; drawNL(); document.getElementById('nl-points').innerHTML = ''; }
+      function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+      drawNL();
+
+      // COMPARE
+      let cmpProblem = null, selSym = null;
+      function newCompare() {
+        let denoms = [2, 3, 4, 5, 6, 8, 10, 12];
+        let d1 = denoms[Math.floor(Math.random() * denoms.length)];
+        let d2 = denoms[Math.floor(Math.random() * denoms.length)];
+        let n1 = Math.floor(Math.random() * 11) - 5;
+        let n2 = Math.floor(Math.random() * 11) - 5;
+        cmpProblem = { n1, d1, n2, d2 };
+        document.getElementById('cmp-A').textContent = `${n1}/${d1}`;
+        document.getElementById('cmp-B').textContent = `${n2}/${d2}`;
+        document.getElementById('cmp-feedback').style.display = 'none';
+        document.getElementById('cmp-hint').style.display = 'none';
+        selSym = null;
+        document.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('selected'));
+      }
+      function selectSym(s) {
+        selSym = s;
+        document.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('selected'));
+        let map = { '<': 'lt', '>': 'gt', '=': 'eq' };
+        document.getElementById('sym-' + map[s]).classList.add('selected');
+      }
+      function checkCompare() {
+        if (!selSym) { alert('Select <, =, or >!'); return; }
+        let { n1, d1, n2, d2 } = cmpProblem;
+        let lhs = n1 * d2, rhs = n2 * d1;
+        let correct = lhs < rhs ? '<' : lhs > rhs ? '>' : '=';
+        let fb = document.getElementById('cmp-feedback');
+        fb.style.display = 'block';
+        if (selSym === correct) {
+          fb.className = 'feedback win'; fb.textContent = `✅ Correct! ${n1}/${d1} ${correct} ${n2}/${d2}`;
+          S.missions.compared = true; S.streak++; addXP(20); confetti(); updateHUD();
+        } else {
+          fb.className = 'feedback loss'; fb.textContent = `❌ Answer is ${n1}/${d1} ${correct} ${n2}/${d2}`;
+          S.streak = 0; updateHUD();
+        }
+      }
+      function showCmpHint() {
+        let { n1, d1, n2, d2 } = cmpProblem;
+        let h = document.getElementById('cmp-hint');
+        h.style.display = 'block';
+        h.innerHTML = `<strong>💡 Cross-multiply:</strong> ${n1}×${d2} = ${n1 * d2} and ${n2}×${d1} = ${n2 * d1}<br>Since ${n1 * d2} ${n1 * d2 < n2 * d1 ? '<' : n1 * d2 > n2 * d1 ? '>' : '='} ${n2 * d1}, we get ${n1}/${d1} ${n1 * d2 < n2 * d1 ? '<' : n1 * d2 > n2 * d1 ? '>' : '='} ${n2}/${d2}`;
+      }
+      newCompare();
+
+      // OPERATIONS
+      let opsProblem = null;
+      const opSymbols = ['+', '-', '×', '÷'];
+      function newOps() {
+        let d1 = Math.floor(Math.random() * 5) + 2, d2 = Math.floor(Math.random() * 5) + 2;
+        let n1 = Math.floor(Math.random() * 8) - 4, n2 = Math.floor(Math.random() * 8) - 4;
+        if (n2 === 0) n2 = 1;
+        let op = opSymbols[Math.floor(Math.random() * 4)];
+        let ans;
+        if (op === '+') { ans = { n: n1 * d2 + n2 * d1, d: d1 * d2 }; }
+        else if (op === '-') { ans = { n: n1 * d2 - n2 * d1, d: d1 * d2 }; }
+        else if (op === '×') { ans = { n: n1 * n2, d: d1 * d2 }; }
+        else { ans = { n: n1 * d2, d: d1 * n2 }; }
+        let g = gcd(Math.abs(ans.n), Math.abs(ans.d));
+        if (g === 0) g = 1;
+        let sn = ans.n / g, sd = ans.d / g;
+        if (sd < 0) { sn = -sn; sd = -sd; }
+        opsProblem = { n1, d1, n2, d2, op, ans: { n: sn, d: sd } };
+        document.getElementById('ops-problem').textContent = `(${n1}/${d1}) ${op} (${n2}/${d2}) = ?`;
+        document.getElementById('ops-num').value = '';
+        document.getElementById('ops-den').value = '';
+        document.getElementById('ops-feedback').style.display = 'none';
+        document.getElementById('ops-step-display').innerHTML = '<span style="color:#4a5568">// Steps will appear here after checking</span>';
+      }
+      function checkOps() {
+        if (!opsProblem) return;
+        let un = parseInt(document.getElementById('ops-num').value) || 0;
+        let ud = parseInt(document.getElementById('ops-den').value) || 1;
+        let g = gcd(Math.abs(un), Math.abs(ud));
+        if (g === 0) g = 1;
+        let sn = un / g, sd = ud / g;
+        if (sd < 0) { sn = -sn; sd = -sd; }
+        let { n1, d1, n2, d2, op, ans } = opsProblem;
+        let fb = document.getElementById('ops-feedback'); fb.style.display = 'block';
+        let correct = (sn === ans.n && sd === ans.d) || (un / ud === ans.n / ans.d);
+        let stepsHTML = '';
+        if (op === '+') { stepsHTML = `LCD = ${d1 * d2}<br>= (${n1}×${d2} + ${n2}×${d1}) / ${d1 * d2}<br>= (${n1 * d2} + ${n2 * d1}) / ${d1 * d2}<br>= ${n1 * d2 + n2 * d1}/${d1 * d2} = <strong style="color:var(--cyan)">${ans.n}/${ans.d}</strong>`; }
+        else if (op === '-') { stepsHTML = `LCD = ${d1 * d2}<br>= (${n1}×${d2} - ${n2}×${d1}) / ${d1 * d2}<br>= (${n1 * d2} - ${n2 * d1}) / ${d1 * d2}<br>= ${n1 * d2 - n2 * d1}/${d1 * d2} = <strong style="color:var(--cyan)">${ans.n}/${ans.d}</strong>`; }
+        else if (op === '×') { stepsHTML = `Multiply numerators: ${n1}×${n2} = ${n1 * n2}<br>Multiply denominators: ${d1}×${d2} = ${d1 * d2}<br>= ${n1 * n2}/${d1 * d2} = <strong style="color:var(--cyan)">${ans.n}/${ans.d}</strong>`; }
+        else { stepsHTML = `Flip the second fraction: ${n2}/${d2} → ${d2}/${n2}<br>= (${n1}/${d1}) × (${d2}/${n2})<br>= ${n1 * d2}/${d1 * n2} = <strong style="color:var(--cyan)">${ans.n}/${ans.d}</strong>`; }
+        document.getElementById('ops-step-display').innerHTML = stepsHTML;
+        if (correct) {
+          fb.className = 'feedback win'; fb.textContent = `✅ Correct! Answer = ${ans.n}/${ans.d}`;
+          S.missions.opsOk = true; S.streak++; addXP(25); confetti(); updateHUD();
+        } else {
+          fb.className = 'feedback loss'; fb.textContent = `❌ Answer = ${ans.n}/${ans.d} (See steps below)`;
+          S.streak = 0; updateHUD();
+        }
+      }
+      newOps();
+
+      // QUIZ
+      const questions = [
+        { q: "Which of these is NOT a rational number?", opts: ["3/4", "-5/7", "0/0", "2/1"], ans: 2, exp: "0/0 → denominator is 0 after simplification? Actually 0/0 is undefined (denominator can't be 0). Not rational!" },
+        { q: "Simplify: -12/18", opts: ["-2/3", "2/3", "-3/2", "1/2"], ans: 0, exp: "HCF(12,18)=6. -12÷6 = -2, 18÷6 = 3. Answer: -2/3" },
+        { q: "Which is greater: -1/3 or -1/4?", opts: ["-1/3", "-1/4", "Both equal", "Can't compare"], ans: 1, exp: "Cross multiply: (-1×4) = -4 and (-1×3) = -3. Since -3 > -4, we get -1/4 > -1/3" },
+        { q: "Add: 1/4 + 3/8", opts: ["4/12", "5/8", "7/8", "1/2"], ans: 1, exp: "LCD=8. 2/8 + 3/8 = 5/8" },
+        { q: "Multiply: (-3/5) × (10/9)", opts: ["2/3", "-2/3", "30/45", "-1/3"], ans: 1, exp: "(-3×10)/(5×9) = -30/45 = -2/3" },
+        { q: "What is the additive inverse of -7/11?", opts: ["7/11", "-7/11", "11/7", "-11/7"], ans: 0, exp: "Additive inverse of p/q is -p/q. So inverse of -7/11 is 7/11" },
+        { q: "Divide: (3/4) ÷ (9/8)", opts: ["27/32", "2/3", "3/2", "1/3"], ans: 1, exp: "3/4 × 8/9 = 24/36 = 2/3" },
+        { q: "Which property: (2/3 + 1/4) + 5/6 = 2/3 + (1/4 + 5/6)?", opts: ["Commutative", "Associative", "Distributive", "Closure"], ans: 1, exp: "Regrouping of addition = Associative property!" },
+      ];
+      let qIdx = 0, qScore = 0;
+      function loadQ(i) {
+        let q = questions[i];
+        document.getElementById('quiz-q').textContent = q.q;
+        document.getElementById('qn').textContent = ('0' + (i + 1)).slice(-2);
+        document.getElementById('qprog').style.width = ((i + 1) / questions.length * 100) + '%';
+        let d = document.getElementById('quiz-opts'); d.innerHTML = '';
+        q.opts.forEach((o, j) => { d.innerHTML += `<div class="opt" onclick="selOpt(${j})">${o}</div>`; });
+        document.getElementById('qfb').style.display = 'none';
+        document.getElementById('qnext').style.display = 'none';
+        document.getElementById('qrestart').style.display = 'none';
+        S.qAns = false;
+      }
+      function selOpt(j) {
+        if (S.qAns) return; S.qAns = true;
+        let q = questions[qIdx];
+        document.querySelectorAll('.opt')[q.ans].classList.add('correct');
+        let fb = document.getElementById('qfb'); fb.style.display = 'block';
+        if (j === q.ans) {
+          document.querySelectorAll('.opt')[j].classList.add('correct');
+          fb.className = 'feedback win'; fb.textContent = '✅ ' + q.exp;
+          qScore += 20; S.streak++; addXP(20);
+        } else {
+          document.querySelectorAll('.opt')[j].classList.add('wrong');
+          fb.className = 'feedback loss'; fb.textContent = '❌ ' + q.exp;
+          S.streak = 0;
+        }
+        document.getElementById('qscore').textContent = 'SCORE: ' + ('000' + qScore).slice(-3);
+        updateHUD();
+        if (qIdx < questions.length - 1) document.getElementById('qnext').style.display = 'inline-flex';
+        else finalQ();
+      }
+      function finalQ() {
+        let pct = Math.round(qScore / (questions.length * 20) * 100);
+        if (pct >= 100) { confetti(); S.missions.perfect = true; S.stars++; }
+        if (qScore >= 100) S.missions.quiz5 = true;
+        let fb = document.getElementById('qfb');
+        fb.className = 'feedback win';
+        fb.textContent = `MISSION COMPLETE — ${qScore}/${questions.length * 20} (${pct}%) ${pct >= 80 ? '⭐ EXCELLENT' : pct >= 50 ? 'GOOD' : 'KEEP TRYING'}`;
+        document.getElementById('qrestart').style.display = 'inline-flex';
+        updateHUD();
+      }
+      function nextQ() { qIdx++; loadQ(qIdx); }
+      function restartQ() { qIdx = 0; qScore = 0; document.getElementById('qscore').textContent = 'SCORE: 000'; loadQ(0); }
+      loadQ(0);
+
+      // MISSIONS
+      const mDefs = [
+        { key: 'learnType', icon: '🔭', text: 'Explore number types in Learn' },
+        { key: 'plotted', icon: '📏', text: 'Plot a number on the Number Line' },
+        { key: 'compared', icon: '⚖️', text: 'Compare two rational numbers correctly' },
+        { key: 'opsOk', icon: '➕', text: 'Solve an arithmetic operation' },
+        { key: 'quiz5', icon: '🎯', text: 'Score 100+ in Quiz' },
+        { key: 'perfect', icon: '💎', text: 'Get perfect quiz score' },
+        { key: 'allMissions', icon: '🏆', text: 'Complete all other missions' },
+      ];
+      function updateMissions() {
+        let count = Object.keys(S.missions).filter(k => k !== 'allMissions' && S.missions[k]).length;
+        if (count >= 5) S.missions.allMissions = true;
+        let done = Object.values(S.missions).filter(Boolean).length, total = mDefs.length;
+        document.getElementById('overall-prog').style.width = (done / total * 100) + '%';
+        document.getElementById('overall-label').textContent = `MISSIONS: ${done}/${total}`;
+        document.getElementById('missions-list').innerHTML = mDefs.map(m =>
+          `<div class="mission-item"><span style="font-size:20px">${m.icon}</span><span class="mission-text">${m.text}</span><span style="font-family:'Space Mono',monospace;font-size:16px">${S.missions[m.key] ? '[✓]' : '[ ]'}</span></div>`
+        ).join('');
+      }
+      updateMissions();
+
+      function confetti() {
+        let w = document.getElementById('confetti-wrap'); w.innerHTML = '';
+        const c = ['#7c3aed', '#06b6d4', '#10b981', '#eab308', '#ec4899'];
+        for (let i = 0; i < 55; i++) {
+          let p = document.createElement('div'); p.className = 'confetti-piece';
+          p.style.cssText = `left:${Math.random() * 100}%;background:${c[i % c.length]};animation-delay:${Math.random() * 0.5}s;animation-duration:${1 + Math.random()}s`;
+          w.appendChild(p);
+        }
+        setTimeout(() => w.innerHTML = '', 3000);
+      }
+    </script>
+</body>
+
+</html>

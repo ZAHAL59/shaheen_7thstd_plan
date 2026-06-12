@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: Comparing Quantities | Shaheen Digital Academy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap');
+
+    :root {
+      --bg: #0d0d0d;
+      --card: #141414;
+      --border: rgba(255, 255, 255, 0.08);
+      --lime: #c6f135;
+      --pink: #ff3cac;
+      --blue: #2563eb;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #facc15;
+      --orange: #f97316;
+      --text: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 600px 400px at 80% 0%, rgba(198, 241, 53, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 400px 300px at 10% 90%, rgba(255, 60, 172, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header {
+      text-align: center;
+      padding: 24px 20px 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: var(--lime);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(26px, 5vw, 56px);
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      color: var(--lime);
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hud-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 16px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      color: #555;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hud-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      color: var(--lime);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #666;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--lime);
+      color: #000;
+      border-color: var(--lime);
+    }
+
+    .section {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      color: var(--lime);
+      margin-bottom: 14px;
+    }
+
+    /* Percentage bar */
+    .pct-bar-outer {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 30px;
+      height: 32px;
+      position: relative;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+
+    .pct-bar-inner {
+      height: 32px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--lime), var(--blue));
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #000;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--lime);
+    }
+
+    input[type=number],
+    input[type=text] {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      padding: 8px 12px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--lime);
+    }
+
+    .btn {
+      background: var(--lime);
+      border: none;
+      border-radius: 10px;
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(198, 241, 53, 0.35);
+    }
+
+    .btn-pink {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .btn-pink:hover {
+      box-shadow: 0 6px 20px rgba(255, 60, 172, 0.35);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-sm {
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+
+    /* Market game */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .market-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .market-item:hover {
+      border-color: var(--lime);
+      background: rgba(198, 241, 53, 0.05);
+    }
+
+    .market-item .item-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .market-item .item-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .market-item .item-cp {
+      color: #888;
+      font-size: 13px;
+    }
+
+    .market-item .item-sp {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--lime);
+    }
+
+    .profit-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .profit {
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--green);
+    }
+
+    .loss {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--red);
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media(max-width:580px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .calc-panel h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      color: var(--pink);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .calc-result {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      text-align: center;
+      margin-top: 12px;
+      color: var(--lime);
+      min-height: 54px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input-label {
+      font-size: 13px;
+      color: #888;
+      min-width: 90px;
+    }
+
+    /* MCQ */
+    .mcq-q {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--yellow);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media(max-width:500px) {
+      .opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .opt:hover {
+      background: rgba(198, 241, 53, 0.08);
+      border-color: var(--lime);
+    }
+
+    .opt.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .opt.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .feedback {
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    .feedback.win {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+    }
+
+    .feedback.loss {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red);
+    }
+
+    .progress-bar {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 30px;
+      height: 6px;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 6px;
+      border-radius: 30px;
+      background: var(--lime);
+      transition: width 0.5s;
+    }
+
+    .tip-box {
+      background: rgba(198, 241, 53, 0.07);
+      border-left: 3px solid var(--lime);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13px;
+      color: #bbb;
+      line-height: 1.6;
+    }
+
+    .tip-box strong {
+      color: var(--lime);
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .mission-text {
+      flex: 1;
+      font-size: 14px;
+      color: #888;
+    }
+
+    .concept-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .concept-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      flex: 1;
+      min-width: 180px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .concept-chip:hover {
+      background: rgba(198, 241, 53, 0.08);
+      border-color: var(--lime);
+    }
+
+    .concept-chip h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      color: var(--lime);
+      margin-bottom: 6px;
+    }
+
+    .concept-chip p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    .formula-box {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(198, 241, 53, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.8;
+    }
+
+    .formula-box .f {
+      color: var(--lime);
+      font-size: 16px;
+    }
+
+    .animate-in {
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: cf 1.5s ease forwards;
+    }
+
+    @keyframes cf {
+      0% {
+        transform: translateY(-40px) rotate(0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="tag">🦅 Shaheen Digital Academy · Class 7 CBSE Maths</div>
+    <h1>COMPARING<br><span>QUANTITIES</span></h1>
+    <div class="subtitle">Chapter 7 · Percentage · Profit & Loss · Simple Interest</div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-box">
+      <div class="hud-label">XP</div>
+      <div class="hud-val" id="xp">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Level</div>
+      <div class="hud-val" id="level">1</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Streak🔥</div>
+      <div class="hud-val" id="streak">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Stars⭐</div>
+      <div class="hud-val" id="stars">0</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('learn')">📚 Learn</button>
+    <button class="tab-btn" onclick="showTab('market')">🛒 Market Game</button>
+    <button class="tab-btn" onclick="showTab('calc')">🧮 Calculator</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+    <button class="tab-btn" onclick="showTab('missions')">🏆 Missions</button>
+  </div>
+
+  <!-- LEARN -->
+  <div class="section active" id="tab-learn">
+    <div class="card animate-in">
+      <h2>📊 Percentage Visualiser</h2>
+      <p style="color:#777;font-size:14px;margin-bottom:12px">Percentage means "per hundred". Move the slider to see any
+        percentage!</p>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:16px;font-weight:700">Value:</span>
+        <input type="number" id="pct-val" value="65" min="0" max="100" style="width:80px" oninput="updatePctBar()">
+        <span style="font-size:16px;font-weight:700">%</span>
+      </div>
+      <div class="pct-bar-outer">
+        <div class="pct-bar-inner" id="pct-bar" style="width:65%">65%</div>
+      </div>
+      <input type="range" id="pct-slider" min="0" max="100" value="65" oninput="sliderSync()">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#555;margin-top:4px">
+        <span>0%</span><span>50%</span><span>100%</span></div>
+
+      <div id="pct-context"
+        style="margin-top:14px;padding:12px;background:rgba(255,255,255,0.04);border-radius:10px;font-size:14px;color:#ccc;">
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h2>💡 Key Concepts</h2>
+      <div class="concept-row">
+        <div class="concept-chip" onclick="showFormulas('pct')">
+          <h3>% Basics</h3>
+          <p>Convert fractions & decimals to percentages</p>
+        </div>
+        <div class="concept-chip" onclick="showFormulas('profit')">
+          <h3>Profit & Loss</h3>
+          <p>Buy cheap, sell expensive — or the other way</p>
+        </div>
+        <div class="concept-chip" onclick="showFormulas('si')">
+          <h3>Simple Interest</h3>
+          <p>How banks calculate interest on loans</p>
+        </div>
+      </div>
+      <div id="formula-display" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- MARKET GAME -->
+  <div class="section" id="tab-market">
+    <div class="card animate-in">
+      <h2>🛒 Market Trader Game</h2>
+      <p style="color:#777;font-size:14px;margin-bottom:4px">You are a shopkeeper! Calculate Profit/Loss % for each
+        item.</p>
+
+      <div class="market-grid" id="market-items"></div>
+
+      <div id="market-q" style="margin-top:16px;padding:16px;background:rgba(255,255,255,0.04);border-radius:14px;">
+        <div style="font-size:16px;font-weight:700;color:var(--yellow);margin-bottom:12px" id="mq-text"></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input type="number" id="market-ans" placeholder="Enter %" style="width:100px" step="0.01">
+          <span style="color:#888">%</span>
+          <button class="btn btn-sm" onclick="checkMarket()">✓ Check</button>
+          <button class="btn btn-sm btn-pink" onclick="newMarketQ()">🔀 Next</button>
+          <button class="btn btn-sm btn-blue" onclick="showMarketHint()">💡 Hint</button>
+        </div>
+        <div id="market-feedback" class="feedback" style="display:none;"></div>
+        <div id="market-hint" class="tip-box" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="section" id="tab-calc">
+    <div class="card animate-in">
+      <h2>🧮 Smart Calculator</h2>
+      <div class="calc-grid">
+        <div class="calc-panel">
+          <h3>% OF A NUMBER</h3>
+          <div class="input-row"><span class="input-label">Percentage:</span><input type="number" id="c1p" value="25"
+              style="width:90px">%</div>
+          <div class="input-row"><span class="input-label">Of number:</span><input type="number" id="c1n" value="200"
+              style="width:90px"></div>
+          <button class="btn btn-sm" onclick="calcPctOf()">Calculate</button>
+          <div class="calc-result" id="r1">= ?</div>
+          <div class="tip-box" style="margin-top:8px">Formula: (P/100) × N</div>
+        </div>
+        <div class="calc-panel">
+          <h3>PROFIT / LOSS %</h3>
+          <div class="input-row"><span class="input-label">Cost Price:</span>₹<input type="number" id="c2cp" value="200"
+              style="width:90px"></div>
+          <div class="input-row"><span class="input-label">Selling Price:</span>₹<input type="number" id="c2sp"
+              value="250" style="width:90px"></div>
+          <button class="btn btn-sm" onclick="calcPL()">Calculate</button>
+          <div class="calc-result" id="r2">= ?</div>
+          <div class="tip-box" style="margin-top:8px">P% = (SP-CP)/CP × 100</div>
+        </div>
+        <div class="calc-panel">
+          <h3>SIMPLE INTEREST</h3>
+          <div class="input-row"><span class="input-label">Principal (₹):</span><input type="number" id="c3p"
+              value="1000" style="width:90px"></div>
+          <div class="input-row"><span class="input-label">Rate (% p.a):</span><input type="number" id="c3r" value="10"
+              style="width:90px"></div>
+          <div class="input-row"><span class="input-label">Time (years):</span><input type="number" id="c3t" value="2"
+              style="width:90px"></div>
+          <button class="btn btn-sm" onclick="calcSI()">Calculate</button>
+          <div class="calc-result" id="r3">= ?</div>
+          <div class="tip-box" style="margin-top:8px">SI = P×R×T/100</div>
+        </div>
+        <div class="calc-panel">
+          <h3>% CHANGE</h3>
+          <div class="input-row"><span class="input-label">Original:</span><input type="number" id="c4o" value="80"
+              style="width:90px"></div>
+          <div class="input-row"><span class="input-label">New Value:</span><input type="number" id="c4n" value="100"
+              style="width:90px"></div>
+          <button class="btn btn-sm" onclick="calcChg()">Calculate</button>
+          <div class="calc-result" id="r4">= ?</div>
+          <div class="tip-box" style="margin-top:8px">%Change = (New-Old)/Old × 100</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section" id="tab-quiz">
+    <div class="card animate-in">
+      <h2>🎯 QUIZ BATTLE</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-size:13px;color:#555">Q <span id="qn">1</span>/9</span>
+        <span style="font-family:'Syne',sans-serif;color:var(--lime);font-size:14px" id="q-score-disp">Score: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="q-prog" style="width:11%"></div>
+      </div>
+      <div class="mcq-q" id="quiz-q"></div>
+      <div class="opts" id="quiz-opts"></div>
+      <div id="qfb" class="feedback" style="display:none;"></div>
+      <div style="text-align:center;margin-top:12px">
+        <button class="btn btn-sm" id="qnext" onclick="nextQ()" style="display:none">Next ➡️</button>
+        <button class="btn btn-sm btn-pink" id="qrestart" onclick="restartQ()" style="display:none">🔄 Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSIONS -->
+  <div class="section" id="tab-missions">
+    <div class="card animate-in">
+      <h2>🏆 MISSIONS</h2>
+      <div id="missions-list"></div>
+      <div style="margin-top:16px">
+        <div class="progress-bar">
+          <div class="progress-fill" id="overall-prog" style="width:0%"></div>
+        </div>
+        <div style="font-size:13px;color:var(--lime);margin-top:6px;text-align:center" id="overall-label">Start
+          completing missions!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti-wrap" id="confetti-wrap"></div>
+
+  <script>
+    let S = {
+      xp: 0, level: 1, streak: 0, stars: 0, qScore: 0, qIdx: 0, qAnswered: false,
+      missions: { learnPct: false, learnPL: false, learnSI: false, marketWin: false, calcUsed: false, quiz5: false, perfect: false }
+    };
+
+    function updateHUD() {
+      ['xp', 'level', 'streak', 'stars'].forEach(k => document.getElementById(k).textContent = S[k]);
+      if (S.xp >= S.level * 100) { S.level++; confetti(); }
+      updateMissions();
+    }
+    function addXP(n) { S.xp += n; updateHUD(); }
+    function showTab(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // PCT BAR
+    function updatePctBar() {
+      let v = Math.max(0, Math.min(100, parseInt(document.getElementById('pct-val').value) || 0));
+      document.getElementById('pct-slider').value = v;
+      document.getElementById('pct-bar').style.width = v + '%';
+      document.getElementById('pct-bar').textContent = v + '%';
+      let ctx = ['🎉 Everyone passed!', '🔴 1 in 100', '💧 Water in air', '🌡️ Normal temp on 0-100 scale', '📊 Most likely outcome', '🍕 More than half', '🌍 Roughly Asia\'s share of world population'];
+      document.getElementById('pct-context').textContent = `${v}% of 200 = ${(v * 2)} | ${v}% of 500 = ${(v * 5)} | ${v}% of 1000 = ${(v * 10)}`;
+    }
+    function sliderSync() {
+      let v = document.getElementById('pct-slider').value;
+      document.getElementById('pct-val').value = v;
+      updatePctBar();
+    }
+    updatePctBar();
+
+    // FORMULAS
+    const formulaData = {
+      pct: {
+        title: '% Basics', content: `
+    <div class="formula-box">
+    <span class="f">% to fraction:</span> x% = x/100<br>
+    <span class="f">Fraction to %:</span> a/b × 100<br>
+    <span class="f">% of a number:</span> P% of N = P/100 × N<br>
+    <span class="f">Example:</span> 30% of 250 = 30/100 × 250 = <strong style="color:var(--lime)">75</strong>
+    </div>`},
+      profit: {
+        title: 'Profit & Loss', content: `
+    <div class="formula-box">
+    <span class="f">Profit:</span> SP > CP → Profit = SP − CP<br>
+    <span class="f">Loss:</span> CP > SP → Loss = CP − SP<br>
+    <span class="f">Profit %:</span> (Profit/CP) × 100<br>
+    <span class="f">Loss %:</span> (Loss/CP) × 100<br>
+    <span class="f">Example:</span> CP=₹200, SP=₹250 → Profit=₹50, P%=<strong style="color:var(--lime)">25%</strong>
+    </div>`},
+      si: {
+        title: 'Simple Interest', content: `
+    <div class="formula-box">
+    <span class="f">SI = P × R × T / 100</span><br>
+    P = Principal, R = Rate%, T = Time (years)<br>
+    <span class="f">Amount (A) = P + SI</span><br>
+    <span class="f">Example:</span> P=₹1000, R=10%, T=3yrs<br>
+    SI = 1000×10×3/100 = <strong style="color:var(--lime)">₹300</strong>, A = ₹1300
+    </div>`}
+    };
+
+    function showFormulas(type) {
+      let d = document.getElementById('formula-display');
+      d.style.display = 'block';
+      d.innerHTML = `<h3 style="font-family:'Syne',sans-serif;font-size:16px;color:var(--lime);margin-bottom:8px">${formulaData[type].title}</h3>${formulaData[type].content}`;
+      if (type === 'pct') S.missions.learnPct = true;
+      if (type === 'profit') S.missions.learnPL = true;
+      if (type === 'si') S.missions.learnSI = true;
+      addXP(10);
+    }
+
+    // MARKET GAME
+    const items = [
+      { icon: '📱', name: 'Smartphone', cp: 8000 }, { icon: '👟', name: 'Sneakers', cp: 1200 },
+      { icon: '📚', name: 'Textbooks', cp: 400 }, { icon: '🚲', name: 'Bicycle', cp: 3500 },
+      { icon: '🎒', name: 'Backpack', cp: 600 }, { icon: '⌚', name: 'Watch', cp: 2000 }
+    ];
+    let curMarket = null;
+    let spVal = 0;
+
+    document.getElementById('market-items').innerHTML = items.map((it, i) => `
+  <div class="market-item" onclick="selectMarketItem(${i})">
+    <div class="item-icon">${it.icon}</div>
+    <div class="item-name">${it.name}</div>
+    <div class="item-cp">Bought for: ₹${it.cp}</div>
+    <div class="item-sp" id="sp-${i}">SP: ₹?</div>
+    <div id="badge-${i}"></div>
+  </div>`).join('');
+
+    function newMarketQ() {
+      let item = items[Math.floor(Math.random() * items.length)];
+      let pctChg = (Math.random() < 0.6 ? 1 : -1) * (Math.floor(Math.random() * 30) + 5);
+      spVal = Math.round(item.cp * (1 + pctChg / 100));
+      curMarket = { item, pctChg, cp: item.cp, sp: spVal };
+      let pl = pctChg > 0 ? 'PROFIT' : 'LOSS';
+      document.getElementById('mq-text').textContent =
+        `${item.icon} ${item.name}: Bought for ₹${item.cp}, Sold for ₹${spVal}. Calculate ${pl} %`;
+      document.getElementById('market-ans').value = '';
+      document.getElementById('market-feedback').style.display = 'none';
+      document.getElementById('market-hint').style.display = 'none';
+    }
+
+    function selectMarketItem(i) {
+      let item = items[i];
+      let pctChg = (Math.random() < 0.6 ? 1 : -1) * (Math.floor(Math.random() * 30) + 5);
+      spVal = Math.round(item.cp * (1 + pctChg / 100));
+      curMarket = { item, pctChg, cp: item.cp, sp: spVal };
+      items[i].sp = spVal;
+      document.getElementById('sp-' + i).textContent = `SP: ₹${spVal}`;
+      document.getElementById('badge-' + i).innerHTML = `<span class="profit-badge ${pctChg > 0 ? 'profit' : 'loss'}">${pctChg > 0 ? 'PROFIT' : 'LOSS'}</span>`;
+      let pl = pctChg > 0 ? 'PROFIT' : 'LOSS';
+      document.getElementById('mq-text').textContent = `${item.icon} ${item.name}: CP=₹${item.cp}, SP=₹${spVal}. What is ${pl} %?`;
+      document.getElementById('market-ans').value = '';
+      document.getElementById('market-feedback').style.display = 'none';
+      document.getElementById('market-hint').style.display = 'none';
+    }
+
+    function checkMarket() {
+      if (!curMarket) return;
+      let ans = parseFloat(document.getElementById('market-ans').value);
+      let correct = Math.abs(Math.round(Math.abs(curMarket.pctChg) * 10) / 10);
+      let fb = document.getElementById('market-feedback');
+      fb.style.display = 'block';
+      if (Math.abs(ans - correct) <= 0.5) {
+        fb.className = 'feedback win'; fb.textContent = `✅ Correct! ${curMarket.pctChg > 0 ? 'Profit' : 'Loss'} = ${correct}%`;
+        S.missions.marketWin = true; S.streak++; addXP(25); confetti(); updateHUD();
+      } else {
+        fb.className = 'feedback loss'; fb.textContent = `❌ Actual ${curMarket.pctChg > 0 ? 'Profit' : 'Loss'} = ${correct}%`;
+        S.streak = 0; updateHUD();
+      }
+    }
+
+    function showMarketHint() {
+      if (!curMarket) return;
+      let h = document.getElementById('market-hint');
+      h.style.display = 'block';
+      let diff = Math.abs(curMarket.sp - curMarket.cp);
+      let pl = curMarket.sp > curMarket.cp ? 'Profit' : 'Loss';
+      h.innerHTML = `<strong>💡 ${pl}:</strong> |SP - CP| = |${curMarket.sp} - ${curMarket.cp}| = ${diff}<br>%${pl} = (${diff}/${curMarket.cp}) × 100 = <strong style="color:var(--lime)">${Math.round(diff / curMarket.cp * 1000) / 10}%</strong>`;
+    }
+    newMarketQ();
+
+    // CALCULATORS
+    function calcPctOf() {
+      let p = parseFloat(document.getElementById('c1p').value) || 0;
+      let n = parseFloat(document.getElementById('c1n').value) || 0;
+      document.getElementById('r1').textContent = `= ${(p / 100 * n).toFixed(2)}`;
+      S.missions.calcUsed = true; addXP(5); updateHUD();
+    }
+    function calcPL() {
+      let cp = parseFloat(document.getElementById('c2cp').value) || 1;
+      let sp = parseFloat(document.getElementById('c2sp').value) || 0;
+      let diff = sp - cp; let pct = (diff / cp * 100).toFixed(2);
+      document.getElementById('r2').textContent = diff >= 0 ? `Profit: ₹${diff} (${pct}%)` : `Loss: ₹${Math.abs(diff)} (${Math.abs(pct)}%)`;
+      S.missions.calcUsed = true; addXP(5); updateHUD();
+    }
+    function calcSI() {
+      let p = parseFloat(document.getElementById('c3p').value) || 0;
+      let r = parseFloat(document.getElementById('c3r').value) || 0;
+      let t = parseFloat(document.getElementById('c3t').value) || 0;
+      let si = p * r * t / 100;
+      document.getElementById('r3').textContent = `SI = ₹${si.toFixed(2)} | Amount = ₹${(p + si).toFixed(2)}`;
+      S.missions.calcUsed = true; addXP(5); updateHUD();
+    }
+    function calcChg() {
+      let o = parseFloat(document.getElementById('c4o').value) || 1;
+      let n = parseFloat(document.getElementById('c4n').value) || 0;
+      let pct = ((n - o) / o * 100).toFixed(2);
+      document.getElementById('r4').textContent = pct >= 0 ? `+${pct}% increase` : `${pct}% decrease`;
+      S.missions.calcUsed = true; addXP(5); updateHUD();
+    }
+
+    // QUIZ
+    const questions = [
+      { q: "What is 35% of 200?", opts: ["60", "70", "75", "80"], ans: 1, exp: "35/100 × 200 = 70" },
+      { q: "A jacket costs ₹800. It is sold for ₹1000. Find Profit %", opts: ["20%", "25%", "30%", "15%"], ans: 1, exp: "Profit=200, P% = 200/800 × 100 = 25%" },
+      { q: "Convert 3/4 to percentage", opts: ["70%", "75%", "80%", "60%"], ans: 1, exp: "3/4 × 100 = 75%" },
+      { q: "SI on ₹2000 at 5% per annum for 3 years is:", opts: ["₹200", "₹250", "₹300", "₹350"], ans: 2, exp: "SI = 2000×5×3/100 = ₹300" },
+      { q: "A toy bought for ₹150 is sold for ₹120. Find Loss %", opts: ["15%", "20%", "25%", "30%"], ans: 1, exp: "Loss=30, L% = 30/150 × 100 = 20%" },
+      { q: "If 40% of students are girls, what % are boys?", opts: ["50%", "60%", "70%", "40%"], ans: 1, exp: "100% - 40% = 60% are boys" },
+      { q: "Which is more: 25% of 80, or 20% of 100?", opts: ["25% of 80", "20% of 100", "Both equal", "Can't say"], ans: 2, exp: "25% of 80 = 20, and 20% of 100 = 20. They're equal!" },
+      { q: "A sum doubles in 10 years at simple interest. What is the rate?", opts: ["5%", "10%", "15%", "20%"], ans: 1, exp: "SI = P in 10 yrs → P = P×R×10/100 → R = 10%" },
+      { q: "Ram sold a book at 10% profit. If CP = ₹90, what was SP?", opts: ["₹95", "₹98", "₹99", "₹100"], ans: 2, exp: "SP = CP × (1+P%) = 90 × 1.10 = ₹99" },
+    ];
+    let qIdx = 0, qScore = 0;
+    function loadQ(i) {
+      let q = questions[i];
+      document.getElementById('quiz-q').textContent = q.q;
+      document.getElementById('qn').textContent = i + 1;
+      document.getElementById('q-prog').style.width = ((i + 1) / questions.length * 100) + '%';
+      let d = document.getElementById('quiz-opts'); d.innerHTML = '';
+      q.opts.forEach((o, j) => { d.innerHTML += `<div class="opt" onclick="selOpt(${j})">${o}</div>`; });
+      document.getElementById('qfb').style.display = 'none';
+      document.getElementById('qnext').style.display = 'none';
+      document.getElementById('qrestart').style.display = 'none';
+      S.qAnswered = false;
+    }
+    function selOpt(j) {
+      if (S.qAnswered) return; S.qAnswered = true;
+      let q = questions[qIdx];
+      document.querySelectorAll('.opt')[q.ans].classList.add('correct');
+      let fb = document.getElementById('qfb'); fb.style.display = 'block';
+      if (j === q.ans) {
+        document.querySelectorAll('.opt')[j].classList.add('correct');
+        fb.className = 'feedback win'; fb.textContent = '✅ ' + q.exp;
+        qScore += 20; S.streak++; addXP(20);
+      } else {
+        document.querySelectorAll('.opt')[j].classList.add('wrong');
+        fb.className = 'feedback loss'; fb.textContent = '❌ ' + q.exp;
+        S.streak = 0;
+      }
+      document.getElementById('q-score-disp').textContent = 'Score: ' + qScore;
+      updateHUD();
+      if (qIdx < questions.length - 1) document.getElementById('qnext').style.display = 'inline-flex';
+      else finalQ();
+    }
+    function finalQ() {
+      let pct = Math.round(qScore / (questions.length * 20) * 100);
+      if (pct >= 100) { confetti(); S.missions.perfect = true; S.stars++; }
+      if (qScore >= 100) S.missions.quiz5 = true;
+      let fb = document.getElementById('qfb');
+      fb.className = 'feedback win';
+      fb.textContent = `🏆 Done! ${qScore}/${questions.length * 20} (${pct}%) ${pct >= 80 ? '⭐ Superb!' : pct >= 60 ? '👍 Good!' : '💪 Practice more!'}`;
+      document.getElementById('qrestart').style.display = 'inline-flex';
+      updateHUD();
+    }
+    function nextQ() { qIdx++; loadQ(qIdx); }
+    function restartQ() { qIdx = 0; qScore = 0; document.getElementById('q-score-disp').textContent = 'Score: 0'; loadQ(0); }
+    loadQ(0);
+
+    // MISSIONS
+    const mDefs = [
+      { key: 'learnPct', icon: '📊', text: 'Study the Percentage Basics formulas' },
+      { key: 'learnPL', icon: '💰', text: 'Study the Profit & Loss formulas' },
+      { key: 'learnSI', icon: '🏦', text: 'Study the Simple Interest formulas' },
+      { key: 'marketWin', icon: '🛒', text: 'Solve a Market Game problem correctly' },
+      { key: 'calcUsed', icon: '🧮', text: 'Use the Smart Calculator' },
+      { key: 'quiz5', icon: '🎯', text: 'Score 100+ in Quiz' },
+      { key: 'perfect', icon: '💎', text: 'Get a perfect quiz score' },
+    ];
+    function updateMissions() {
+      let done = Object.values(S.missions).filter(Boolean).length, total = mDefs.length;
+      document.getElementById('overall-prog').style.width = (done / total * 100) + '%';
+      document.getElementById('overall-label').textContent = `${done}/${total} missions complete`;
+      document.getElementById('missions-list').innerHTML = mDefs.map(m =>
+        `<div class="mission-item"><span style="font-size:20px">${m.icon}</span><span class="mission-text">${m.text}</span><span>${S.missions[m.key] ? '✅' : '⬜'}</span></div>`
+      ).join('');
+    }
+    updateMissions();
+
+    function confetti() {
+      let w = document.getElementById('confetti-wrap'); w.innerHTML = '';
+      const c = ['#c6f135', '#ff3cac', '#facc15', '#22c55e', '#8b5cf6'];
+      for (let i = 0; i < 55; i++) {
+        let p = document.createElement('div'); p.className = 'confetti-piece';
+        p.style.cssText = `left:${Math.random() * 100}%;background:${c[i % c.length]};animation-delay:${Math.random() * 0.5}s;animation-duration:${1 + Math.random()}s`;
+        w.appendChild(p);
+      }
+      setTimeout(() => w.innerHTML = '', 3000);
+    }
+  </script>
+</body>
+
+</html>

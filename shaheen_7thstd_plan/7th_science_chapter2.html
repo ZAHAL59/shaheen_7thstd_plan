@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCERT Class 7 Chapter 2 - Fixed Litmus Sandbox</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+    :root {
+      --bg-space: #060913;
+      --bg-card: #0d1326;
+      --border-reactive: #1c2e4e;
+      --neon-cyan: #00e5ff;
+      --neon-magenta: #ff007f;
+      --neon-green: #39ff14;
+      --neon-yellow: #ffee55;
+      --text-bright: #f1f5f9;
+      --text-dim: #6b7c96;
+
+      --acid-tint: #ff2a6d;
+      --base-tint: #2a45e8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-space);
+      color: var(--text-bright);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .matrix-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(28, 46, 78, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(28, 46, 78, 0.15) 1px, transparent 1px);
+      background-size: 25px 25px;
+      z-index: -1;
+    }
+
+    .app-frame {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 2px dashed var(--border-reactive);
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      letter-spacing: 1px;
+      background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    header p {
+      color: var(--text-dim);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    /* GLOBAL GAME STATS BAR */
+    .dashboard-hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-reactive);
+      border-radius: 14px;
+      padding: 15px 20px;
+    }
+
+    .hud-slot {
+      text-align: center;
+    }
+
+    .hud-slot span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+    }
+
+    .hud-slot div {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      margin-top: 4px;
+    }
+
+    /* SYSTEM MODULE NAVIGATION */
+    .lab-dock-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .dock-tab {
+      background: var(--bg-card);
+      border: 2px solid var(--border-reactive);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: all 0.2s ease;
+    }
+
+    .dock-tab:hover {
+      border-color: var(--neon-cyan);
+      color: #fff;
+    }
+
+    .dock-tab.active {
+      border-color: var(--neon-cyan);
+      background: linear-gradient(145deg, rgba(0, 229, 255, 0.08), transparent);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
+    }
+
+    /* ACTIVE LABORATORY BENCH DISPLAY */
+    .laboratory-workbench {
+      background: var(--bg-card);
+      border: 1px solid var(--border-reactive);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      min-height: 480px;
+    }
+
+    /* MODULE 1 LAYOUT: SUBSTANCE IDENTIFIER SHORE */
+    .substance-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+    }
+
+    .substance-shelf {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .substance-node {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-reactive);
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .substance-node:hover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.03);
+    }
+
+    .substance-node.selected {
+      border-color: var(--neon-magenta);
+      background: rgba(255, 0, 127, 0.06);
+    }
+
+    .testing-beaker-bay {
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px dashed var(--border-reactive);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .beaker-glassware {
+      width: 150px;
+      height: 180px;
+      border: 4px solid #f1f5f9;
+      border-top: none;
+      border-radius: 0 0 24px 24px;
+      position: relative;
+      background: rgba(255, 255, 255, 0.01);
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .beaker-glassware::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 162px;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 3px;
+    }
+
+    .fluid-mass {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background-color: rgba(255, 255, 255, 0.1);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* FIXED LITMUS CLASSES WITH DISTINCT TARGET COLORS */
+    .litmus-indicator-strip {
+      width: 28px;
+      height: 100px;
+      border-radius: 3px;
+      position: absolute;
+      top: -20px;
+      left: 57px;
+      z-index: 5;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, background-color 0.4s ease;
+    }
+
+    .litmus-blue {
+      background-color: #2196f3 !important;
+    }
+
+    .litmus-red {
+      background-color: #f44336 !important;
+    }
+
+    .control-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .action-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-reactive);
+      padding: 12px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.05);
+    }
+
+    .hud-console-output {
+      width: 100%;
+      background: #05080f;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--neon-yellow);
+      text-align: center;
+      line-height: 1.4;
+      margin-top: 15px;
+    }
+
+    /* MODULE 2 LAYOUT: NATURAL EXTRACT BALANCER */
+    .indicator-deck-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .ind-deck-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-reactive);
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .ind-deck-card.active {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.05);
+    }
+
+    /* MODULE 3 LAYOUT: IONIC COLLISION CANVAS */
+    .ion-sandbox-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .collision-chamber {
+      background: #04060c;
+      border: 2px dashed var(--border-reactive);
+      border-radius: 16px;
+      height: 340px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .particle-element {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 9px;
+      color: #fff;
+      animation: floatMotion 5s infinite ease-in-out;
+    }
+
+    .particle-element.h-ion {
+      background: radial-gradient(circle, var(--acid-tint), #800026);
+      box-shadow: 0 0 12px var(--acid-tint);
+    }
+
+    .particle-element.oh-ion {
+      background: radial-gradient(circle, var(--neon-green), #004d1a);
+      box-shadow: 0 0 12px var(--neon-green);
+      color: #000;
+    }
+
+    .particle-element.water-compound {
+      background: radial-gradient(circle, var(--neon-cyan), #004b5c);
+      box-shadow: 0 0 8px var(--neon-cyan);
+      border-radius: 6px;
+    }
+
+    @keyframes floatMotion {
+
+      0%,
+      100% {
+        transform: translate(0px, 0px);
+      }
+
+      50% {
+        transform: translate(12px, -15px);
+      }
+    }
+
+    .ion-counter-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* MODULE 4 LAYOUT: APPLIED CASES STORY ENGINE */
+    .story-canvas-box {
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 4px solid var(--neon-magenta);
+      padding: 25px;
+      border-radius: 0 16px 16px 0;
+    }
+
+    .story-options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .option-node {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-reactive);
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-node:hover {
+      border-color: var(--neon-green);
+      background: rgba(57, 255, 20, 0.04);
+    }
+
+    /* TOAST POPUP NOTIFICATION */
+    .toast-alert {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--bg-card);
+      border-left: 4px solid var(--neon-cyan);
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .toast-alert.engaged {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+
+      .substance-workspace,
+      .ion-sandbox-layout,
+      .lab-dock-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="matrix-grid"></div>
+  <div class="app-frame">
+
+    <header>
+      <h1>Substance Exploration Engine</h1>
+      <p>Interactive Exploration Architecture — NCERT Class 7 Science Chapter 2 Curriculum Platform</p>
+    </header>
+
+    <div class="dashboard-hud">
+      <div class="hud-slot">
+        <span>Compounds Mastered</span>
+        <div id="hudMastered">0 / 6</div>
+      </div>
+      <div class="hud-slot">
+        <span>Neutralized Molecules</span>
+        <div id="hudMolecules">0</div>
+      </div>
+      <div class="hud-slot">
+        <span>Laboratory Score</span>
+        <div id="hudScore" style="color: var(--neon-yellow);">0 XP</div>
+      </div>
+    </div>
+
+    <div class="lab-dock-tabs">
+      <div class="dock-tab active" id="tabNode1" onclick="routeModule(1)">🧪 Household Substances</div>
+      <div class="dock-tab" id="tabNode2" onclick="routeModule(2)">🎨 Natural Indicators</div>
+      <div class="dock-tab" id="tabNode3" onclick="routeModule(3)">⚖️ Neutralization Matrix</div>
+      <div class="dock-tab" id="tabNode4" onclick="routeModule(4)">🌍 Daily Life Applications</div>
+    </div>
+
+    <div class="laboratory-workbench" id="workbenchDisplayViewport">
+    </div>
+
+  </div>
+
+  <div class="toast-alert" id="toastCore">ENGINE READY</div>
+
+  <script>
+    // CORE MASTER SIMULATION STATE REGISTRY
+    let currentXp = 0;
+    let countNeutralizedH2O = 0;
+    let registeredSubstances = new Set();
+
+    // Module 1 Internal Sandbox State
+    let targetSubstanceKey = null;
+    let chosenLitmusPaperType = 'blue';
+
+    // Module 2 State
+    let activeNaturalIndicatorId = 'turmeric';
+    let module2FluidProfile = 'neutral';
+
+    // Module 3 Matrix Counter State
+    let activeHParticlesCount = 6;
+    let activeOHParticlesCount = 2;
+    let accumulatedH2OMoleculesCount = 0;
+
+    // Module 4 Story Case Database Tracker Index
+    let currentCaseInstanceId = 1;
+
+    const DATA_REAGENTS = {
+      lemon: { name: 'Lemon Juice', chemical: 'Citric Acid', type: 'acid', hint: 'Natural organic component found in citrus variants.' },
+      vinegar: { name: 'Vinegar Solution', chemical: 'Acetic Acid', type: 'acid', hint: 'Household preservation agent compound.' },
+      bakingsoda: { name: 'Baking Soda Sol.', chemical: 'Sodium Hydrogen Carbonate', type: 'base', hint: 'Bitter kitchen compound, feels slightly slippery.' },
+      soapwater: { name: 'Laundry Soap Sol.', chemical: 'Sodium Hydroxide Base Proxy', type: 'base', hint: 'Highly slippery cleansing chemical base compound.' },
+      distilledwater: { name: 'Distilled Water', chemical: 'Pure H₂O', type: 'neutral', hint: 'Contains equal proportions of balanced ions.' },
+      amla: { name: 'Amla Juice Extract', chemical: 'Ascorbic Acid', type: 'acid', hint: 'High concentration vitamin-C asset molecule.' }
+    };
+
+    function triggerToast(text, color = 'var(--neon-cyan)') {
+      const toast = document.getElementById('toastCore');
+      toast.textContent = text;
+      toast.style.borderLeftColor = color;
+      toast.classList.add('engaged');
+      setTimeout(() => toast.classList.remove('engaged'), 2200);
+    }
+
+    function addScorePoints(points) {
+      currentXp += points;
+      document.getElementById('hudScore').textContent = `${currentXp} XP`;
+    }
+
+    function routeModule(moduleId) {
+      document.querySelectorAll('.dock-tab').forEach((tab, index) => {
+        tab.classList.toggle('active', index + 1 === moduleId);
+      });
+
+      const vp = document.getElementById('workbenchDisplayViewport');
+
+      if (moduleId === 1) renderHouseholdSubstancesModule(vp);
+      else if (moduleId === 2) renderNaturalIndicatorsModule(vp);
+      else if (moduleId === 3) renderNeutralizationMatrixModule(vp);
+      else if (moduleId === 4) renderDailyLifeApplicationsModule(vp);
+    }
+
+    // =========================================================================
+    // MODULE 1: HOUSEHOLD SUBSTANCE IDENTIFIER APPARATUS
+    // =========================================================================
+    function renderHouseholdSubstancesModule(vp) {
+      targetSubstanceKey = null;
+      vp.innerHTML = `
+        <div style="margin-bottom:15px;">
+          <h3 style="color:var(--neon-cyan); font-size:16px; font-family:'Orbitron';">Syllabus Area: Testing Household Substances</h3>
+          <p style="font-size:13px; color:var(--text-dim); margin-top:3px;">Select a raw compound from the product shelves, select your litmus configuration, and click the strip to execute a dipping test sequence.</p>
+        </div>
+
+        <div class="substance-workspace">
+          <div class="substance-shelf" id="shelfSubstanceGrid">
+            </div>
+
+          <div class="testing-beaker-bay">
+            <div style="display:flex; gap:10px; width:100%;">
+              <button class="action-btn" id="litmusToggleBlue" onclick="toggleLitmusPaperType('blue')" style="border-color:#4a90e2; background:rgba(74,144,226,0.15); color:#fff;">Equip Blue Litmus Paper</button>
+              <button class="action-btn" id="litmusToggleRed" onclick="toggleLitmusPaperType('red')">Equip Red Litmus Paper</button>
+            </div>
+
+            <div class="beaker-glassware">
+              <div class="fluid-mass" id="fluidSubstanceMass"></div>
+              <div class="litmus-indicator-strip litmus-blue" id="litmusStripNode" onclick="triggerLitmusBeakerDip()"></div>
+            </div>
+
+            <div class="hud-console-output" id="litmusConsoleLog">Beaker status: Empty laboratory container vessel. Select a substance node from the shelf board to fill.</div>
+          </div>
+        </div>
+      `;
+
+      const shelf = document.getElementById('shelfSubstanceGrid');
+      Object.keys(DATA_REAGENTS).forEach(key => {
+        const item = DATA_REAGENTS[key];
+        const btn = document.createElement('div');
+        btn.className = 'substance-node';
+        btn.id = `subNode_${key}`;
+        btn.innerHTML = `<div style="font-size:20px; margin-bottom:5px;">${key === 'lemon' ? '🍋' : key === 'vinegar' ? '🧪' : key === 'bakingsoda' ? '🧂' : key === 'soapwater' ? '🧼' : key === 'distilledwater' ? '💧' : '🍒'}</div>
+                         <h4 style="font-size:14px; color:#fff;">${item.name}</h4>`;
+        btn.onclick = () => fillBeakerSubstance(key);
+        shelf.appendChild(btn);
+      });
+
+      // Enforce true blue color immediately on render
+      toggleLitmusPaperType('blue');
+    }
+
+    function toggleLitmusPaperType(type) {
+      chosenLitmusPaperType = type;
+      const strip = document.getElementById('litmusStripNode');
+      const bBtn = document.getElementById('litmusToggleBlue');
+      const rBtn = document.getElementById('litmusToggleRed');
+
+      strip.style.transform = "translateY(0px)";
+      if (type === 'blue') {
+        strip.className = "litmus-indicator-strip litmus-blue";
+        bBtn.style.background = "rgba(74,144,226,0.15)"; bBtn.style.borderColor = "#4a90e2";
+        rBtn.style.background = "rgba(255,255,255,0.04)"; rBtn.style.borderColor = "var(--border-reactive)";
+      } else {
+        strip.className = "litmus-indicator-strip litmus-red";
+        rBtn.style.background = "rgba(226,74,74,0.15)"; rBtn.style.borderColor = "#e24a4a";
+        bBtn.style.background = "rgba(255,255,255,0.04)"; bBtn.style.borderColor = "var(--border-reactive)";
+      }
+    }
+
+    function fillBeakerSubstance(key) {
+      document.querySelectorAll('.substance-node').forEach(node => node.classList.remove('selected'));
+      document.getElementById(`subNode_${key}`).classList.add('selected');
+
+      targetSubstanceKey = key;
+      const data = DATA_REAGENTS[key];
+      const fluid = document.getElementById('fluidSubstanceMass');
+      const log = document.getElementById('litmusConsoleLog');
+
+      // Reset strip position and its baseline color state cleanly
+      toggleLitmusPaperType(chosenLitmusPaperType);
+
+      if (data.type === 'acid') fluid.style.backgroundColor = 'rgba(255, 42, 109, 0.2)';
+      else if (data.type === 'base') fluid.style.backgroundColor = 'rgba(42, 69, 232, 0.2)';
+      else fluid.style.backgroundColor = 'rgba(0, 229, 255, 0.15)';
+
+      log.innerHTML = `Vessel loaded with <b>${data.name}</b> (${data.chemical}).<br>${data.hint} Click the hanging litmus strip to test.`;
+    }
+
+    function triggerLitmusBeakerDip() {
+      if (!targetSubstanceKey) {
+        triggerToast("Please select a target substance chemical product first!", "var(--neon-magenta)");
+        return;
+      }
+
+      const strip = document.getElementById('litmusStripNode');
+      const log = document.getElementById('litmusConsoleLog');
+      const compound = DATA_REAGENTS[targetSubstanceKey];
+
+      strip.style.transform = "translateY(65px)";
+
+      setTimeout(() => {
+        if (compound.type === 'acid') {
+          if (chosenLitmusPaperType === 'blue') {
+            strip.style.setProperty('background-color', 'var(--acid-tint)', 'important');
+            log.innerHTML = `🎯 <b>Result: BLUE litmus turned RED!</b> Confirms that ${compound.name} is jacketed as an <b>ACID</b>.`;
+            markSubstanceAsMastered(targetSubstanceKey);
+          } else {
+            log.innerHTML = `✨ <b>Result: No change.</b> RED litmus remains RED in an acidic profile. Try testing with a Blue strip!`;
+          }
+        }
+        else if (compound.type === 'base') {
+          if (chosenLitmusPaperType === 'red') {
+            strip.style.setProperty('background-color', 'var(--base-tint)', 'important');
+            log.innerHTML = `🎯 <b>Result: RED litmus turned BLUE!</b> Confirms that ${compound.name} is systematically a <b>BASE</b>.`;
+            markSubstanceAsMastered(targetSubstanceKey);
+          } else {
+            log.innerHTML = `✨ <b>Result: No change.</b> BLUE litmus remains BLUE in a basic environment. Try testing with a Red strip!`;
+          }
+        }
+        else {
+          log.innerHTML = `✨ <b>Result: No color shifting observed.</b> The litmus remains stable because ${compound.name} is a <b>NEUTRAL</b> substance.`;
+          markSubstanceAsMastered(targetSubstanceKey);
+        }
+      }, 350);
+    }
+
+    function markSubstanceAsMastered(key) {
+      if (!registeredSubstances.has(key)) {
+        registeredSubstances.add(key);
+        addScorePoints(15);
+        document.getElementById('hudMastered').textContent = `${registeredSubstances.size} / 6`;
+        triggerToast("Substance Profile Decrypted! +15 XP", "var(--neon-green)");
+      }
+    }
+
+    // =========================================================================
+    // MODULE 2: NATURAL INDICATORS LABORATORY VIEWPORT (NCERT DATA DEPTH)
+    // =========================================================================
+    function renderNaturalIndicatorsModule(vp) {
+      vp.innerHTML = `
+        <div style="margin-bottom:20px;">
+          <h3 style="color:var(--neon-cyan); font-size:16px; font-family:'Orbitron';">Syllabus Area: Natural Indicators & Olfactory Systems</h3>
+          <p style="font-size:13px; color:var(--text-dim); margin-top:3px;">NCERT references special flora variants like Turmeric, China Rose petals, and Olfactory extracts that change characteristics under changing chemical conditions.</p>
+        </div>
+
+        <div class="indicator-deck-row">
+          <div class="ind-deck-card ${activeNaturalIndicatorId === 'turmeric' ? 'active' : ''}" onclick="selectNaturalIndicatorSystem('turmeric')">
+            <h4 style="color:var(--neon-yellow);">🧽 Turmeric Paste Strip</h4>
+            <p style="font-size:11px; color:var(--text-dim); margin-top:4px;">Extracted Curcumin yellow base strip.</p>
+          </div>
+          <div class="ind-deck-card ${activeNaturalIndicatorId === 'chinarose' ? 'active' : ''}" onclick="selectNaturalIndicatorSystem('chinarose')">
+            <h4 style="color:var(--neon-magenta);">🌸 China Rose (Gudhal Infusion)</h4>
+            <p style="font-size:11px; color:var(--text-dim); margin-top:4px;">Hot filtered flower petal extraction fluid.</p>
+          </div>
+          <div class="ind-deck-card ${activeNaturalIndicatorId === 'olfactory' ? 'active' : ''}" onclick="selectNaturalIndicatorSystem('olfactory')">
+            <h4 style="color:#fff;">🧅 Olfactory Essence (Vanilla/Onion)</h4>
+            <p style="font-size:11px; color:var(--text-dim); margin-top:4px;">Scent-signature tracking matrix system.</p>
+          </div>
+        </div>
+
+        <div class="substance-workspace">
+          <div class="testing-beaker-bay" style="background:rgba(0,0,0,0.5);">
+            <div class="beaker-glassware" style="margin-top:40px; height:150px; width:130px;">
+              <div class="fluid-mass" id="naturalModuleFluidCore" style="height:70%;"></div>
+            </div>
+            <div class="hud-console-output" id="naturalModuleConsoleLog" style="color:#fff;">Awaiting asset configuration initialization.</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
+            <h5 style="font-size:11px; color:var(--neon-cyan); letter-spacing:1px; text-transform:uppercase;">Select Environment Condition to Drop</h5>
+            <button class="action-btn" onclick="fireNaturalIndicatorReaction('acid')" style="text-align:left;">🍋 Add Acidic Dropper (Vinegar / Lemon)</button>
+            <button class="action-btn" onclick="fireNaturalIndicatorReaction('neutral')" style="text-align:left;">💧 Reset to Neutral Profile (Distilled Water)</button>
+            <button class="action-btn" onclick="fireNaturalIndicatorReaction('base')" style="text-align:left;">🧼 Add Alkaline Dropper (Baking Soda / Washing Soap)</button>
+          </div>
+        </div>
+      `;
+      fireNaturalIndicatorReaction('neutral');
+    }
+
+    function selectNaturalIndicatorSystem(id) {
+      activeNaturalIndicatorId = id;
+      renderNaturalIndicatorsModule(document.getElementById('workbenchDisplayViewport'));
+    }
+
+    function fireNaturalIndicatorReaction(profile) {
+      module2FluidProfile = profile;
+      const fluid = document.getElementById('naturalModuleFluidCore');
+      const log = document.getElementById('naturalModuleConsoleLog');
+
+      if (activeNaturalIndicatorId === 'turmeric') {
+        if (profile === 'base') {
+          fluid.style.backgroundColor = '#a81c1c'; // Reddish-brown deep shade
+          log.innerHTML = `🔴 <b>Turmeric Indicator Result: Turns REDDISH-BROWN!</b><br>This matches the textbook experiment explaining why yellow curry stains on clothes turn deep red when rubbed with laundry soap (a base).`;
+          addScorePoints(5);
+        } else {
+          fluid.style.backgroundColor = '#ffd11a'; // Yellow
+          log.innerHTML = `🟡 <b>Turmeric Indicator Result: Stays YELLOW.</b><br>Turmeric retains its natural color state in both acidic solutions and pure neutral water.`;
+        }
+      }
+      else if (activeNaturalIndicatorId === 'chinarose') {
+        if (profile === 'acid') {
+          fluid.style.backgroundColor = '#ff0066'; // Dark Magenta / Dark Pink
+          log.innerHTML = `🔮 <b>China Rose Result: Turns DARK MAGENTA / DARK PINK!</b><br>The hot-water flower petal extract shifts to dark pink when exposed to acidic molecules like lemon juice.`;
+          addScorePoints(5);
+        } else if (profile === 'base') {
+          fluid.style.backgroundColor = '#26d973'; // Green
+          log.innerHTML = `🟢 <b>China Rose Result: Turns GREEN!</b><br>The pink pigment undergoes an eco-chemical composition change when entering basic configurations.`;
+          addScorePoints(5);
+        } else {
+          fluid.style.backgroundColor = '#ffccd5'; // Light pink baseline
+          log.innerHTML = `🌸 <b>China Rose Result: Stays LIGHT PINK.</b><br>This is the standard baseline color state of filtered Gudhal extract in a completely balanced neutral environment.`;
+        }
+      }
+      else if (activeNaturalIndicatorId === 'olfactory') {
+        fluid.style.backgroundColor = '#d9ccb6';
+        if (profile === 'base') {
+          log.innerHTML = `👃 <b>Olfactory System Result: Scent completely VANISHES / FADES!</b><br>Basic compounds react with the aromatic oils in vanilla or onion extract, suppressing their distinct odor profiles. This is useful for identifying bases without a color change.`;
+          addScorePoints(5);
+        } else {
+          log.innerHTML = `👃 <b>Olfactory System Result: PLEASANT / STRONG SCENT REMAINS.</b><br>Acidic and neutral solutions do not disrupt the chemical scent structures of vanilla or onion oils.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // MODULE 3: IONIC NEUTRALIZATION MATRIX APPARATUS
+    // =========================================================================
+    function renderNeutralizationMatrixModule(vp) {
+      vp.innerHTML = `
+        <div style="margin-bottom:15px;">
+          <h3 style="color:var(--neon-cyan); font-size:16px; font-family:'Orbitron';">Syllabus Area: Neutralization Chemistry Matrix</h3>
+          <p style="font-size:13px; color:var(--text-dim); margin-top:3px;">Acid + Base $\rightarrow$ Salt + Water. Add ions to the reaction chamber below. When opposite ions encounter one another, they combine to generate water ($H_2O$), releasing heat energy and crystalline salt structures.</p>
+        </div>
+
+        <div class="ion-sandbox-layout">
+          <div class="collision-chamber" id="ionCollisionChamberBox">
+            </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="ion-counter-board">
+              <div style="background:rgba(255,255,255,0.02); padding:10px; border:1px solid var(--border-reactive); border-radius:8px; text-align:center;">
+                <span style="font-size:11px; color:var(--text-dim);">Acid [H⁺]</span>
+                <div id="matrixCountH" style="font-family:'Orbitron'; font-size:20px; font-weight:900; color:var(--acid-tint);">0</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.02); padding:10px; border:1px solid var(--border-reactive); border-radius:8px; text-align:center;">
+                <span style="font-size:11px; color:var(--text-dim);">Base [OH⁻]</span>
+                <div id="matrixCountOH" style="font-family:'Orbitron'; font-size:20px; font-weight:900; color:var(--neon-green);">0</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.02); padding:10px; border:1px solid var(--border-reactive); border-radius:8px; text-align:center;">
+                <span style="font-size:11px; color:var(--text-dim);">Water [H₂O]</span>
+                <div id="matrixCountH2O" style="font-family:'Orbitron'; font-size:20px; font-weight:900; color:var(--neon-cyan);">0</div>
+              </div>
+            </div>
+
+            <div class="hud-console-output" id="matrixStateHudMessage" style="background:#04070f; border:1px solid var(--border-reactive); margin-bottom:15px; color:#fff;">
+              Chamber State Evaluation Monitor
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button class="valve-actuator" onclick="addIonToChamberData('h')" style="background:var(--acid-tint); color:#fff; border:none; padding:12px; border-radius:8px; font-family:'Orbitron'; font-weight:900; cursor:pointer;">⚡ Inject 1 Unit Hydrochloric Acid [H⁺]</button>
+              <button class="valve-actuator" onclick="addIonToChamberData('oh')" style="background:var(--neon-green); color:#000; border:none; padding:12px; border-radius:8px; font-family:'Orbitron'; font-weight:900; cursor:pointer;">🧪 Inject 1 Unit Sodium Hydroxide [OH⁻]</button>
+              <button class="action-btn" onclick="purgeMatrixChamberElements()">Wipe & Clear Solution Core</button>
+            </div>
+          </div>
+        </div>
+      `;
+      refreshCollisionChamberInterface();
+    }
+
+    function addIonToChamberData(type) {
+      if (type === 'h') activeHParticlesCount++;
+      else activeOHParticlesCount++;
+
+      // Core algorithmic balance resolution loop
+      while (activeHParticlesCount > 0 && activeOHParticlesCount > 0) {
+        activeHParticlesCount--;
+        activeOHParticlesCount--;
+        accumulatedH2OMoleculesCount++;
+        countNeutralizedH2O++;
+
+        document.getElementById('hudMolecules').textContent = countNeutralizedH2O;
+        addScorePoints(20);
+        triggerToast("Neutralization Collision! H₂O Synthesized +20 XP", "var(--neon-cyan)");
+      }
+
+      refreshCollisionChamberInterface();
+    }
+
+    function purgeMatrixChamberElements() {
+      activeHParticlesCount = 0;
+      activeOHParticlesCount = 0;
+      accumulatedH2OMoleculesCount = 0;
+      refreshCollisionChamberInterface();
+    }
+
+    function refreshCollisionChamberInterface() {
+      document.getElementById('matrixCountH').textContent = activeHParticlesCount;
+      document.getElementById('matrixCountOH').textContent = activeOHParticlesCount;
+      document.getElementById('matrixCountH2O').textContent = accumulatedH2OMoleculesCount;
+
+      const chamber = document.getElementById('ionCollisionChamberBox');
+      const msg = document.getElementById('matrixStateHudMessage');
+      chamber.innerHTML = '';
+
+      for (let i = 0; i < activeHParticlesCount; i++) createFloatingParticleNode(chamber, 'H⁺', 'particle-element h-ion');
+      for (let i = 0; i < activeOHParticlesCount; i++) createFloatingParticleNode(chamber, 'OH⁻', 'particle-element oh-ion');
+      for (let i = 0; i < accumulatedH2OMoleculesCount; i++) createFloatingParticleNode(chamber, 'H₂O', 'particle-element water-compound');
+
+      if (activeHParticlesCount === 0 && activeOHParticlesCount === 0 && accumulatedH2OMoleculesCount > 0) {
+        msg.innerHTML = `🌟 <b>PERFECT NEUTRAL SOLUTION ACHIEVED!</b> All reactive ions are fully bonded. Exothermic heat energy has been released, leaving dissolved salt crystals behind.`;
+        msg.style.borderColor = "var(--neon-green)";
+      } else if (activeHParticlesCount > 0) {
+        msg.innerHTML = `⚠️ <b>SOLUTION STATUS: ACIDIC</b><br>Excess unbonded Hydrogen ions ($H^+$) remain active inside the liquid mixture.`;
+        msg.style.borderColor = "var(--acid-tint)";
+      } else if (activeOHParticlesCount > 0) {
+        msg.innerHTML = `⚠️ <b>SOLUTION STATUS: BASIC / ALKALINE</b><br>Excess unbonded Hydroxide molecules ($OH^-$) dominate the medium.`;
+        msg.style.borderColor = "var(--neon-green)";
+      } else {
+        msg.innerHTML = `🔬 Chamber state empty. Inject an acid or a base to initialize the reaction matrix.`;
+        msg.style.borderColor = "var(--border-reactive)";
+      }
+    }
+
+    function createFloatingParticleNode(parent, text, className) {
+      const node = document.createElement('div');
+      node.className = className;
+      node.textContent = text;
+
+      node.style.left = `${Math.floor(Math.random() * 80) + 5}%`;
+      node.style.top = `${Math.floor(Math.random() * 80) + 5}%`;
+      node.style.animationDelay = `${Math.random() * 2}s`;
+
+      parent.appendChild(node);
+    }
+
+    // =========================================================================
+    // MODULE 4: REAL LIFE APPLICATIONS EXERCISE CORE
+    // =========================================================================
+    const SCENARIOS = {
+      1: {
+        title: "Case study 1: The Painful Ant Bite",
+        text: "During an outdoor study observation, a student is bitten by an ant. The area begins to swell and burn because the ant injected toxic <b>Formic Acid</b> into the skin layers. What remedy should be applied to immediately alleviate the pain?",
+        options: [
+          { text: "Rub the area with mild Baking Soda paste or Calamine lotion.", correct: true, feedback: "Excellent! Baking soda is a mild base (Sodium Hydrogen Carbonate) that neutralizes the acidic toxin inside the skin layer." },
+          { text: "Pour concentrated organic Lemon juice extract over the area.", correct: false, feedback: "Incorrect! Lemon juice contains citric acid. Adding more acid to an already inflamed, acidic chemical sting area increases irritation." }
+        ]
+      },
+      2: {
+        title: "Case study 2: Agricultural Soil Inversion Crisis",
+        text: "A local farm encounters falling crop yields. Soil diagnostics show that excessive use of chemical fertilizers has made the ground highly <b>acidic</b>, preventing plants from absorbing nutrients. How can the farmer safely neutralize the field?",
+        options: [
+          { text: "Treat the field with Quicklime (Calcium Oxide) or Slaked Lime.", correct: true, feedback: "Spot on! Quicklime and slaked lime are basic compounds that counteract and neutralize high soil acidity." },
+          { text: "Spread high-density decaying organic manure across the furrows.", correct: false, feedback: "Incorrect! Decaying organic manure breaks down to release more organic acids into the soil matrix, worsening the acidity." }
+        ]
+      },
+      3: {
+        title: "Case study 3: Industrial Plant Waste Disposal",
+        text: "An electronics assembly factory generates highly <b>acidic liquid waste</b>. If this factory waste is discharged directly into a nearby river, it will kill fish and other aquatic life. How should the factory management handle the waste stream?",
+        options: [
+          { text: "Neutralize the factory waste stream by adding basic substances before disposal.", correct: true, feedback: "Correct! Treating the waste stream with basic compounds neutralizes the solution, protecting river ecosystems." },
+          { text: "Dilute the waste by mixing it with pure vinegar before discharge.", correct: false, feedback: "Incorrect! Vinegar contains acetic acid and will increase the total volume of acidic wastewater entering the eco-channel." }
+        ]
+      }
+    };
+
+    function renderDailyLifeApplicationsModule(vp) {
+      if (currentCaseInstanceId > 3) {
+        vp.innerHTML = `
+          <div style="text-align:center; padding-top:60px;">
+            <div style="font-size:50px; margin-bottom:15px;">🏆</div>
+            <h3 style="font-family:'Orbitron'; font-size:22px; color:var(--neon-green);">All Applied Cases Completed Successfully!</h3>
+            <p style="color:var(--text-dim); margin-top:5px; margin-bottom:20px;">You have mastered all real-world neutralization workflows outlined in Chapter 2.</p>
+            <button class="action-btn" onclick="currentCaseInstanceId=1; routeModule(4);" style="width:auto; padding:10px 25px;">Reset Case Simulator</button>
+          </div>
+        `;
+        return;
+      }
+
+      const activeCase = SCENARIOS[currentCaseInstanceId];
+
+      vp.innerHTML = `
+        <div style="margin-bottom:15px;">
+          <h3 style="color:var(--neon-cyan); font-size:16px; font-family:'Orbitron';">Syllabus Area: Daily Life Applications of Neutralization</h3>
+          <p style="font-size:13px; color:var(--text-dim); margin-top:3px;">Analyze the chemical problem scenarios from everyday life and choose the correct neutralizing agent.</p>
+        </div>
+
+        <div class="story-canvas-box">
+          <h4 style="color:#fff; font-family:'Orbitron'; font-size:15px; margin-bottom:8px;">${activeCase.title}</h4>
+          <p style="font-size:14px; color:rgba(255,255,255,0.85); line-height:1.6;">${activeCase.text}</p>
+
+          <div class="story-options-stack" id="storyCaseOptionsContainer">
+            </div>
+        </div>
+      `;
+
+      const container = document.getElementById('storyCaseOptionsContainer');
+      activeCase.options.forEach(opt => {
+        const row = document.createElement('div');
+        row.className = 'option-node';
+        row.innerHTML = `<strong>${opt.text}</strong>`;
+        row.onclick = () => evaluateCaseAnswer(opt, activeCase);
+        container.appendChild(row);
+      });
+    }
+
+    function evaluateCaseAnswer(selectedOption, activeCaseData) {
+      if (selectedOption.correct) {
+        addScorePoints(30);
+        triggerToast("Correct Answer! +30 XP", "var(--neon-green)");
+        alert(`🎯 SUCCESS!\n\n${selectedOption.feedback}`);
+        currentCaseInstanceId++;
+        renderDailyLifeApplicationsModule(document.getElementById('workbenchDisplayViewport'));
+      } else {
+        triggerToast("Chemical Imbalance Triggered!", "var(--neon-magenta)");
+        alert(`❌ TRY AGAIN:\n\n${selectedOption.feedback}`);
+      }
+    }
+
+    // Initialize initial system module view state
+    routeModule(1);
+  </script>
+</body>
+
+</html>

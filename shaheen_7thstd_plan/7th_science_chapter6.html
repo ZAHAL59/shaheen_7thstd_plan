@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6: Adolescence – Journey of Growth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Fredoka+One&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff6b9d;
+      --purple: #a855f7;
+      --blue: #3b82f6;
+      --teal: #14b8a6;
+      --yellow: #fbbf24;
+      --orange: #f97316;
+      --bg: #0f0a1e;
+      --card: #1a1030;
+      --card2: #1e1535;
+      --text: #f1e6ff;
+      --muted: #9d86c8;
+      --glow-pink: 0 0 20px #ff6b9d55;
+      --glow-purple: 0 0 20px #a855f755;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Starfield bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, #fff8 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 60%, #fff5 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 10%, #fff6 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 45%, #fff4 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 80%, #fff7 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 35%, #fff5 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 70%, #fff6 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      position: relative;
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.9rem;
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 50%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    /* XP Bar */
+    .xp-bar-wrap {
+      max-width: 400px;
+      margin: 0 auto 10px;
+    }
+
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .xp-track {
+      background: #2a1d4a;
+      border-radius: 50px;
+      height: 14px;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      transition: width 0.6s cubic-bezier(.34, 1.56, .64, 1);
+      width: 0%;
+      box-shadow: 0 0 10px #ff6b9d77;
+    }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      color: var(--muted);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      border-color: var(--pink);
+      color: #fff;
+      box-shadow: var(--glow-pink);
+      background: #2a1040;
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff6b9d15, #a855f715);
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      display: none;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 20px 60px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== TOPIC CARDS ===== */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border: 1px solid #2e1d50;
+      border-radius: 20px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink);
+      box-shadow: var(--glow-pink);
+    }
+
+    .topic-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .topic-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .topic-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .topic-card .learn-btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .topic-card .learn-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000a;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card2);
+      border: 1px solid #3d2060;
+      border-radius: 24px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+      animation: popIn 0.3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #3d2060;
+      border: none;
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--pink);
+    }
+
+    .modal h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.6rem;
+      color: var(--pink);
+      margin-bottom: 14px;
+    }
+
+    .modal .content-text {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .modal .content-text strong {
+      color: var(--text);
+    }
+
+    /* AI Response */
+    .ai-response {
+      background: #12082a;
+      border-left: 3px solid var(--purple);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .ai-loading {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--purple);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* ===== QUIZ SECTION ===== */
+    .quiz-container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .quiz-topic-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .topic-pill {
+      background: var(--card);
+      border: 2px solid #2e1d50;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .topic-pill:hover,
+    .topic-pill.selected {
+      border-color: var(--purple);
+      color: #fff;
+      background: #2a1040;
+    }
+
+    .start-quiz-btn {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      border: none;
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      padding: 14px 36px;
+      border-radius: 50px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px #a855f755;
+    }
+
+    .start-quiz-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .start-quiz-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid #2e1d50;
+      border-radius: 20px;
+      padding: 28px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .question-num {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: #12082a;
+      border: 2px solid #2e1d50;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--purple);
+      background: #1e0f3a;
+    }
+
+    .option-btn.correct {
+      border-color: var(--teal);
+      background: #0d2e2e;
+      color: #5eead4;
+    }
+
+    .option-btn.wrong {
+      border-color: #f43f5e;
+      background: #2e0f1a;
+      color: #fda4af;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 14px;
+      background: #12082a;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 3px solid var(--teal);
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      border: none;
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      padding: 12px 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.2s;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Score */
+    .score-card {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--purple);
+      border-radius: 24px;
+      padding: 40px 30px;
+      animation: popIn 0.4s ease;
+    }
+
+    .score-emoji {
+      font-size: 4rem;
+      margin-bottom: 16px;
+    }
+
+    .score-num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3rem;
+      color: var(--pink);
+    }
+
+    .score-label {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ===== BODY EXPLORER ===== */
+    .body-explorer {
+      background: var(--card);
+      border: 1px solid #2e1d50;
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .body-figure-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .figure-container {
+      position: relative;
+      cursor: default;
+    }
+
+    .figure-svg {
+      width: 120px;
+      height: auto;
+    }
+
+    .hotspot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: var(--pink);
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      transition: transform 0.2s;
+      z-index: 10;
+    }
+
+    .hotspot:hover {
+      transform: scale(1.4);
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 #ff6b9d66;
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px #ff6b9d00;
+      }
+    }
+
+    .hotspot-tooltip {
+      position: absolute;
+      background: #1e0f3a;
+      border: 1px solid var(--pink);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 20;
+      color: var(--text);
+      min-width: 160px;
+      text-align: left;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hotspot:hover .hotspot-tooltip {
+      opacity: 1;
+    }
+
+    .figure-label {
+      font-weight: 700;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ===== HYGIENE CHECKLIST ===== */
+    .hygiene-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .hygiene-item {
+      background: var(--card);
+      border: 2px solid #2e1d50;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hygiene-item.checked {
+      border-color: var(--teal);
+      background: #0d2230;
+    }
+
+    .hygiene-item .h-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .hygiene-item .h-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .hygiene-item .checkmark {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--teal);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    .hygiene-item.checked .checkmark {
+      display: flex;
+    }
+
+    /* ===== DIET PLATE ===== */
+    .diet-game {
+      background: var(--card);
+      border: 1px solid #2e1d50;
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .food-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+      min-height: 60px;
+    }
+
+    .food-tag {
+      background: #1e0f3a;
+      border: 2px solid #3d2060;
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .food-tag:hover {
+      border-color: var(--yellow);
+    }
+
+    .food-tag.healthy {
+      border-color: var(--teal);
+      color: #5eead4;
+      background: #0d1a1a;
+    }
+
+    .food-tag.unhealthy {
+      border-color: #f43f5e;
+      color: #fda4af;
+      background: #1a0d14;
+    }
+
+    .food-tag.revealed {
+      pointer-events: none;
+    }
+
+    .plate-feedback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .plate-feedback.good {
+      background: #0d2e2e;
+      border-left: 4px solid var(--teal);
+      color: #5eead4;
+      display: block;
+    }
+
+    .plate-feedback.bad {
+      background: #2e0f1a;
+      border-left: 4px solid #f43f5e;
+      color: #fda4af;
+      display: block;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #3d2060;
+      border-radius: 3px;
+    }
+
+    /* ===== ASK AI BTN ===== */
+    .ask-ai-btn {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      border: none;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ask-ai-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Gender card */
+    .gender-card {
+      background: var(--card);
+      border: 1px solid #2e1d50;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .gender-card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: var(--purple);
+      margin-bottom: 10px;
+    }
+
+    .gender-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="chapter-badge">📘 CHAPTER 6 • CLASS 7</div>
+    <h1>Adolescence: A Stage of<br>Growth & Change 🌱</h1>
+    <p class="hero-sub">Explore, learn, and level up your knowledge!</p>
+    <div class="xp-bar-wrap">
+      <div class="xp-label"><span>⭐ XP Progress</span><span id="xp-text">0 / 100 XP</span></div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xp-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('explore')">🔍 Explore Topics</button>
+    <button class="tab-btn" onclick="showTab('bodymap')">🧬 Body Changes</button>
+    <button class="tab-btn" onclick="showTab('hygiene')">🧼 Hygiene Check</button>
+    <button class="tab-btn" onclick="showTab('diet')">🥗 Diet Builder</button>
+    <button class="tab-btn" onclick="showTab('gender')">🤝 Gender & Respect</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz Me!</button>
+  </div>
+
+  <!-- EXPLORE TOPICS -->
+  <section id="sec-explore" class="section active">
+    <div class="section-header">
+      <h2>🔍 Explore Key Topics</h2>
+      <p>Click any topic to get an AI-powered explanation!</p>
+    </div>
+    <div class="topic-grid">
+      <div class="topic-card">
+        <div class="icon">🌅</div>
+        <h3>What is Adolescence?</h3>
+        <p>The exciting transition from childhood to adulthood — ages 10 to 19.</p>
+        <button class="learn-btn"
+          onclick="openModal('adolescence','What is Adolescence and Puberty? Explain in a fun, engaging way for a 7th grade student. Keep it under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">💪</div>
+        <h3>Physical Changes</h3>
+        <p>Growth spurts, voice changes, and more — your body is transforming!</p>
+        <button class="learn-btn"
+          onclick="openModal('physical','Explain Physical changes during puberty for a 7th grade student in a friendly, educational tone. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">💭</div>
+        <h3>Emotional Changes</h3>
+        <p>Mood swings, new friendships, identity — navigating feelings during adolescence.</p>
+        <button class="learn-btn"
+          onclick="openModal('emotional','Explain Emotional and Social changes during adolescence for a 7th grade student in a friendly tone. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">🧪</div>
+        <h3>Hormones</h3>
+        <p>Tiny chemical messengers that drive big changes in your body and mood.</p>
+        <button class="learn-btn"
+          onclick="openModal('hormones','Explain Hormones and their role during adolescence to a 7th grade student in a simple, fun way. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">🍎</div>
+        <h3>Balanced Diet</h3>
+        <p>Eating right fuels your growing body and sharp mind!</p>
+        <button class="learn-btn"
+          onclick="openModal('diet','Explain importance of Balanced Diet and nutrition during adolescence for a 7th grade student. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">🤝</div>
+        <h3>Gender Sensitivity</h3>
+        <p>Understanding and respecting everyone, regardless of gender.</p>
+        <button class="learn-btn"
+          onclick="openModal('gender','Explain Gender sensitivity and respect for a 7th grade student in a kind, inclusive tone. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY CHANGES MAP -->
+  <section id="sec-bodymap" class="section">
+    <div class="section-header">
+      <h2>🧬 Body Changes Explorer</h2>
+      <p>Hover over the glowing dots to learn about changes during puberty!</p>
+    </div>
+    <div class="body-explorer">
+      <div class="body-figure-wrap">
+
+        <!-- MALE FIGURE -->
+        <div class="figure-container">
+          <svg class="figure-svg" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="22" r="18" fill="#a78bfa" opacity="0.8" />
+            <rect x="32" y="40" width="36" height="60" rx="8" fill="#7c3aed" opacity="0.8" />
+            <rect x="18" y="42" width="16" height="50" rx="7" fill="#7c3aed" opacity="0.7" />
+            <rect x="66" y="42" width="16" height="50" rx="7" fill="#7c3aed" opacity="0.7" />
+            <rect x="33" y="98" width="15" height="62" rx="7" fill="#6d28d9" opacity="0.8" />
+            <rect x="52" y="98" width="15" height="62" rx="7" fill="#6d28d9" opacity="0.8" />
+            <text x="50" y="27" text-anchor="middle" font-size="12" fill="#fff">👦</text>
+          </svg>
+
+          <!-- Hotspots for male -->
+          <div class="hotspot" style="top:0px;left:38px;">
+            <div class="hotspot-tooltip">🧠 <strong>Brain</strong><br>Emotional changes; mood swings begin</div>
+          </div>
+          <div class="hotspot" style="top:32px;left:20px;">
+            <div class="hotspot-tooltip">🔊 <strong>Voice Box</strong><br>Voice deepens and may crack</div>
+          </div>
+          <div class="hotspot" style="top:55px;left:75px;">
+            <div class="hotspot-tooltip">💪 <strong>Muscles</strong><br>Muscles grow larger and stronger</div>
+          </div>
+          <div class="hotspot" style="top:100px;left:45px;">
+            <div class="hotspot-tooltip">📏 <strong>Height</strong><br>Rapid growth spurt occurs</div>
+          </div>
+          <div class="hotspot" style="top:40px;left:45px;">
+            <div class="hotspot-tooltip">❤️ <strong>Chest</strong><br>Shoulders broaden; chest widens</div>
+          </div>
+
+          <div class="figure-label">👦 Boy</div>
+        </div>
+
+        <!-- FEMALE FIGURE -->
+        <div class="figure-container">
+          <svg class="figure-svg" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="22" r="18" fill="#f9a8d4" opacity="0.8" />
+            <path d="M32 40 Q50 35 68 40 L72 100 Q50 115 28 100Z" fill="#ec4899" opacity="0.8" />
+            <rect x="15" y="42" width="15" height="48" rx="7" fill="#ec4899" opacity="0.7" />
+            <rect x="70" y="42" width="15" height="48" rx="7" fill="#ec4899" opacity="0.7" />
+            <rect x="32" y="99" width="15" height="62" rx="7" fill="#be185d" opacity="0.8" />
+            <rect x="53" y="99" width="15" height="62" rx="7" fill="#be185d" opacity="0.8" />
+            <text x="50" y="27" text-anchor="middle" font-size="12" fill="#fff">👧</text>
+          </svg>
+
+          <div class="hotspot" style="top:0px;left:38px;">
+            <div class="hotspot-tooltip">🧠 <strong>Brain</strong><br>Self-awareness; emotional sensitivity</div>
+          </div>
+          <div class="hotspot" style="top:45px;left:5px;">
+            <div class="hotspot-tooltip">🩱 <strong>Hips</strong><br>Hips become wider</div>
+          </div>
+          <div class="hotspot" style="top:40px;left:50px;">
+            <div class="hotspot-tooltip">💗 <strong>Chest</strong><br>Breast development begins</div>
+          </div>
+          <div class="hotspot" style="top:100px;left:45px;">
+            <div class="hotspot-tooltip">📏 <strong>Height</strong><br>Growth spurt often earlier than boys</div>
+          </div>
+          <div class="hotspot" style="top:32px;left:70px;">
+            <div class="hotspot-tooltip">💆 <strong>Skin & Hair</strong><br>Oily skin; acne may appear; body hair grows
+            </div>
+          </div>
+
+          <div class="figure-label">👧 Girl</div>
+        </div>
+      </div>
+
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:10px;">💡 These changes happen to everyone at different
+        times — that's totally normal!</p>
+
+      <button class="ask-ai-btn"
+        onclick="openModal('bodychanges','Describe common physical changes during puberty in both boys and girls for a 7th grade student. Be sensitive, clear and educational. Under 180 words.')">🤖
+        Ask AI for more details</button>
+    </div>
+  </section>
+
+  <!-- HYGIENE CHECKLIST -->
+  <section id="sec-hygiene" class="section">
+    <div class="section-header">
+      <h2>🧼 Personal Hygiene Hero</h2>
+      <p>Check off your daily hygiene habits! Tap each one to mark it done. 💪</p>
+    </div>
+    <div class="hygiene-list">
+      <div class="hygiene-item" onclick="toggleHygiene(this)">
+        <div class="checkmark">✓</div>
+        <div class="h-icon">🪥</div>
+        <div class="h-label">Brush Teeth<br><small style="color:var(--muted);font-size:0.75rem">Twice a day</small>
+        </div>
+      </div>
+      <div class="hygiene-item" onclick="toggleHygiene(this)">
+        <div class="checkmark">✓</div>
+        <div class="h-icon">🚿</div>
+        <div class="h-label">Daily Bath<br><small style="color:var(--muted);font-size:0.75rem">Removes sweat &
+            bacteria</small></div>
+      </div>
+      <div class="hygiene-item" onclick="toggleHygiene(this)">
+        <div class="checkmark">✓</div>
+        <div class="h-icon">🧴</div>
+        <div class="h-label">Clean Face<br><small style="color:var(--muted);font-size:0.75rem">Helps prevent
+            acne</small></div>
+      </div>
+      <div class="hygiene-item" onclick="toggleHygiene(this)">
+        <div class="checkmark">✓</div>
+        <div class="h-icon">✂️</div>
+        <div class="h-label">Trim Nails<br><small style="color:var(--muted);font-size:0.75rem">Prevents germs</small>
+        </div>
+      </div>
+      <div class="hygiene-item" onclick="toggleHygiene(this)">
+        <div class="checkmark">✓</div>
+        <div class="h-icon">👕</div>
+        <div class="h-label">Clean Clothes<br><small style="color:var(--muted);font-size:0.75rem">Fresh &
+            confident</small></div>
+      </div>
+      <div class="hygiene-item" onclick="toggleHygiene(this)">
+        <div class="checkmark">✓</div>
+        <div class="h-icon">💧</div>
+        <div class="h-label">Drink Water<br><small style="color:var(--muted);font-size:0.75rem">8 glasses daily</small>
+        </div>
+      </div>
+      <div class="hygiene-item" onclick="toggleHygiene(this)">
+        <div class="checkmark">✓</div>
+        <div class="h-icon">🛌</div>
+        <div class="h-label">Enough Sleep<br><small style="color:var(--muted);font-size:0.75rem">8–9 hours for
+            teens</small></div>
+      </div>
+      <div class="hygiene-item" onclick="toggleHygiene(this)">
+        <div class="checkmark">✓</div>
+        <div class="h-icon">🏃</div>
+        <div class="h-label">Exercise<br><small style="color:var(--muted);font-size:0.75rem">At least 30 min</small>
+        </div>
+      </div>
+    </div>
+    <div id="hygiene-score"
+      style="margin-top:20px;text-align:center;font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--teal);display:none;">
+    </div>
+  </section>
+
+  <!-- DIET BUILDER -->
+  <section id="sec-diet" class="section">
+    <div class="section-header">
+      <h2>🥗 Diet Builder</h2>
+      <p>Identify which foods are healthy for a growing adolescent!</p>
+    </div>
+    <div class="diet-game">
+      <p style="color:var(--muted);margin-bottom:16px;font-size:0.9rem;">👇 Click each food to reveal if it's part of a
+        balanced diet:</p>
+      <div class="food-items" id="food-grid"></div>
+      <button class="start-quiz-btn" style="margin-top:10px;" onclick="resetDiet()">🔄 Reset</button>
+      <div id="diet-feedback" class="plate-feedback"></div>
+    </div>
+  </section>
+
+  <!-- GENDER & RESPECT -->
+  <section id="sec-gender" class="section">
+    <div class="section-header">
+      <h2>🤝 Gender Sensitivity & Respect</h2>
+      <p>Learn why treating everyone equally matters.</p>
+    </div>
+
+    <div class="gender-card">
+      <h3>🌈 What is Gender Sensitivity?</h3>
+      <p>Gender sensitivity means understanding and respecting people of all genders. It means treating boys, girls, and
+        everyone else with equal dignity and fairness — at home, school, and everywhere!</p>
+    </div>
+
+    <div class="gender-card">
+      <h3>⚖️ Gender Equality</h3>
+      <p>Both boys and girls have the same rights and opportunities. No job, sport, or activity is "only for boys" or
+        "only for girls." Everyone can choose what they love to do!</p>
+    </div>
+
+    <div class="gender-card">
+      <h3>🗣️ Using Respectful Language</h3>
+      <p>The words we use matter. Using kind, respectful language makes everyone feel safe and valued. Avoid teasing or
+        stereotyping based on gender.</p>
+    </div>
+
+    <div class="gender-card">
+      <h3>🏫 At School & Home</h3>
+      <p>Share responsibilities fairly. In group work, include everyone. At home, household tasks should be shared —
+        cooking, cleaning, and helping out isn't just for girls!</p>
+    </div>
+
+    <button class="ask-ai-btn" style="margin-top:10px;"
+      onclick="openModal('gendersensitivity','Explain gender sensitivity and why it is important for 7th grade students. Give 2 real-life examples. Keep it under 200 words.')">🤖
+      Ask AI to explain more</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="sec-quiz" class="section">
+    <div class="section-header">
+      <h2>🎯 Quiz Time!</h2>
+      <p>Test what you've learned. Choose a topic and start!</p>
+    </div>
+    <div class="quiz-container">
+      <div id="quiz-setup">
+        <p style="color:var(--muted);margin-bottom:12px;font-size:0.9rem;">Pick a topic:</p>
+        <div class="quiz-topic-select">
+          <div class="topic-pill selected" data-topic="Adolescence and puberty">🌅 Puberty</div>
+          <div class="topic-pill" data-topic="Physical changes during adolescence">💪 Physical Changes</div>
+          <div class="topic-pill" data-topic="Emotional and social changes in adolescence">💭 Emotions</div>
+          <div class="topic-pill" data-topic="Hormones and their role in adolescence">🧪 Hormones</div>
+          <div class="topic-pill" data-topic="Personal hygiene during adolescence">🧼 Hygiene</div>
+          <div class="topic-pill" data-topic="Balanced diet for adolescents">🍎 Diet</div>
+          <div class="topic-pill" data-topic="Gender sensitivity and respect">🤝 Gender</div>
+        </div>
+        <button class="start-quiz-btn" id="start-quiz-btn" onclick="startQuiz()">🚀 Start Quiz!</button>
+      </div>
+
+      <div id="quiz-area" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modal-bg" onclick="closeModalBg(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 id="modal-title">Learning...</h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    let xp = 0;
+    let currentQuiz = { questions: [], index: 0, score: 0 };
+    let selectedQuizTopic = 'Adolescence and puberty';
+
+    // XP system
+    function addXP(amount) {
+      xp = Math.min(100, xp + amount);
+      document.getElementById('xp-fill').style.width = xp + '%';
+      document.getElementById('xp-text').textContent = xp + ' / 100 XP';
+    }
+
+    // Tab switching
+    function showTab(tab) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Modal
+    const titleMap = {
+      adolescence: 'What is Adolescence?',
+      physical: 'Physical Changes',
+      emotional: 'Emotional & Social Changes',
+      hormones: 'Hormones Explained',
+      diet: 'Balanced Diet',
+      gender: 'Gender Sensitivity',
+      bodychanges: 'Body Changes Details',
+      gendersensitivity: 'Gender Sensitivity Deep Dive'
+    };
+
+    async function openModal(key, prompt) {
+      document.getElementById('modal-bg').classList.add('open');
+      document.getElementById('modal-title').textContent = titleMap[key] || 'Learning...';
+      document.getElementById('modal-body').innerHTML = `
+      <div class="ai-loading">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span style="margin-left:6px;">AI is thinking...</span>
+      </div>`;
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 300,
+            system: 'You are a fun and friendly science teacher for 7th grade students in India. Explain topics clearly, simply, and engagingly. Use emojis occasionally. Never use complex jargon.',
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+        const data = await res.json();
+        const text = data.content?.[0]?.text || 'Sorry, could not load content.';
+        document.getElementById('modal-body').innerHTML = `<div class="ai-response">${text}</div>`;
+        addXP(10);
+      } catch (e) {
+        document.getElementById('modal-body').innerHTML = `<div class="ai-response">⚠️ Could not connect to AI. Please try again.</div>`;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal-bg').classList.remove('open');
+    }
+
+    function closeModalBg(e) {
+      if (e.target === document.getElementById('modal-bg')) closeModal();
+    }
+
+    // Hygiene checklist
+    let hygieneCount = 0;
+    function toggleHygiene(el) {
+      el.classList.toggle('checked');
+      hygieneCount = document.querySelectorAll('.hygiene-item.checked').length;
+      const sc = document.getElementById('hygiene-score');
+      if (hygieneCount > 0) {
+        sc.style.display = 'block';
+        if (hygieneCount >= 7) sc.textContent = '🏆 Hygiene Champion! ' + hygieneCount + '/8 habits!';
+        else if (hygieneCount >= 4) sc.textContent = '👍 Good job! ' + hygieneCount + '/8 habits done!';
+        else sc.textContent = '💪 Keep going! ' + hygieneCount + '/8 habits done!';
+        addXP(2);
+      } else {
+        sc.style.display = 'none';
+      }
+    }
+
+    // Diet builder
+    const foods = [
+      { name: '🥦 Broccoli', healthy: true },
+      { name: '🍕 Pizza', healthy: false },
+      { name: '🥛 Milk', healthy: true },
+      { name: '🍟 Fries', healthy: false },
+      { name: '🍌 Banana', healthy: true },
+      { name: '🥚 Eggs', healthy: true },
+      { name: '🍩 Donut', healthy: false },
+      { name: '🌾 Brown Rice', healthy: true },
+      { name: '🥤 Soda', healthy: false },
+      { name: '🥕 Carrot', healthy: true },
+      { name: '🍫 Chocolate', healthy: false },
+      { name: '🐟 Fish', healthy: true },
+      { name: '🍰 Cake', healthy: false },
+      { name: '🥜 Nuts', healthy: true },
+    ];
+
+    function buildDiet() {
+      const grid = document.getElementById('food-grid');
+      grid.innerHTML = '';
+      foods.forEach(f => {
+        const el = document.createElement('div');
+        el.className = 'food-tag';
+        el.textContent = f.name;
+        el.onclick = () => {
+          if (el.classList.contains('revealed')) return;
+          el.classList.add('revealed');
+          el.classList.add(f.healthy ? 'healthy' : 'unhealthy');
+          el.title = f.healthy ? '✅ Healthy choice!' : '❌ Not ideal for daily diet';
+          checkDiet();
+          addXP(2);
+        };
+        grid.appendChild(el);
+      });
+      document.getElementById('diet-feedback').className = 'plate-feedback';
+    }
+
+    function checkDiet() {
+      const revealed = document.querySelectorAll('.food-tag.revealed');
+      const healthy = document.querySelectorAll('.food-tag.healthy').length;
+      const unhealthy = document.querySelectorAll('.food-tag.unhealthy').length;
+      const fb = document.getElementById('diet-feedback');
+      if (revealed.length >= 6) {
+        if (healthy >= unhealthy) {
+          fb.className = 'plate-feedback good';
+          fb.textContent = '🎉 Great choices! A balanced diet keeps your body energized and strong during adolescence!';
+        } else {
+          fb.className = 'plate-feedback bad';
+          fb.textContent = '⚠️ Too many unhealthy picks! Adolescents need proteins, vitamins, and minerals for healthy growth.';
+        }
+      }
+    }
+
+    function resetDiet() {
+      buildDiet();
+      document.getElementById('diet-feedback').className = 'plate-feedback';
+    }
+
+    buildDiet();
+
+    // Quiz topic pills
+    document.querySelectorAll('.topic-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('selected'));
+        pill.classList.add('selected');
+        selectedQuizTopic = pill.dataset.topic;
+      });
+    });
+
+    // Quiz system
+    async function startQuiz() {
+      document.getElementById('quiz-setup').style.display = 'none';
+      const area = document.getElementById('quiz-area');
+      area.style.display = 'block';
+      area.innerHTML = `<div class="ai-loading"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:8px;">Generating quiz questions...</span></div>`;
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            system: 'You are a quiz generator for 7th grade science students in India. Generate exactly 5 multiple choice questions. Return ONLY valid JSON, no markdown, no explanation. Format: {"questions":[{"q":"question","options":["A","B","C","D"],"answer":0,"explanation":"brief explanation"}]}. Answer index is 0-based.',
+            messages: [{ role: 'user', content: `Generate 5 MCQ questions about: ${selectedQuizTopic} for 7th grade students.` }]
+          })
+        });
+        const data = await res.json();
+        let text = data.content?.[0]?.text || '{}';
+        text = text.replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(text);
+        currentQuiz = { questions: parsed.questions, index: 0, score: 0 };
+        renderQuestion();
+      } catch (e) {
+        area.innerHTML = `<div class="question-card"><p style="color:#fda4af;">⚠️ Failed to load questions. Check your connection and try again.</p><button class="next-btn" onclick="resetQuiz()">↩ Back</button></div>`;
+      }
+    }
+
+    function renderQuestion() {
+      const area = document.getElementById('quiz-area');
+      const q = currentQuiz.questions[currentQuiz.index];
+      area.innerHTML = `
+      <div class="question-card">
+        <div class="question-num">Question ${currentQuiz.index + 1} of ${currentQuiz.questions.length}</div>
+        <div class="question-text">${q.q}</div>
+        <div class="options">
+          ${q.options.map((opt, i) => `<button class="option-btn" onclick="selectAnswer(${i})">${opt}</button>`).join('')}
+        </div>
+        <div id="q-feedback"></div>
+      </div>`;
+    }
+
+    function selectAnswer(idx) {
+      const q = currentQuiz.questions[currentQuiz.index];
+      const btns = document.querySelectorAll('.option-btn');
+      btns.forEach(b => b.disabled = true);
+      btns[idx].classList.add(idx === q.answer ? 'correct' : 'wrong');
+      btns[q.answer].classList.add('correct');
+
+      if (idx === q.answer) { currentQuiz.score++; addXP(15); }
+
+      const fb = document.getElementById('q-feedback');
+      fb.innerHTML = `<div class="explanation">💡 ${q.explanation}</div>
+      <button class="next-btn" onclick="nextQuestion()">${currentQuiz.index < currentQuiz.questions.length - 1 ? 'Next →' : '🏁 Finish'}</button>`;
+    }
+
+    function nextQuestion() {
+      currentQuiz.index++;
+      if (currentQuiz.index < currentQuiz.questions.length) {
+        renderQuestion();
+      } else {
+        showScore();
+      }
+    }
+
+    function showScore() {
+      const pct = (currentQuiz.score / currentQuiz.questions.length) * 100;
+      const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '😊' : '💪';
+      const msg = pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good job! Keep practicing!' : 'Keep studying — you\'ll get there!';
+      document.getElementById('quiz-area').innerHTML = `
+      <div class="score-card">
+        <div class="score-emoji">${emoji}</div>
+        <div class="score-num">${currentQuiz.score}/${currentQuiz.questions.length}</div>
+        <div class="score-label">${msg}</div>
+        <button class="start-quiz-btn" onclick="resetQuiz()">🔄 Try Again</button>
+      </div>`;
+      addXP(20);
+    }
+
+    function resetQuiz() {
+      document.getElementById('quiz-setup').style.display = 'block';
+      document.getElementById('quiz-area').style.display = 'none';
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: Heat Transfer in Nature</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Fredoka+One&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --fire: #ff4500;
+      --orange: #f97316;
+      --yellow: #fbbf24;
+      --amber: #f59e0b;
+      --teal: #14b8a6;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --bg: #0a0a0f;
+      --card: #12100f;
+      --card2: #1a1510;
+      --text: #fef3c7;
+      --muted: #a38060;
+      --glow-fire: 0 0 25px #ff450055;
+      --glow-blue: 0 0 20px #3b82f655;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Heat shimmer bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 40% at 20% 100%, #ff450008 0%, transparent 60%),
+        radial-gradient(ellipse 60% 30% at 80% 100%, #f9731608 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      position: relative;
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--fire), var(--orange));
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.9rem;
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      background: linear-gradient(135deg, var(--fire) 0%, var(--orange) 40%, var(--yellow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    /* XP */
+    .xp-bar-wrap {
+      max-width: 400px;
+      margin: 0 auto 10px;
+    }
+
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .xp-track {
+      background: #1a1000;
+      border-radius: 50px;
+      height: 14px;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--fire), var(--yellow));
+      transition: width 0.6s cubic-bezier(.34, 1.56, .64, 1);
+      width: 0%;
+      box-shadow: 0 0 10px #ff450077;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 20px;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      color: var(--muted);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      border-color: var(--orange);
+      color: #fff;
+      box-shadow: var(--glow-fire);
+      background: #1f0f00;
+    }
+
+    /* SECTIONS */
+    .section {
+      display: none;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 20px 60px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--fire), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* TOPIC CARDS */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border: 1px solid #2a1800;
+      border-radius: 20px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+      box-shadow: var(--glow-fire);
+    }
+
+    .topic-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .topic-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .topic-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .learn-btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: linear-gradient(135deg, var(--fire), var(--orange));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .learn-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000b;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card2);
+      border: 1px solid #3a1800;
+      border-radius: 24px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+      animation: popIn 0.3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #3a1800;
+      border: none;
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--orange);
+    }
+
+    .modal h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.6rem;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+
+    .ai-response {
+      background: #0a0600;
+      border-left: 3px solid var(--orange);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .ai-loading {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* ===== HEAT SIMULATION ===== */
+    .sim-container {
+      background: var(--card);
+      border: 1px solid #2a1800;
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .sim-canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 20px;
+    }
+
+    canvas#heat-canvas {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      background: linear-gradient(180deg, #0a0600 0%, #050300 100%);
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .sim-btn {
+      background: linear-gradient(135deg, var(--fire), var(--orange));
+      border: none;
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.95rem;
+      padding: 10px 22px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sim-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .sim-btn.outline {
+      background: transparent;
+      border: 2px solid var(--orange);
+      color: var(--orange);
+    }
+
+    .sim-btn.outline:hover {
+      background: #1f0f00;
+    }
+
+    /* Sea Breeze Viz */
+    .breeze-container {
+      background: var(--card);
+      border: 1px solid #2a1800;
+      border-radius: 24px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    canvas#breeze-canvas {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .breeze-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .breeze-btn {
+      background: var(--card2);
+      border: 2px solid;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+
+    .breeze-btn.day {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .breeze-btn.day:hover,
+    .breeze-btn.day.active {
+      background: #1a1000;
+      box-shadow: 0 0 15px #fbbf2455;
+    }
+
+    .breeze-btn.night {
+      border-color: var(--blue);
+      color: #93c5fd;
+    }
+
+    .breeze-btn.night:hover,
+    .breeze-btn.night.active {
+      background: #000f1a;
+      box-shadow: 0 0 15px #3b82f655;
+    }
+
+    /* Methods cards */
+    .method-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .method-card {
+      background: var(--card);
+      border: 1px solid #2a1800;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .method-card:hover {
+      border-color: var(--orange);
+      box-shadow: var(--glow-fire);
+      transform: translateY(-3px);
+    }
+
+    .method-card .m-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .method-card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .method-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Temperature guessing game */
+    .temp-game {
+      background: var(--card);
+      border: 1px solid #2a1800;
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .thermometer-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .thermo-unit {
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .thermo-unit:hover {
+      transform: scale(1.05);
+    }
+
+    .thermo-svg {
+      width: 60px;
+      height: 160px;
+    }
+
+    .thermo-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    .thermo-temp {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--yellow);
+      display: none;
+    }
+
+    /* Quiz */
+    .quiz-container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .topic-pill {
+      background: var(--card);
+      border: 2px solid #2a1800;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .topic-pill:hover,
+    .topic-pill.selected {
+      border-color: var(--orange);
+      color: #fff;
+      background: #1f0f00;
+    }
+
+    .start-quiz-btn {
+      background: linear-gradient(135deg, var(--fire), var(--orange));
+      border: none;
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      padding: 14px 36px;
+      border-radius: 50px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto;
+      transition: all 0.3s;
+      box-shadow: var(--glow-fire);
+    }
+
+    .start-quiz-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid #2a1800;
+      border-radius: 20px;
+      padding: 28px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .question-num {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: #0a0600;
+      border: 2px solid #2a1800;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--orange);
+      background: #1f0f00;
+    }
+
+    .option-btn.correct {
+      border-color: var(--teal);
+      background: #0a1f1f;
+      color: #5eead4;
+    }
+
+    .option-btn.wrong {
+      border-color: #f43f5e;
+      background: #1f0808;
+      color: #fda4af;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 14px;
+      background: #0a0600;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 3px solid var(--teal);
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, var(--fire), var(--orange));
+      border: none;
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      padding: 12px 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.2s;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .score-card {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--orange);
+      border-radius: 24px;
+      padding: 40px 30px;
+      animation: popIn 0.4s ease;
+    }
+
+    .score-emoji {
+      font-size: 4rem;
+      margin-bottom: 16px;
+    }
+
+    .score-num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3rem;
+      color: var(--orange);
+    }
+
+    .score-label {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .ask-ai-btn {
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      border: none;
+      color: #000;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ask-ai-btn:hover {
+      transform: scale(1.05);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #3a1800;
+      border-radius: 3px;
+    }
+
+    .quiz-topic-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="chapter-badge">🔥 CHAPTER 7 • CLASS 7</div>
+    <h1>Heat Transfer<br>in Nature 🌡️</h1>
+    <p class="hero-sub">Discover how heat moves through conduction, convection & radiation!</p>
+    <div class="xp-bar-wrap">
+      <div class="xp-label"><span>🔥 XP Earned</span><span id="xp-text">0 / 100 XP</span></div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xp-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('explore')">🔍 Explore Topics</button>
+    <button class="tab-btn" onclick="showTab('methods')">🔥 3 Methods</button>
+    <button class="tab-btn" onclick="showTab('simulate')">⚗️ Heat Lab</button>
+    <button class="tab-btn" onclick="showTab('breeze')">🌊 Sea & Land Breeze</button>
+    <button class="tab-btn" onclick="showTab('temp')">🌡️ Temperature Game</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz Me!</button>
+  </div>
+
+  <!-- EXPLORE TOPICS -->
+  <section id="sec-explore" class="section active">
+    <div class="section-header">
+      <h2>🔍 Explore Key Topics</h2>
+      <p>Tap any topic for an AI-powered explanation!</p>
+    </div>
+    <div class="topic-grid">
+      <div class="topic-card">
+        <div class="icon">🌡️</div>
+        <h3>Heat & Temperature</h3>
+        <p>What's the difference? Heat is energy, temperature is how hot or cold something is.</p>
+        <button class="learn-btn"
+          onclick="openModal('heat','Explain the difference between Heat and Temperature for a 7th grade science student in India. Use simple, fun language. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">📏</div>
+        <h3>Measuring Temperature</h3>
+        <p>Thermometers and scales — Celsius, Fahrenheit, and Kelvin.</p>
+        <button class="learn-btn"
+          onclick="openModal('measure','Explain how temperature is measured using thermometers, and explain Celsius and Fahrenheit scales for a 7th grade student. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">🫕</div>
+        <h3>Conduction</h3>
+        <p>Heat transfer through direct contact — like a metal spoon in hot soup!</p>
+        <button class="learn-btn"
+          onclick="openModal('conduction','Explain Conduction (heat transfer) for a 7th grade student with a fun daily-life example. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">🫧</div>
+        <h3>Convection</h3>
+        <p>Heat travels through fluids (liquids & gases) — like boiling water!</p>
+        <button class="learn-btn"
+          onclick="openModal('convection','Explain Convection (heat transfer) for a 7th grade student with a daily-life example. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">☀️</div>
+        <h3>Radiation</h3>
+        <p>Heat travels through empty space — like warmth from the Sun!</p>
+        <button class="learn-btn"
+          onclick="openModal('radiation','Explain Radiation (heat transfer) for a 7th grade student with a fun example. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">🌊</div>
+        <h3>Sea & Land Breeze</h3>
+        <p>Why does wind blow from sea to land in day, and back at night?</p>
+        <button class="learn-btn"
+          onclick="openModal('breeze','Explain Sea Breeze and Land Breeze for a 7th grade student using convection concept. Under 150 words.')">✨
+          Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 METHODS -->
+  <section id="sec-methods" class="section">
+    <div class="section-header">
+      <h2>🔥 Three Methods of Heat Transfer</h2>
+      <p>Click each card to learn the method in detail!</p>
+    </div>
+    <div class="method-cards">
+      <div class="method-card"
+        onclick="openModal('conduction_deep','Explain Conduction in heat transfer deeply for a 7th grade student. Include: definition, how it works at particle level, good and bad conductors, 3 daily life examples. Under 200 words.')">
+        <div class="m-icon">🫕</div>
+        <h3>Conduction</h3>
+        <p>Heat passes from particle to particle through direct contact. Common in solids.</p>
+        <br>
+        <p style="font-size:0.78rem;color:var(--orange);">Examples: Metal spoon, iron, cooking pan</p>
+      </div>
+      <div class="method-card"
+        onclick="openModal('convection_deep','Explain Convection in heat transfer deeply for a 7th grade student. Include: definition, how convection currents form, why it happens in liquids and gases, 3 examples. Under 200 words.')">
+        <div class="m-icon">🫧</div>
+        <h3>Convection</h3>
+        <p>Heat travels through the movement of fluid (liquid or gas) creating convection currents.</p>
+        <br>
+        <p style="font-size:0.78rem;color:var(--orange);">Examples: Boiling water, hot air balloon, sea breeze</p>
+      </div>
+      <div class="method-card"
+        onclick="openModal('radiation_deep','Explain Radiation in heat transfer deeply for a 7th grade student. Include: definition, how it differs from conduction and convection, what electromagnetic waves are simply, 3 examples. Under 200 words.')">
+        <div class="m-icon">☀️</div>
+        <h3>Radiation</h3>
+        <p>Heat travels as electromagnetic waves — no medium needed! Works in vacuum.</p>
+        <br>
+        <p style="font-size:0.78rem;color:var(--orange);">Examples: Sun's warmth, campfire, infrared heater</p>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;background:var(--card);border:1px solid #2a1800;border-radius:18px;padding:20px;">
+      <h3 style="font-family:'Fredoka One',cursive;color:var(--yellow);margin-bottom:12px;">⚡ Quick Comparison</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:0.82rem;">
+        <div style="background:#1a0a00;border-radius:12px;padding:12px;">
+          <div style="font-size:1.5rem;margin-bottom:6px;">🫕</div>
+          <strong style="color:var(--orange);">Conduction</strong><br>
+          <span style="color:var(--muted);">Needs direct contact<br>Works in solids</span>
+        </div>
+        <div style="background:#1a0a00;border-radius:12px;padding:12px;">
+          <div style="font-size:1.5rem;margin-bottom:6px;">🫧</div>
+          <strong style="color:var(--orange);">Convection</strong><br>
+          <span style="color:var(--muted);">Fluid movement<br>Liquids & gases</span>
+        </div>
+        <div style="background:#1a0a00;border-radius:12px;padding:12px;">
+          <div style="font-size:1.5rem;margin-bottom:6px;">☀️</div>
+          <strong style="color:var(--orange);">Radiation</strong><br>
+          <span style="color:var(--muted);">No medium needed<br>Travels in vacuum</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEAT LAB SIMULATION -->
+  <section id="sec-simulate" class="section">
+    <div class="section-header">
+      <h2>⚗️ Heat Transfer Lab</h2>
+      <p>Watch particles heat up and transfer energy!</p>
+    </div>
+    <div class="sim-container">
+      <div class="sim-canvas-wrap">
+        <canvas id="heat-canvas" width="500" height="280"></canvas>
+      </div>
+      <div style="text-align:center;color:var(--muted);font-size:0.85rem;margin-bottom:16px;" id="sim-desc">
+        Choose a method to visualize 👇
+      </div>
+      <div class="sim-controls">
+        <button class="sim-btn" onclick="runSim('conduction')">🫕 Conduction</button>
+        <button class="sim-btn" onclick="runSim('convection')">🫧 Convection</button>
+        <button class="sim-btn" onclick="runSim('radiation')">☀️ Radiation</button>
+        <button class="sim-btn outline" onclick="clearSim()">⬛ Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEA BREEZE -->
+  <section id="sec-breeze" class="section">
+    <div class="section-header">
+      <h2>🌊 Sea Breeze & Land Breeze</h2>
+      <p>Understand why coastal winds change direction day and night!</p>
+    </div>
+    <div class="breeze-container">
+      <canvas id="breeze-canvas" width="700" height="320"></canvas>
+      <div class="breeze-controls">
+        <button class="breeze-btn day active" id="day-btn" onclick="setBreezeMode('day')">☀️ Day (Sea Breeze)</button>
+        <button class="breeze-btn night" id="night-btn" onclick="setBreezeMode('night')">🌙 Night (Land Breeze)</button>
+      </div>
+      <div id="breeze-desc"
+        style="margin-top:14px;padding:14px;background:#0a0600;border-radius:12px;font-size:0.88rem;color:var(--muted);line-height:1.7;border-left:3px solid var(--orange);">
+        <strong style="color:var(--orange);">☀️ Day — Sea Breeze:</strong> Land heats up faster than sea. Hot air over
+        land rises (convection). Cool air from the sea rushes in to fill the gap → Sea Breeze blows from sea to land!
+      </div>
+      <button class="ask-ai-btn"
+        onclick="openModal('breeze_deep','Explain Sea Breeze and Land Breeze to a 7th grade student using diagrams described in text. Include why land heats faster, convection currents, and time of day. Under 200 words.')">🤖
+        Ask AI to explain more</button>
+    </div>
+  </section>
+
+  <!-- TEMPERATURE GAME -->
+  <section id="sec-temp" class="section">
+    <div class="section-header">
+      <h2>🌡️ Temperature Guessing Game</h2>
+      <p>Guess the temperature of everyday things! Click a thermometer to reveal the answer.</p>
+    </div>
+    <div class="temp-game">
+      <div class="thermometer-wrap" id="thermo-wrap"></div>
+      <button class="start-quiz-btn" onclick="buildThermoGame()">🔄 New Round</button>
+      <div id="thermo-score"
+        style="text-align:center;font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--yellow);margin-top:14px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="sec-quiz" class="section">
+    <div class="section-header">
+      <h2>🎯 Quiz Time!</h2>
+      <p>AI-generated questions. Pick a topic and go!</p>
+    </div>
+    <div class="quiz-container">
+      <div id="quiz-setup">
+        <p style="color:var(--muted);margin-bottom:12px;font-size:0.9rem;">Pick a topic:</p>
+        <div class="quiz-topic-select">
+          <div class="topic-pill selected" data-topic="Heat and temperature difference">🌡️ Heat & Temp</div>
+          <div class="topic-pill" data-topic="Conduction heat transfer">🫕 Conduction</div>
+          <div class="topic-pill" data-topic="Convection heat transfer">🫧 Convection</div>
+          <div class="topic-pill" data-topic="Radiation heat transfer">☀️ Radiation</div>
+          <div class="topic-pill" data-topic="Sea breeze and land breeze">🌊 Sea Breeze</div>
+          <div class="topic-pill" data-topic="Daily life examples of heat transfer">🏠 Daily Life</div>
+        </div>
+        <button class="start-quiz-btn" onclick="startQuiz()">🚀 Start Quiz!</button>
+      </div>
+      <div id="quiz-area" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modal-bg" onclick="closeModalBg(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 id="modal-title">Loading...</h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // XP
+    let xp = 0;
+    function addXP(n) {
+      xp = Math.min(100, xp + n);
+      document.getElementById('xp-fill').style.width = xp + '%';
+      document.getElementById('xp-text').textContent = xp + ' / 100 XP';
+    }
+
+    // Tabs
+    function showTab(tab) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Modal
+    const titleMap = {
+      heat: 'Heat & Temperature',
+      measure: 'Measuring Temperature',
+      conduction: 'Conduction Explained',
+      convection: 'Convection Explained',
+      radiation: 'Radiation Explained',
+      breeze: 'Sea & Land Breeze',
+      conduction_deep: 'Deep Dive: Conduction',
+      convection_deep: 'Deep Dive: Convection',
+      radiation_deep: 'Deep Dive: Radiation',
+      breeze_deep: 'Sea & Land Breeze Deep Dive',
+    };
+
+    async function openModal(key, prompt) {
+      document.getElementById('modal-bg').classList.add('open');
+      document.getElementById('modal-title').textContent = titleMap[key] || 'Learning...';
+      document.getElementById('modal-body').innerHTML = `<div class="ai-loading"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:8px;">AI is thinking...</span></div>`;
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 350,
+            system: 'You are an enthusiastic science teacher for 7th grade students in India. Explain topics clearly, with examples from daily Indian life. Use emojis occasionally. Keep language simple and fun.',
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+        const data = await res.json();
+        const text = data.content?.[0]?.text || 'Sorry, could not load.';
+        document.getElementById('modal-body').innerHTML = `<div class="ai-response">${text}</div>`;
+        addXP(10);
+      } catch (e) {
+        document.getElementById('modal-body').innerHTML = `<div class="ai-response">⚠️ Could not connect to AI. Please check your connection.</div>`;
+      }
+    }
+
+    function closeModal() { document.getElementById('modal-bg').classList.remove('open'); }
+    function closeModalBg(e) { if (e.target === document.getElementById('modal-bg')) closeModal(); }
+
+    // ===== HEAT SIMULATION =====
+    const hCanvas = document.getElementById('heat-canvas');
+    const hCtx = hCanvas.getContext('2d');
+    let simAnim = null;
+    let particles = [];
+
+    function clearSim() {
+      cancelAnimationFrame(simAnim);
+      hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+      particles = [];
+      document.getElementById('sim-desc').textContent = 'Choose a method to visualize 👇';
+    }
+
+    function runSim(method) {
+      clearSim();
+      if (method === 'conduction') runConduction();
+      else if (method === 'convection') runConvection();
+      else runRadiation();
+    }
+
+    // CONDUCTION: particles in a bar, heat spreads
+    function runConduction() {
+      document.getElementById('sim-desc').textContent = '🫕 Conduction: Heat spreading through a metal bar from left to right';
+      const W = hCanvas.width, H = hCanvas.height;
+      const cols = 20, rows = 5;
+      const cx = W / cols, cy = H / rows;
+      particles = [];
+      for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+        particles.push({ x: cx * c + cx / 2, y: cy * r + cy / 2, heat: c === 0 ? 1 : 0, col: c, row: r });
+      }
+      let t = 0;
+      function draw() {
+        hCtx.clearRect(0, 0, W, H);
+        // Spread heat
+        t++;
+        if (t % 6 === 0) {
+          const next = particles.map(p => ({ ...p }));
+          for (let p of next) {
+            const left = particles.find(q => q.col === p.col - 1 && q.row === p.row);
+            if (left) p.heat = Math.min(1, p.heat + left.heat * 0.08);
+          }
+          particles = next;
+        }
+        for (let p of particles) {
+          const r = Math.floor(255 * p.heat);
+          const g = Math.floor(60 * (1 - p.heat));
+          const b = Math.floor(50 * (1 - p.heat));
+          hCtx.fillStyle = `rgb(${r},${g},${b})`;
+          hCtx.beginPath();
+          hCtx.arc(p.x, p.y, cx * 0.4, 0, Math.PI * 2);
+          hCtx.fill();
+          // vibrate hot particles
+          if (p.heat > 0.3) {
+            const ox = (Math.random() - 0.5) * p.heat * 4;
+            const oy = (Math.random() - 0.5) * p.heat * 4;
+            hCtx.fillStyle = `rgba(255,200,0,${p.heat * 0.5})`;
+            hCtx.beginPath();
+            hCtx.arc(p.x + ox, p.y + oy, cx * 0.2, 0, Math.PI * 2);
+            hCtx.fill();
+          }
+        }
+        // Label
+        hCtx.fillStyle = '#fbbf24aa'; hCtx.font = 'bold 13px Nunito';
+        hCtx.fillText('🔥 Heat Source', 8, H - 10);
+        hCtx.fillText('→ Heat spreads right', 150, H - 10);
+        simAnim = requestAnimationFrame(draw);
+      }
+      draw();
+      addXP(5);
+    }
+
+    // CONVECTION: rising hot particles
+    function runConvection() {
+      document.getElementById('sim-desc').textContent = '🫧 Convection: Hot fluid rises, cool fluid sinks — forming currents!';
+      const W = hCanvas.width, H = hCanvas.height;
+      particles = Array.from({ length: 80 }, (_, i) => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vy: 0, vx: (Math.random() - 0.5) * 0.5,
+        heat: Math.random() < 0.3 ? 1 : 0,
+        size: 4 + Math.random() * 3
+      }));
+      function draw() {
+        hCtx.clearRect(0, 0, W, H);
+        // Heat source at bottom
+        hCtx.fillStyle = '#ff450022';
+        hCtx.fillRect(0, H - 40, W, 40);
+        hCtx.fillStyle = '#f97316'; hCtx.font = 'bold 13px Nunito';
+        hCtx.fillText('🔥 Heat Source (bottom)', 10, H - 12);
+        for (let p of particles) {
+          // if near bottom, heat up
+          if (p.y > H - 50) p.heat = Math.min(1, p.heat + 0.02);
+          // hot rises, cold sinks
+          const buoyancy = p.heat > 0.5 ? -1.5 : 0.4;
+          p.vy += buoyancy * 0.05;
+          p.vy *= 0.98;
+          p.x += p.vx; p.y += p.vy;
+          // cool at top
+          if (p.y < 30) { p.heat = Math.max(0, p.heat - 0.05); p.vy *= -0.5; }
+          if (p.y > H) p.y = H;
+          if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+          // cool down
+          p.heat = Math.max(0, p.heat - 0.001);
+          const r = Math.floor(80 + 175 * p.heat), g = Math.floor(80 * (1 - p.heat)), b = Math.floor(200 * (1 - p.heat));
+          hCtx.globalAlpha = 0.85;
+          hCtx.fillStyle = `rgb(${r},${g},${b})`;
+          hCtx.beginPath();
+          hCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          hCtx.fill();
+        }
+        hCtx.globalAlpha = 1;
+        hCtx.fillStyle = '#93c5fd99'; hCtx.font = 'bold 12px Nunito';
+        hCtx.fillText('❄️ Cool air sinks', W - 160, 30);
+        hCtx.fillStyle = '#fca5a599';
+        hCtx.fillText('🔴 Hot air rises', W - 160, 50);
+        simAnim = requestAnimationFrame(draw);
+      }
+      draw();
+      addXP(5);
+    }
+
+    // RADIATION: rays from sun
+    function runRadiation() {
+      document.getElementById('sim-desc').textContent = '☀️ Radiation: Heat energy travels as waves from the sun — no medium needed!';
+      const W = hCanvas.width, H = hCanvas.height;
+      let t = 0;
+      const rays = Array.from({ length: 12 }, (_, i) => ({ angle: i * (Math.PI * 2 / 12), len: 0 }));
+      function draw() {
+        hCtx.clearRect(0, 0, W, H);
+        t++;
+        // Sun
+        const sx = 80, sy = H / 2;
+        // Glow
+        const grad = hCtx.createRadialGradient(sx, sy, 10, sx, sy, 60);
+        grad.addColorStop(0, '#fbbf24cc');
+        grad.addColorStop(1, 'transparent');
+        hCtx.fillStyle = grad; hCtx.beginPath(); hCtx.arc(sx, sy, 60, 0, Math.PI * 2); hCtx.fill();
+        hCtx.fillStyle = '#fbbf24'; hCtx.beginPath(); hCtx.arc(sx, sy, 25, 0, Math.PI * 2); hCtx.fill();
+        hCtx.fillStyle = '#0a0600'; hCtx.font = '1.4rem Nunito'; hCtx.fillText('☀️', sx - 14, sy + 8);
+        // Animate rays
+        for (let r of rays) {
+          r.len = ((r.len + (t % 3 === 0 ? 4 : 0)) % (W - 100));
+          const x1 = sx + Math.cos(r.angle) * 30, y1 = sy + Math.sin(r.angle) * 30;
+          const x2 = sx + Math.cos(r.angle) * (60 + r.len), y2 = sy + Math.sin(r.angle) * (60 + r.len);
+          const wavelen = 20, amp = 4;
+          hCtx.beginPath();
+          hCtx.strokeStyle = `rgba(251,191,36,${0.3 + 0.4 * Math.sin(t * 0.05 + r.angle)})`;
+          hCtx.lineWidth = 2;
+          let prev = { x: x1, y: y1 };
+          hCtx.moveTo(prev.x, prev.y);
+          for (let d = 0; d < r.len; d += 3) {
+            const px = sx + Math.cos(r.angle) * (60 + d) + Math.sin(r.angle) * amp * Math.sin(d / wavelen * Math.PI * 2);
+            const py = sy + Math.sin(r.angle) * (60 + d) + Math.cos(r.angle) * amp * Math.sin(d / wavelen * Math.PI * 2);
+            if (px < 0 || px > W || py < 0 || py > H) break;
+            hCtx.lineTo(px, py);
+          }
+          hCtx.stroke();
+        }
+        // Object receiving heat
+        hCtx.fillStyle = '#2a1000';
+        hCtx.fillRect(W - 80, H / 2 - 40, 60, 80);
+        hCtx.fillStyle = '#f9731688';
+        hCtx.fillRect(W - 80, H / 2 - 40, 60, 80);
+        hCtx.fillStyle = '#fff'; hCtx.font = '1.5rem Nunito';
+        hCtx.fillText('🧱', W - 72, H / 2 + 12);
+        hCtx.fillStyle = '#fbbf24aa'; hCtx.font = 'bold 12px Nunito';
+        hCtx.fillText('No medium needed!', W - 170, H - 14);
+        simAnim = requestAnimationFrame(draw);
+      }
+      draw();
+      addXP(5);
+    }
+
+    // ===== SEA BREEZE =====
+    const bCanvas = document.getElementById('breeze-canvas');
+    const bCtx = bCanvas.getContext('2d');
+    let breezeMode = 'day';
+    let breezeAnims = [];
+    let breezeRaf;
+
+    function setBreezeMode(mode) {
+      breezeMode = mode;
+      document.getElementById('day-btn').classList.toggle('active', mode === 'day');
+      document.getElementById('night-btn').classList.toggle('active', mode === 'night');
+      const desc = document.getElementById('breeze-desc');
+      if (mode === 'day') {
+        desc.innerHTML = '<strong style="color:var(--orange);">☀️ Day — Sea Breeze:</strong> Land heats up faster than sea. Hot air over land rises (convection). Cool air from the sea rushes in to fill the gap → Sea Breeze blows from <em>sea to land</em>!';
+      } else {
+        desc.innerHTML = '<strong style="color:#93c5fd;">🌙 Night — Land Breeze:</strong> At night, land cools faster than sea. Hot air over the sea rises. Cool air from land moves to sea → Land Breeze blows from <em>land to sea</em>!';
+      }
+      drawBreeze();
+      addXP(3);
+    }
+
+    function drawBreeze() {
+      const W = bCanvas.width, H = bCanvas.height;
+      bCtx.clearRect(0, 0, W, H);
+      const isDay = breezeMode === 'day';
+
+      // Sky
+      const skyGrad = bCtx.createLinearGradient(0, 0, 0, H * 0.6);
+      if (isDay) { skyGrad.addColorStop(0, '#1e3a5f'); skyGrad.addColorStop(1, '#4a90d9'); }
+      else { skyGrad.addColorStop(0, '#020510'); skyGrad.addColorStop(1, '#0a1a35'); }
+      bCtx.fillStyle = skyGrad; bCtx.fillRect(0, 0, W, H * 0.6);
+
+      // Sun / Moon
+      if (isDay) {
+        bCtx.fillStyle = '#fbbf24'; bCtx.beginPath(); bCtx.arc(W * 0.85, 60, 28, 0, Math.PI * 2); bCtx.fill();
+        const sg = bCtx.createRadialGradient(W * 0.85, 60, 10, W * 0.85, 60, 50);
+        sg.addColorStop(0, '#fbbf2466'); sg.addColorStop(1, 'transparent');
+        bCtx.fillStyle = sg; bCtx.beginPath(); bCtx.arc(W * 0.85, 60, 50, 0, Math.PI * 2); bCtx.fill();
+      } else {
+        bCtx.fillStyle = '#e2e8f0'; bCtx.beginPath(); bCtx.arc(W * 0.85, 60, 22, 0, Math.PI * 2); bCtx.fill();
+        for (let i = 0; i < 15; i++) {
+          bCtx.fillStyle = 'rgba(255,255,255,0.6)';
+          bCtx.beginPath();
+          bCtx.arc(Math.random() * W * 0.7, Math.random() * 80, 1.5, 0, Math.PI * 2);
+          bCtx.fill();
+        }
+      }
+
+      // Land
+      const landColor = isDay ? '#8B4513' : '#3d1f0a';
+      bCtx.fillStyle = landColor;
+      bCtx.fillRect(0, H * 0.6, W * 0.55, H * 0.4);
+
+      // Sea
+      const seaGrad = bCtx.createLinearGradient(W * 0.55, H * 0.6, W * 0.55, H);
+      seaGrad.addColorStop(0, isDay ? '#0077b6' : '#023e7d');
+      seaGrad.addColorStop(1, isDay ? '#023e7d' : '#01133a');
+      bCtx.fillStyle = seaGrad;
+      bCtx.fillRect(W * 0.55, H * 0.6, W * 0.45, H * 0.4);
+
+      // Shoreline
+      bCtx.fillStyle = '#c2a87a';
+      bCtx.fillRect(W * 0.53, H * 0.6 - 4, W * 0.04, H * 0.4 + 4);
+
+      // Labels
+      bCtx.font = 'bold 14px Nunito';
+      bCtx.fillStyle = '#fff8';
+      bCtx.fillText('🏠 LAND', 20, H * 0.6 + 30);
+      bCtx.fillText('🌊 SEA', W * 0.65, H * 0.6 + 30);
+
+      // Temperature labels
+      bCtx.font = 'bold 12px Nunito';
+      if (isDay) {
+        bCtx.fillStyle = '#fca5a5'; bCtx.fillText('HOT', W * 0.22, H * 0.6 - 8);
+        bCtx.fillStyle = '#93c5fd'; bCtx.fillText('COOL', W * 0.68, H * 0.6 - 8);
+      } else {
+        bCtx.fillStyle = '#93c5fd'; bCtx.fillText('COOL', W * 0.2, H * 0.6 - 8);
+        bCtx.fillStyle = '#fca5a5'; bCtx.fillText('WARM', W * 0.67, H * 0.6 - 8);
+      }
+
+      // Arrow (wind direction)
+      bCtx.strokeStyle = isDay ? '#fbbf24' : '#93c5fd';
+      bCtx.lineWidth = 3;
+      const arrowY = H * 0.45;
+      // isDay: sea(right) → land(left), i.e. right to left
+      // night: land(left) → sea(right)
+      const ax1 = isDay ? W * 0.82 : W * 0.22;
+      const ax2 = isDay ? W * 0.22 : W * 0.82;
+      bCtx.beginPath(); bCtx.moveTo(ax1, arrowY); bCtx.lineTo(ax2, arrowY);
+      bCtx.stroke();
+      // arrowhead
+      const dir = isDay ? -1 : 1;
+      bCtx.beginPath();
+      bCtx.moveTo(ax2, arrowY);
+      bCtx.lineTo(ax2 - dir * 16, arrowY - 10);
+      bCtx.moveTo(ax2, arrowY);
+      bCtx.lineTo(ax2 - dir * 16, arrowY + 10);
+      bCtx.stroke();
+
+      // Rising air arrows over hot area
+      const hotX = isDay ? W * 0.28 : W * 0.72;
+      bCtx.strokeStyle = '#fca5a5'; bCtx.lineWidth = 2;
+      for (let i = -1; i <= 1; i++) {
+        bCtx.beginPath();
+        bCtx.moveTo(hotX + i * 20, H * 0.58);
+        bCtx.lineTo(hotX + i * 20, H * 0.35);
+        bCtx.stroke();
+        bCtx.beginPath();
+        bCtx.moveTo(hotX + i * 20, H * 0.35);
+        bCtx.lineTo(hotX + i * 20 - 8, H * 0.42);
+        bCtx.moveTo(hotX + i * 20, H * 0.35);
+        bCtx.lineTo(hotX + i * 20 + 8, H * 0.42);
+        bCtx.stroke();
+      }
+
+      // Wind label
+      bCtx.font = 'bold 13px Nunito';
+      bCtx.fillStyle = isDay ? '#fbbf24' : '#93c5fd';
+      const windLabel = isDay ? '💨 Sea Breeze (Sea → Land)' : '💨 Land Breeze (Land → Sea)';
+      bCtx.fillText(windLabel, W / 2 - 100, arrowY - 14);
+    }
+
+    drawBreeze();
+
+    // ===== TEMPERATURE GAME =====
+    const thermoItems = [
+      { label: 'Hot Tea', emoji: '☕', temp: 80, unit: '°C', hint: 'boiling just under' },
+      { label: 'Human Body', emoji: '🧑', temp: 37, unit: '°C', hint: 'normal body temp' },
+      { label: 'Ice Cream', emoji: '🍦', temp: -10, unit: '°C', hint: 'freezing cold!' },
+      { label: 'Sunny Day', emoji: '☀️', temp: 35, unit: '°C', hint: 'summer afternoon' },
+      { label: 'Fridge', emoji: '🧊', temp: 4, unit: '°C', hint: 'keeps food fresh' },
+      { label: 'Boiling Water', emoji: '💧', temp: 100, unit: '°C', hint: 'water boiling point' },
+      { label: 'Room Temp', emoji: '🏠', temp: 25, unit: '°C', hint: 'comfortable indoors' },
+      { label: 'Desert Noon', emoji: '🏜️', temp: 50, unit: '°C', hint: 'extremely hot' },
+    ];
+
+    let thermoScore = 0;
+    let thermoRevealed = 0;
+
+    function buildThermoGame() {
+      thermoScore = 0; thermoRevealed = 0;
+      document.getElementById('thermo-score').textContent = '';
+      const shuffled = [...thermoItems].sort(() => Math.random() - 0.5).slice(0, 5);
+      const wrap = document.getElementById('thermo-wrap');
+      wrap.innerHTML = '';
+      shuffled.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'thermo-unit';
+        div.innerHTML = `
+      <svg class="thermo-svg" viewBox="0 0 60 160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="22" y="10" width="16" height="100" rx="8" fill="#1a0a00" stroke="#f97316" stroke-width="2"/>
+        <circle cx="30" cy="130" r="18" fill="#1a0a00" stroke="#f97316" stroke-width="2"/>
+        <rect x="25" y="100" width="10" height="10" rx="0" fill="#f97316" id="fill-${item.label.replace(/\s/g, '')}"/>
+        <circle cx="30" cy="130" r="13" fill="#f97316" opacity="0.9"/>
+        <text x="30" y="135" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">?</text>
+      </svg>
+      <div class="thermo-label">${item.emoji} ${item.label}</div>
+      <div class="thermo-temp" id="temp-${item.label.replace(/\s/g, '')}">${item.temp}${item.unit}</div>
+      <div style="font-size:0.72rem;color:var(--muted);margin-top:3px;">${item.hint}</div>
+    `;
+        div.onclick = () => {
+          const tid = item.label.replace(/\s/g, '');
+          const td = document.getElementById('temp-' + tid);
+          if (td.style.display === 'block') return;
+          td.style.display = 'block';
+          thermoRevealed++;
+          addXP(5);
+          if (thermoRevealed >= shuffled.length) {
+            document.getElementById('thermo-score').textContent = '🎉 All revealed! Great exploration!';
+          }
+        };
+        wrap.appendChild(div);
+      });
+    }
+
+    buildThermoGame();
+
+    // ===== QUIZ =====
+    let selectedQuizTopic = 'Heat and temperature difference';
+    let currentQuiz = { questions: [], index: 0, score: 0 };
+
+    document.querySelectorAll('.topic-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('selected'));
+        pill.classList.add('selected');
+        selectedQuizTopic = pill.dataset.topic;
+      });
+    });
+
+    async function startQuiz() {
+      document.getElementById('quiz-setup').style.display = 'none';
+      const area = document.getElementById('quiz-area');
+      area.style.display = 'block';
+      area.innerHTML = `<div class="ai-loading"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:8px;">Generating quiz questions...</span></div>`;
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            system: 'You are a quiz generator for 7th grade science students in India. Generate exactly 5 multiple choice questions. Return ONLY valid JSON, no markdown. Format: {"questions":[{"q":"question","options":["A","B","C","D"],"answer":0,"explanation":"brief explanation"}]}. Answer index is 0-based.',
+            messages: [{ role: 'user', content: `Generate 5 MCQ questions about: ${selectedQuizTopic} for 7th grade science students.` }]
+          })
+        });
+        const data = await res.json();
+        let text = data.content?.[0]?.text || '{}';
+        text = text.replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(text);
+        currentQuiz = { questions: parsed.questions, index: 0, score: 0 };
+        renderQuestion();
+      } catch (e) {
+        area.innerHTML = `<div class="question-card"><p style="color:#fda4af;">⚠️ Failed to generate quiz. Check connection and retry.</p><button class="next-btn" onclick="resetQuiz()">↩ Back</button></div>`;
+      }
+    }
+
+    function renderQuestion() {
+      const area = document.getElementById('quiz-area');
+      const q = currentQuiz.questions[currentQuiz.index];
+      area.innerHTML = `
+    <div class="question-card">
+      <div class="question-num">Question ${currentQuiz.index + 1} of ${currentQuiz.questions.length}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">
+        ${q.options.map((opt, i) => `<button class="option-btn" onclick="selectAnswer(${i})">${opt}</button>`).join('')}
+      </div>
+      <div id="q-feedback"></div>
+    </div>`;
+    }
+
+    function selectAnswer(idx) {
+      const q = currentQuiz.questions[currentQuiz.index];
+      const btns = document.querySelectorAll('.option-btn');
+      btns.forEach(b => b.disabled = true);
+      btns[idx].classList.add(idx === q.answer ? 'correct' : 'wrong');
+      btns[q.answer].classList.add('correct');
+      if (idx === q.answer) { currentQuiz.score++; addXP(15); }
+      document.getElementById('q-feedback').innerHTML = `
+    <div class="explanation">💡 ${q.explanation}</div>
+    <button class="next-btn" onclick="nextQuestion()">${currentQuiz.index < currentQuiz.questions.length - 1 ? 'Next →' : '🏁 Finish'}</button>`;
+    }
+
+    function nextQuestion() {
+      currentQuiz.index++;
+      if (currentQuiz.index < currentQuiz.questions.length) renderQuestion();
+      else showScore();
+    }
+
+    function showScore() {
+      const pct = (currentQuiz.score / currentQuiz.questions.length) * 100;
+      const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '😊' : '💪';
+      const msg = pct >= 80 ? 'Excellent! You are a Heat Transfer Expert!' : pct >= 60 ? 'Good job! Keep practicing!' : 'Keep studying — you\'ll get there!';
+      document.getElementById('quiz-area').innerHTML = `
+    <div class="score-card">
+      <div class="score-emoji">${emoji}</div>
+      <div class="score-num">${currentQuiz.score}/${currentQuiz.questions.length}</div>
+      <div class="score-label">${msg}</div>
+      <button class="start-quiz-btn" onclick="resetQuiz()">🔄 Try Again</button>
+    </div>`;
+      addXP(20);
+    }
+
+    function resetQuiz() {
+      document.getElementById('quiz-setup').style.display = 'block';
+      document.getElementById('quiz-area').style.display = 'none';
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Shaheen Digital Academy – Decimals Pro | NCERT Class 7 Chapter 3</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+      --bg: #0d1b2a;
+      --panel: #112240;
+      --border: #1d3d6b;
+      --teal: #00bfa5;
+      --orange: #ff6d00;
+      --pink: #f50057;
+      --yellow: #ffe57f;
+      --text: #e8f5e9;
+      --sub: #78909c;
+      --white: #fff;
+      --green: #00e676;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* animated bubbles background */
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.07;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+      }
+
+      100% {
+        transform: translateY(-200px);
+      }
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hdr {
+      text-align: center;
+      padding: 16px 0 8px;
+    }
+
+    .badge {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--teal);
+      background: rgba(0, 191, 165, 0.1);
+      border: 1px solid var(--teal);
+      display: inline-block;
+      padding: 3px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .hdr h1 {
+      font-size: clamp(18px, 4vw, 26px);
+      font-weight: 900;
+      text-shadow: 0 0 20px var(--teal);
+    }
+
+    .hdr p {
+      color: var(--sub);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 18px;
+      text-align: center;
+      min-width: 88px;
+    }
+
+    .stat .val {
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      color: var(--yellow);
+    }
+
+    .stat .lbl {
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--sub);
+      text-transform: uppercase;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--sub);
+    }
+
+    .tab.active {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: rgba(0, 191, 165, 0.1);
+    }
+
+    .prog-wrap {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      height: 7px;
+      margin-bottom: 14px;
+    }
+
+    .prog-bar {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--teal), var(--orange));
+      transition: width 0.4s;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 14px;
+      animation: fadeScale 0.25s ease;
+    }
+
+    @keyframes fadeScale {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .concept {
+      background: rgba(0, 191, 165, 0.08);
+      border-left: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .q-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .question {
+      font-size: clamp(16px, 3.5vw, 22px);
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .hl {
+      color: var(--yellow);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .opt {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+      font-family: 'Space Mono', monospace;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .opt:hover {
+      border-color: var(--teal);
+      background: rgba(0, 191, 165, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .opt.correct {
+      border-color: var(--green) !important;
+      background: rgba(0, 230, 118, 0.15) !important;
+      color: var(--green);
+    }
+
+    .opt.wrong {
+      border-color: var(--pink) !important;
+      background: rgba(245, 0, 87, 0.1) !important;
+      color: var(--pink);
+    }
+
+    .opt.disabled {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+
+    .feedback.ko {
+      background: rgba(245, 0, 87, 0.1);
+      border: 1px solid var(--pink);
+      color: var(--pink);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--teal), var(--orange));
+      border: none;
+      border-radius: 40px;
+      padding: 10px 26px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #000;
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(0, 191, 165, 0.5);
+    }
+
+    .next-btn {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .next-btn.show {
+      display: block;
+    }
+
+    .inp {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 20px;
+      font-family: 'Space Mono', monospace;
+      color: var(--yellow);
+      width: 160px;
+      text-align: center;
+      outline: none;
+    }
+
+    .inp:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+    }
+
+    /* number line */
+    .num-line-canvas {
+      background: #0a1420;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    canvas.nl-canvas {
+      display: block;
+      margin: 0 auto;
+      background: #0f1a2a;
+      border-radius: 12px;
+    }
+
+    /* match game styles */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .match-item:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .match-item.selected {
+      border-color: var(--yellow);
+      background: rgba(255, 229, 127, 0.15);
+      color: var(--yellow);
+    }
+
+    .match-item.matched {
+      border-color: var(--green);
+      background: rgba(0, 230, 118, 0.15);
+      color: var(--green);
+      pointer-events: none;
+    }
+
+    .match-item.wrong-match {
+      border-color: var(--pink);
+      background: rgba(245, 0, 87, 0.15);
+      color: var(--pink);
+      animation: shake 0.2s ease-in-out;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-4px);
+      }
+
+      75% {
+        transform: translateX(4px);
+      }
+    }
+
+    .burst {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 56px;
+      font-weight: 900;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0;
+      transition: 0.6s ease;
+      font-family: 'Space Mono', monospace;
+      color: var(--yellow);
+    }
+
+    .burst.show {
+      opacity: 1;
+      transform: translate(-50%, -80%);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--panel);
+      border-left: 4px solid var(--teal);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(30px);
+      transition: 0.3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .toast.correct {
+      border-left-color: var(--green);
+      color: var(--green);
+    }
+
+    .toast.wrong {
+      border-left-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--teal);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+    }
+
+    @media(max-width:550px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .match-grid {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bubbles" id="bubbles"></div>
+  <div id="app">
+    <div class="hdr">
+      <div class="badge">Shaheen Digital Academy • Class 7 CBSE</div>
+      <h1>🔭 Decimals: Beyond the Point</h1>
+      <p>NCERT Chapter 3 • Place Value • Comparison • Operations • Number Line • Word Problems</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="val" id="score">0</div>
+        <div class="lbl">Score</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="streak">0🔥</div>
+        <div class="lbl">Streak</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="qnum">1/8</div>
+        <div class="lbl">Question</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="timer">30</div>
+        <div class="lbl">Seconds</div>
+      </div>
+    </div>
+    <div class="tabs" id="tabsContainer">
+      <div class="tab active" data-mode="place">🏛️ Place Value</div>
+      <div class="tab" data-mode="compare">⚖️ Compare</div>
+      <div class="tab" data-mode="ops">➕ Operations</div>
+      <div class="tab" data-mode="match">🎴 Match</div>
+      <div class="tab" data-mode="numberline">📏 Number Line</div>
+      <div class="tab" data-mode="expanded">📖 Expanded Form</div>
+      <div class="tab" data-mode="wordprob">📝 Word Problems</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar" id="prog" style="width:12%"></div>
+    </div>
+    <div class="card" id="gameArea"></div>
+  </div>
+  <div class="burst" id="burst">+10</div>
+  <div class="toast" id="toastMsg"></div>
+  <div class="overlay" id="endModal">
+    <div class="modal">
+      <div class="trophy-emoji" id="trophy">🏆</div>
+      <h2 id="endTitle">Chapter 3 Done!</h2>
+      <p id="endMsg"></p>
+      <button class="btn" onclick="restartGame()">🔄 Try Again</button>
+    </div>
+  </div>
+
+  <script>
+    // --- animated bubbles ---
+    const bubbleContainer = document.getElementById('bubbles');
+    for (let i = 0; i < 16; i++) {
+      const d = document.createElement('div');
+      d.className = 'bubble';
+      const size = 40 + Math.random() * 80;
+      d.style.width = size + 'px';
+      d.style.height = size + 'px';
+      d.style.left = Math.random() * 100 + '%';
+      d.style.background = ['#00bfa5', '#ff6d00', '#f50057'][Math.floor(Math.random() * 3)];
+      d.style.animationDuration = 8 + Math.random() * 15 + 's';
+      d.style.animationDelay = Math.random() * 8 + 's';
+      bubbleContainer.appendChild(d);
+    }
+
+    // ---------- QUESTION BANKS (NCERT Aligned) ----------
+    const PLACE_Q = [
+      { num: '47.358', q: 'In <span class="hl">47.358</span>, digit in the <b>TENTHS</b> place?', ans: '3', opts: ['4', '7', '3', '5'], exp: 'tenths = first after decimal → 3' },
+      { num: '0.072', q: 'Place value of <b>7</b> in <span class="hl">0.072</span>?', ans: 'Hundredths', opts: ['Tenths', 'Hundredths', 'Thousandths', 'Ones'], exp: '0.072 → hundredths place' },
+      { num: '123.456', q: 'Digit 4 is in which place?', ans: 'Tenths', opts: ['Ones', 'Tenths', 'Hundredths', 'Tens'], exp: 'After decimal: 4 tenths' },
+      { num: '5.09', q: 'Value of 9 in <span class="hl">5.09</span>?', ans: '9/100', opts: ['9/10', '9/100', '9/1000', '9'], exp: 'hundredths = 9/100' }
+    ];
+    const COMPARE_Q = [
+      { a: '3.7', b: '3.70', ans: '=', exp: 'Trailing zeros equal' },
+      { a: '0.5', b: '0.50', ans: '=', exp: '0.5 = 0.50' },
+      { a: '4.09', b: '4.9', ans: '<', exp: 'tenths: 0 < 9' },
+      { a: '1.25', b: '1.205', ans: '>', exp: 'hundredths: 5 > 0' },
+      { a: '2.345', b: '2.354', ans: '<', exp: 'hundredths: 4 < 5' }
+    ];
+    const OPS_Q = [
+      { q: '<span class="hl">3.4 + 2.6</span> = ?', ans: 6, opts: [6, 6.0, 5.1, 60], exp: '3.4+2.6=6.0' },
+      { q: '<span class="hl">10.5 − 4.3</span> = ?', ans: 6.2, opts: [6.2, 6.8, 5.2, 7.2], exp: '10.5-4.3=6.2' },
+      { q: '<span class="hl">2.5 × 4</span> = ?', ans: 10, opts: [10, 1.0, 100, 8.5], exp: '2.5×4=10' },
+      { q: '<span class="hl">7.2 ÷ 0.9</span> = ?', ans: 8, opts: [8, 0.8, 80, 0.08], exp: '72÷9=8' }
+    ];
+    // Match data: 6 pairs
+    const MATCH_DATA = [
+      { dec: '0.5', frac: '1/2' }, { dec: '0.25', frac: '1/4' }, { dec: '0.75', frac: '3/4' },
+      { dec: '0.1', frac: '1/10' }, { dec: '0.2', frac: '1/5' }, { dec: '0.125', frac: '1/8' }
+    ];
+    const NL_QUESTIONS = [
+      { target: 0.75, range: [0, 1], label: 'Mark 0.75 on the number line' },
+      { target: 1.2, range: [1, 2], label: 'Locate 1.2' },
+      { target: 0.3, range: [0, 1], label: 'Where is 0.3?' }
+    ];
+    const EXPANDED_Q = [
+      { dec: '23.45', ans: '20 + 3 + 4/10 + 5/100', opts: ['20+3+4/10+5/100', '2+3+4/10+5', '23+45/100', '20+3+0.4+0.05'] },
+      { dec: '0.607', ans: '6/10 + 0/100 + 7/1000', opts: ['6/10+7/100', '607/1000', '6/10+7/1000', '0+6/10+7/100'] }
+    ];
+    const WORD_PROBLEMS = [
+      { story: "Rohan bought 2.5 kg apples and 1.75 kg oranges. Total fruits? (kg)", ans: '4.25', opts: ['4.25', '3.25', '4.5', '3.75'], hint: 'add 2.5 + 1.75' },
+      { story: "A ribbon is 5.6 m long. Cut 2.8 m. Remaining length?", ans: '2.8', opts: ['2.8', '8.4', '3.2', '2.4'], hint: '5.6 - 2.8' },
+      { story: "One chocolate costs ₹2.5. Cost of 6 such chocolates?", ans: '15', opts: ['15', '12.5', '18', '20'], hint: 'multiply' },
+      { story: "If 4.8 litres of juice is divided into 6 bottles equally, each bottle holds?", ans: '0.8', opts: ['0.8', '0.6', '1.2', '0.9'], hint: '4.8 ÷ 6' }
+    ];
+
+    let mode = 'place', qIdx = 0, score = 0, streak = 0, timer = 30, timerInt, answered = false;
+    let matchSelected = null;      // currently selected match item
+    let matchedCount = 0;          // number of correctly matched pairs in current round
+    let currentMatchPairs = [];    // stores the pairs for current match round
+    let matchMap = {};             // lookup decimal -> fraction
+
+    function setMode(m) {
+      mode = m;
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-mode') === m);
+      });
+      qIdx = 0; score = 0; streak = 0; answered = false;
+      if (timerInt) clearInterval(timerInt);
+      updateStats();
+      renderQ();
+    }
+
+    function updateStats() {
+      document.getElementById('score').innerText = score;
+      document.getElementById('streak').innerText = streak + '🔥';
+      let total = 0;
+      if (mode === 'place') total = PLACE_Q.length;
+      else if (mode === 'compare') total = COMPARE_Q.length;
+      else if (mode === 'ops') total = OPS_Q.length;
+      else if (mode === 'match') total = 3; // we have 3 rounds (each round uses 4 pairs? better: total rounds = 3)
+      else if (mode === 'numberline') total = NL_QUESTIONS.length;
+      else if (mode === 'expanded') total = EXPANDED_Q.length;
+      else total = WORD_PROBLEMS.length;
+      document.getElementById('qnum').innerHTML = (qIdx + 1) + '/' + total;
+      let pct = ((qIdx) / total) * 100;
+      document.getElementById('prog').style.width = Math.min(96, pct + 12) + '%';
+    }
+
+    function startTimer() {
+      if (timerInt) clearInterval(timerInt);
+      timer = 28;
+      document.getElementById('timer').innerText = timer;
+      timerInt = setInterval(() => {
+        if (!answered) {
+          timer--;
+          document.getElementById('timer').innerText = timer;
+          if (timer <= 0) {
+            clearInterval(timerInt);
+            if (!answered) timeOut();
+          }
+        }
+      }, 1000);
+    }
+
+    function timeOut() {
+      answered = true;
+      showFeedback(false, "⏰ Time's up! Moving to next question.");
+      setTimeout(() => nextQ(), 1500);
+    }
+
+    function showBurst(points) {
+      const b = document.getElementById('burst');
+      b.innerText = '+' + points;
+      b.classList.add('show');
+      setTimeout(() => b.classList.remove('show'), 600);
+    }
+    function showToast(msg, type) {
+      const t = document.getElementById('toastMsg');
+      t.innerText = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+    function showFeedback(ok, msg) {
+      const fb = document.getElementById('fb');
+      if (fb) { fb.innerHTML = msg; fb.className = `feedback show ${ok ? 'ok' : 'ko'}`; }
+    }
+    function markCorrect(pointsBonus = 10) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerInt);
+      let add = pointsBonus + (streak >= 2 ? 5 : 0);
+      score += add;
+      streak++;
+      showBurst(add);
+      showToast(`Correct! +${add} 🔥 streak ${streak}`, 'correct');
+      updateStats();
+      showFeedback(true, `✅ Correct! +${add} points.`);
+      document.getElementById('nextBtn')?.classList.add('show');
+    }
+    function markWrong(correctHint) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerInt);
+      streak = 0;
+      updateStats();
+      showFeedback(false, `❌ Oops! ${correctHint}`);
+      showToast('Not this time!', 'wrong');
+      document.getElementById('nextBtn')?.classList.add('show');
+    }
+    function nextQ() {
+      let total = 0;
+      if (mode === 'place') total = PLACE_Q.length;
+      else if (mode === 'compare') total = COMPARE_Q.length;
+      else if (mode === 'ops') total = OPS_Q.length;
+      else if (mode === 'match') total = 3;      // three match rounds
+      else if (mode === 'numberline') total = NL_QUESTIONS.length;
+      else if (mode === 'expanded') total = EXPANDED_Q.length;
+      else total = WORD_PROBLEMS.length;
+      qIdx++;
+      if (qIdx >= total) endGame();
+      else renderQ();
+    }
+
+    // ------------------- RENDERERS -------------------
+    function renderQ() {
+      answered = false;
+      updateStats();
+      const area = document.getElementById('gameArea');
+      if (mode === 'place') renderPlace(area);
+      else if (mode === 'compare') renderCompare(area);
+      else if (mode === 'ops') renderOps(area);
+      else if (mode === 'match') renderMatch(area);
+      else if (mode === 'numberline') renderNumberLine(area);
+      else if (mode === 'expanded') renderExpanded(area);
+      else renderWordProblem(area);
+      startTimer();
+    }
+
+    function renderPlace(area) {
+      const q = PLACE_Q[qIdx % PLACE_Q.length];
+      area.innerHTML = `
+      <div class="concept">📍 <strong>Place Value:</strong> Ones, Tenths (1/10), Hundredths (1/100), Thousandths</div>
+      <div class="q-label">Question ${qIdx + 1}</div>
+      <div class="question">${q.q}</div>
+      <div class="options" id="opts">${q.opts.map(o => `<div class="opt" onclick="checkMCQ(this,'${o}','${q.ans}','${q.exp}')">${o}</div>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+    `;
+    }
+    function renderCompare(area) {
+      const q = COMPARE_Q[qIdx % COMPARE_Q.length];
+      area.innerHTML = `
+      <div class="concept">⚖️ Compare decimals: align decimal points, compare digit by digit.</div>
+      <div style="display:flex; justify-content:center; gap:16px; font-size:28px; margin:20px 0;">
+        <span class="hl">${q.a}</span> <span id="symHolder" style="color:var(--orange); min-width:50px; text-align:center;">?</span> <span class="hl">${q.b}</span>
+      </div>
+      <div class="options" style="grid-template-columns:repeat(3,1fr); max-width:260px; margin:0 auto 14px;">
+        ${['<', '>', '='].map(s => `<div class="opt" style="font-size:26px;" onclick="checkCompare(this,'${s}','${q.ans}','${q.exp}')">${s}</div>`).join('')}
+      </div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+    `;
+    }
+    function renderOps(area) {
+      const q = OPS_Q[qIdx % OPS_Q.length];
+      area.innerHTML = `
+      <div class="concept">🔢 <strong>Decimal operations:</strong> Align points for +/−, count decimal places for ×, shift for ÷.</div>
+      <div class="question">${q.q}</div>
+      <div class="options" id="opts">${q.opts.map(o => `<div class="opt" onclick="checkMCQ(this,'${o}','${q.ans}','${q.exp}')">${o}</div>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+    `;
+    }
+    // ---------- FIXED MATCH MODE ----------
+    function renderMatch(area) {
+      // Use 4 random pairs from MATCH_DATA for variety
+      const shuffledAll = [...MATCH_DATA];
+      for (let i = shuffledAll.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledAll[i], shuffledAll[j]] = [shuffledAll[j], shuffledAll[i]];
+      }
+      currentMatchPairs = shuffledAll.slice(0, 4);  // 4 pairs per round
+      matchMap = {};
+      currentMatchPairs.forEach(p => { matchMap[p.dec] = p.frac; matchMap[p.frac] = p.dec; });
+
+      const leftItems = currentMatchPairs.map(p => p.dec);
+      const rightItems = currentMatchPairs.map(p => p.frac);
+      // shuffle each column
+      const leftShuffled = [...leftItems].sort(() => Math.random() - 0.5);
+      const rightShuffled = [...rightItems].sort(() => Math.random() - 0.5);
+
+      area.innerHTML = `
+      <div class="concept">🎴 Match each decimal to its equivalent fraction. Click one from left, then one from right.</div>
+      <div class="match-grid">
+        <div class="match-col" id="matchLeftCol">${leftShuffled.map(val => `<div class="match-item" data-value="${val}" data-type="dec">${val}</div>`).join('')}</div>
+        <div class="match-col" id="matchRightCol">${rightShuffled.map(val => `<div class="match-item" data-value="${val}" data-type="frac">${val}</div>`).join('')}</div>
+      </div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+    `;
+      matchSelected = null;
+      matchedCount = 0;
+      // attach events
+      const allItems = document.querySelectorAll('.match-item');
+      allItems.forEach(item => {
+        item.onclick = () => handleMatchClick(item);
+      });
+    }
+
+    function handleMatchClick(el) {
+      if (answered) return;
+      if (el.classList.contains('matched')) return;
+
+      if (!matchSelected) {
+        // first selection
+        matchSelected = el;
+        el.classList.add('selected');
+        return;
+      }
+      // second selection
+      const first = matchSelected;
+      const second = el;
+      // prevent matching within same column
+      if (first.parentElement === second.parentElement) {
+        // same column: deselect first and select the new one
+        first.classList.remove('selected');
+        matchSelected = second;
+        second.classList.add('selected');
+        return;
+      }
+      const val1 = first.getAttribute('data-value');
+      const val2 = second.getAttribute('data-value');
+      const type1 = first.getAttribute('data-type');
+      const type2 = second.getAttribute('data-type');
+      // check if they form a correct pair (dec <-> frac)
+      let isMatch = false;
+      if (type1 === 'dec' && type2 === 'frac') {
+        isMatch = (matchMap[val1] === val2);
+      } else if (type1 === 'frac' && type2 === 'dec') {
+        isMatch = (matchMap[val1] === val2);
+      }
+      if (isMatch) {
+        // correct match
+        first.classList.add('matched');
+        second.classList.add('matched');
+        first.classList.remove('selected');
+        matchedCount++;
+        if (matchedCount === currentMatchPairs.length) {
+          // all pairs matched in this round
+          markCorrect(15);
+        } else {
+          // just give points for each pair matched? Let's give 5 points per pair
+          score += 5;
+          streak++;
+          updateStats();
+          showToast('Matched! +5', 'correct');
+          showBurst('+5');
+        }
+      } else {
+        // wrong match: flash red
+        first.classList.add('wrong-match');
+        second.classList.add('wrong-match');
+        streak = 0;
+        updateStats();
+        showToast('Not a match! Try again', 'wrong');
+        setTimeout(() => {
+          first.classList.remove('wrong-match');
+          second.classList.remove('wrong-match');
+        }, 500);
+      }
+      // reset selection
+      matchSelected = null;
+      // remove any remaining selected class
+      document.querySelectorAll('.match-item.selected').forEach(s => s.classList.remove('selected'));
+    }
+
+    function renderNumberLine(area) {
+      const q = NL_QUESTIONS[qIdx % NL_QUESTIONS.length];
+      const min = q.range[0], max = q.range[1];
+      area.innerHTML = `
+      <div class="concept">📏 <strong>Number Line:</strong> Click or drag the marker to the correct decimal position.</div>
+      <div class="num-line-canvas"><canvas id="nlCanvas" width="500" height="70" style="width:100%; max-width:500px; background:#0f1a2a; border-radius:12px;"></canvas></div>
+      <div class="nl-controls" style="margin-top:12px;"><button class="btn" id="submitNL">Check Location</button></div>
+      <div class="question">${q.label}</div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+    `;
+      setTimeout(() => initNumberLine(min, max, q.target), 50);
+    }
+    function initNumberLine(min, max, targetValue) {
+      const canvas = document.getElementById('nlCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let markerX = canvas.width / 2;
+      function drawLine() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#aaa';
+        ctx.beginPath(); ctx.moveTo(20, h / 2); ctx.lineTo(w - 20, h / 2); ctx.stroke();
+        for (let i = 0; i <= 10; i++) {
+          let x = 20 + (i / 10) * (w - 40);
+          ctx.fillStyle = '#ccc';
+          ctx.fillRect(x, h / 2 - 5, 2, 10);
+          let val = min + (i / 10) * (max - min);
+          ctx.fillStyle = '#8a9bb5';
+          ctx.font = '10px monospace';
+          ctx.fillText(val.toFixed(1), x - 6, h / 2 + 12);
+        }
+        ctx.beginPath(); ctx.fillStyle = '#ff6d00';
+        ctx.arc(markerX, canvas.height / 2, 8, 0, 2 * Math.PI);
+        ctx.fill(); ctx.fillStyle = 'white'; ctx.arc(markerX, canvas.height / 2, 3, 0, 2 * Math.PI); ctx.fill();
+      }
+      function updateMarker(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        let clickX = (e.clientX - rect.left) * scaleX;
+        clickX = Math.min(Math.max(clickX, 20), canvas.width - 20);
+        markerX = clickX;
+        drawLine();
+      }
+      canvas.onclick = updateMarker;
+      drawLine();
+      document.getElementById('submitNL').onclick = () => {
+        if (answered) return;
+        const w = canvas.width, minX = 20, maxX = w - 20;
+        const pos = (markerX - minX) / (maxX - minX);
+        const guessed = min + pos * (max - min);
+        const correct = Math.abs(guessed - targetValue) < 0.03;
+        if (correct) markCorrect(15);
+        else markWrong(`Answer: ${targetValue}. Click on correct position.`);
+      };
+    }
+    function renderExpanded(area) {
+      const q = EXPANDED_Q[qIdx % EXPANDED_Q.length];
+      area.innerHTML = `
+      <div class="concept">📖 <strong>Expanded form</strong>: e.g., 23.45 = 20 + 3 + 4/10 + 5/100</div>
+      <div class="question">Expanded form of <span class="hl">${q.dec}</span> is:</div>
+      <div class="options" id="opts">${q.opts.map(o => `<div class="opt" onclick="checkMCQ(this,'${o.replace(/'/g, "\\'")}','${q.ans.replace(/'/g, "\\'")}','Great!')">${o}</div>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+    `;
+    }
+    function renderWordProblem(area) {
+      const q = WORD_PROBLEMS[qIdx % WORD_PROBLEMS.length];
+      area.innerHTML = `
+      <div class="concept">📝 <strong>Decimal Word Problems</strong> – Read carefully and apply operations.</div>
+      <div class="question">${q.story}</div>
+      <div class="options" id="opts">${q.opts.map(o => `<div class="opt" onclick="checkMCQ(this,'${o}','${q.ans}','${q.hint}')">${o}</div>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+    `;
+    }
+
+    // Global checkers
+    window.checkMCQ = (el, chosen, correctAns, exp) => {
+      if (answered) return;
+      const ok = String(chosen).trim() === String(correctAns).trim();
+      if (ok) markCorrect(12);
+      else markWrong(`Correct: ${correctAns}. ${exp}`);
+      document.querySelectorAll('.opt').forEach(o => o.classList.add('disabled'));
+      el.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) document.querySelectorAll('.opt').forEach(o => { if (o.innerText == correctAns) o.classList.add('correct'); });
+    };
+    window.checkCompare = (el, chosen, correctAns, exp) => {
+      if (answered) return;
+      document.getElementById('symHolder').innerHTML = chosen;
+      const ok = chosen === correctAns;
+      if (ok) markCorrect(10);
+      else markWrong(`Answer: ${correctAns}. ${exp}`);
+      document.querySelectorAll('.opt').forEach(o => o.classList.add('disabled'));
+      el.classList.add(ok ? 'correct' : 'wrong');
+    };
+    function endGame() {
+      clearInterval(timerInt);
+      const modal = document.getElementById('endModal');
+      document.getElementById('trophy').innerHTML = score >= 70 ? '🏆🌟' : (score >= 40 ? '🥈📘' : '📚💪');
+      document.getElementById('endTitle').innerText = 'Decimals Mastered!';
+      document.getElementById('endMsg').innerHTML = `Final Score: <b style="color:var(--yellow)">${score}</b><br>${score >= 70 ? 'Excellent! You understand decimals deeply.' : (score >= 40 ? 'Good work! Keep practicing word problems.' : 'Review the concepts and try again!')}`;
+      modal.classList.add('show');
+    }
+    window.restartGame = () => {
+      qIdx = 0; score = 0; streak = 0; answered = false; matchSelected = null;
+      document.getElementById('endModal').classList.remove('show');
+      if (timerInt) clearInterval(timerInt);
+      renderQ();
+    };
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => setMode(tab.getAttribute('data-mode')));
+    });
+    renderQ();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curiosity Science Academy – Ch1: The Ever-Evolving World of Science</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;800&display=swap');
+
+    :root {
+      --bg: #090d16;
+      --panel: #121824;
+      --border: #224470;
+      --cyan: #00e5ff;
+      --gold: #ffd600;
+      --green: #00e676;
+      --red: #ff1744;
+      --purple: #d500f9;
+      --text: #e0f7fa;
+      --sub: #78909c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    canvas#stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    /* HEADER */
+    .hdr {
+      text-align: center;
+      padding: 18px 0 10px
+    }
+
+    .badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      background: rgba(0, 229, 255, .1);
+      border: 1px solid var(--cyan);
+      padding: 3px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 8px
+    }
+
+    .hdr h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(18px, 4vw, 28px);
+      color: #fff;
+      text-shadow: 0 0 20px var(--cyan)
+    }
+
+    .hdr p {
+      color: var(--sub);
+      font-size: 13px;
+      margin-top: 4px
+    }
+
+    /* SCIENTIFIC THINKING CHIP BAR */
+    .bodmas-bar {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin: 14px 0;
+      flex-wrap: wrap
+    }
+
+    .b-chip {
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      border: 1.5px solid transparent;
+      background: rgba(255, 255, 255, .04);
+      cursor: default;
+      transition: transform .2s
+    }
+
+    .b-chip:hover {
+      transform: scale(1.05)
+    }
+
+    .b-b {
+      background: rgba(0, 229, 255, .12);
+      border-color: rgba(0, 229, 255, .3);
+      color: var(--cyan)
+    }
+
+    .b-o {
+      background: rgba(0, 230, 118, .12);
+      border-color: rgba(0, 230, 118, .3);
+      color: var(--green)
+    }
+
+    .b-d {
+      background: rgba(255, 214, 0, .12);
+      border-color: rgba(255, 214, 0, .3);
+      color: var(--gold)
+    }
+
+    .b-m {
+      background: rgba(255, 23, 68, .12);
+      border-color: rgba(255, 23, 68, .3);
+      color: var(--red)
+    }
+
+    .b-a {
+      background: rgba(213, 0, 249, .12);
+      border-color: rgba(213, 0, 249, .3);
+      color: var(--purple)
+    }
+
+    /* STAT BAR */
+    .stats {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 18px;
+      text-align: center;
+      min-width: 90px
+    }
+
+    .stat .val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      color: var(--gold)
+    }
+
+    .stat .lbl {
+      font-size: 10px;
+      color: var(--sub);
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap
+    }
+
+    .tab {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s;
+      color: var(--sub)
+    }
+
+    .tab.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, .08);
+      box-shadow: 0 0 12px rgba(0, 229, 255, .2)
+    }
+
+    /* GAME CARD */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 14px;
+      animation: fadeIn .3s ease
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* CONCEPT BOX */
+    .concept {
+      background: rgba(0, 229, 255, .05);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #b0bec5
+    }
+
+    .question {
+      font-size: clamp(16px, 4vw, 22px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      font-family: 'Orbitron', sans-serif;
+      word-break: break-word
+    }
+
+    .hl {
+      color: var(--cyan);
+      border-bottom: 1px dashed var(--cyan)
+    }
+
+    /* OPTIONS */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .opt {
+      background: rgba(255, 255, 255, .04);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      transition: .2s;
+      color: #cfd8dc;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .opt:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, .08);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .opt.correct {
+      border-color: var(--green) !important;
+      background: rgba(0, 230, 118, .15) !important;
+      color: var(--green) !important
+    }
+
+    .opt.wrong {
+      border-color: var(--red) !important;
+      background: rgba(255, 23, 68, .1) !important;
+      color: var(--red) !important
+    }
+
+    .opt.disabled {
+      pointer-events: none;
+      opacity: .6
+    }
+
+    /* INPUT & BUTTON */
+    .inp-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px
+    }
+
+    .inp {
+      background: rgba(255, 255, 255, .05);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 18px;
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      width: 100%;
+      outline: none;
+      text-align: center
+    }
+
+    .inp:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, .3)
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #000;
+      cursor: pointer;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      transition: .2s
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 229, 255, .4)
+    }
+
+    /* TIMELINE BUILDER */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 15px
+    }
+
+    .timeline-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s
+    }
+
+    .timeline-item:hover {
+      border-color: var(--gold);
+      background: rgba(255, 214, 0, 0.05)
+    }
+
+    .timeline-item.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1)
+    }
+
+    /* FEEDBACK */
+    .feedback {
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 14px;
+      display: none
+    }
+
+    .feedback.show {
+      display: block
+    }
+
+    .feedback.ok {
+      background: rgba(0, 230, 118, .15);
+      border: 1px solid var(--green);
+      color: var(--green)
+    }
+
+    .feedback.ko {
+      background: rgba(255, 23, 68, .1);
+      border: 1px solid var(--red);
+      color: var(--red)
+    }
+
+    /* PROGRESS */
+    .prog-wrap {
+      background: rgba(255, 255, 255, .05);
+      border-radius: 20px;
+      height: 6px;
+      margin-bottom: 16px;
+      overflow: hidden
+    }
+
+    .prog-bar {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      transition: width .4s ease
+    }
+
+    /* STEP TRACKER */
+    .step-track {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub)
+    }
+
+    .step-dot.done {
+      border-color: var(--green);
+      background: rgba(0, 230, 118, .15);
+      color: var(--green)
+    }
+
+    .step-dot.current {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, .15);
+      color: var(--cyan)
+    }
+
+    /* BURST & MODAL */
+    .burst {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 60px;
+      font-weight: 900;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0;
+      transition: all .6s ease
+    }
+
+    .burst.show {
+      opacity: 1;
+      transform: translate(-50%, -80%)
+    }
+
+    .next-btn {
+      display: none;
+      width: 100%;
+      margin-top: 10px
+    }
+
+    .next-btn.show {
+      display: block
+    }
+
+    .lb {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px
+    }
+
+    .lb-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--sub)
+    }
+
+    .lb-item span {
+      color: var(--gold);
+      font-weight: 700
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .85);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      display: none
+    }
+
+    .overlay.show {
+      display: flex
+    }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--cyan);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      max-width: 420px;
+      width: 90%
+    }
+
+    .modal h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 12px
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--panel);
+      border-left: 4px solid var(--cyan);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--cyan);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(30px);
+      transition: all .3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .5)
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0)
+    }
+
+    .toast.correct {
+      border-left-color: var(--green);
+      color: var(--green)
+    }
+
+    .toast.wrong {
+      border-left-color: var(--red);
+      color: var(--red)
+    }
+
+    @media(max-width:500px) {
+      .options {
+        grid-template-columns: 1fr
+      }
+
+      .question {
+        font-size: 15px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="stars"></canvas>
+  <div id="app">
+    <div class="hdr">
+      <div class="badge">Curiosity Academy • Class 7 NCERT Science</div>
+      <h1>🌌 Chapter 1: The Ever-Evolving World of Science</h1>
+      <p>Thinking like a scientist • Observations • Time, Light & Discoveries</p>
+    </div>
+
+    <!-- Science Pillars Chips -->
+    <div class="bodmas-bar">
+      <div class="b-chip b-b">🔭 Observation</div>
+      <div class="b-chip b-o">🤔 Curiosity</div>
+      <div class="b-chip b-d">🧪 Experimentation</div>
+      <div class="b-chip b-m">☀️ Light & Shadows</div>
+      <div class="b-chip b-a">🌍 Society</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="val" id="score">0</div>
+        <div class="lbl">Score</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="streak">0🔥</div>
+        <div class="lbl">Streak</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="qnum">1/5</div>
+        <div class="lbl">Challenge</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="timer">30</div>
+        <div class="lbl">Seconds</div>
+      </div>
+    </div>
+
+    <!-- Interactive Game Modes -->
+    <div class="tabs">
+      <div class="tab active">🎯 MCQ Battle</div>
+      <div class="tab">🧪 Discovery Lab</div>
+      <div class="tab">⏳ Timeline Builder</div>
+      <div class="tab">🔍 Spot the Flaw</div>
+      <div class="tab">⛓️ Connection Grid</div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-bar" id="prog" style="width:20%"></div>
+    </div>
+    <div class="card" id="gameArea"></div>
+
+    <div class="lb" id="lb">
+      <div class="lb-item">Caelum <span>420</span></div>
+      <div class="lb-item">Nova <span>390</span></div>
+      <div class="lb-item">You <span id="youScore">0</span></div>
+      <div class="lb-item">Astrid <span>310</span></div>
+    </div>
+  </div>
+
+  <div class="burst" id="burst">+10</div>
+  <div class="toast" id="toast"></div>
+  <div class="overlay" id="endModal">
+    <div class="modal">
+      <div id="trophy" style="font-size:50px; margin-bottom:10px;">🏆</div>
+      <h2 id="endTitle">Mission Complete!</h2>
+      <p id="endMsg"></p>
+      <button class="btn" onclick="restartGame()" style="margin-top:15px;">🚀 Re-Launch Lab</button>
+    </div>
+  </div>
+
+  <script>
+    // ── STARFIELD ENVIRONMENT EFFECT ──
+    const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    const stars = Array.from({ length: 120 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.5, s: Math.random() * .2 + .05 }));
+    function drawStars() { ctx.clearRect(0, 0, cv.width, cv.height); stars.forEach(s => { s.y -= s.s; if (s.y < 0) s.y = cv.height; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(0,229,255,${Math.random() * .4 + .3})`; ctx.fill() }); requestAnimationFrame(drawStars) }
+    drawStars();
+
+    // ── INTERACTIVE LESSON MODULE BANKS ──
+    const MCQ_QUESTIONS = [
+      { q: "Which statement best describes <span class='hl'>Science as a way of thinking</span>?", ans: "An active habit of questioning and testing ideas", opts: ["Memorizing every single definition in textbooks", "An active habit of questioning and testing ideas", "Accepting ancient claims without changing them", "Believing facts only when revealed by supercomputers"], exp: "Science is dynamic! It relies on continuous questioning, observing, and modifying old ideas based on new evidence." },
+      { q: "What is the primary difference between a simple <span class='hl'>Observation</span> and an <span class='hl'>Experiment</span>?", ans: "Experiments change conditions to test a cause", opts: ["Observations require high-tech space telescopes", "Experiments change conditions to test a cause", "Observations are always done inside a locked lab", "There is no difference between them"], exp: "An observation notices things as they are naturally. An experiment intentionally adjusts a variable to observe what happens." },
+      { q: "Why must scientific disciplines be <span class='hl'>interconnected</span>?", ans: "Nature doesn't separate physics, chemistry, and biology into boxes", opts: ["To make science tests more difficult for students", "Nature doesn't separate physics, chemistry, and biology into boxes", "Because all scientists must work in the exact same building", "So math formulas can be avoided completely"], exp: "Processes in nature (like a plant making food) involve Physics (light absorption), Chemistry (molecular change), and Biology (cell growth) together." }
+    ];
+
+    const DISCOVERY_LAB = [
+      { q: "Hypothesis Tester: You notice a shadow changes length throughout the day. What is the most scientific way to study this?", method: "measure", hint: "Measure the shadow length every hour and track the sun's position.", expected: "Measure shadow length hourly" },
+      { q: "Curiosity Engine: Sir Isaac Newton observed a falling apple. What critical question led to his world-changing discovery?", method: "question", hint: "Why does the apple fall straight to the ground instead of floating sideways or up?", expected: "Why does it fall straight down" }
+    ];
+
+    const TIMELINE_DATA = [
+      {
+        title: "Arrange Time-Measuring Devices (Oldest to Newest)",
+        items: [
+          { text: "Sundials & Water Clocks (Using nature's flow)", order: 1 },
+          { text: "Mechanical Pendulum Clocks (Using gravity swings)", order: 2 },
+          { text: "Quartz Wristwatches (Using crystal vibrations)", order: 3 },
+          { text: "Atomic Clocks (Using microwave particle transitions)", order: 4 }
+        ]
+      }
+    ];
+
+    const FLAW_QUESTIONS = [
+      { expr: "Statement: 'A scientific theory can never change once it is written down in an encyclopedia.'", correct: "Flaw: Scientific knowledge evolves when superior evidence or tools arrive.", opts: ["Perfect statement — science is permanent", "Flaw: Scientific knowledge evolves when superior evidence or tools arrive.", "Flaw: Theories can only change if kings approve them", "Flaw: Books are always updated by super-intelligence AI"] },
+      { expr: "Statement: 'Shadows are independent objects that grow when they absorb dark energy from night atmospheres.'", correct: "Flaw: Shadows are simply dark spaces formed when an object blocks light.", opts: ["Perfect statement — dark energy is responsible", "Flaw: Shadows are simply dark spaces formed when an object blocks light.", "Flaw: Shadows only exist during Solar eclipses", "Flaw: Shadows are reflections like mirrors"] }
+    ];
+
+    const GRID_CHALLENGES = [
+      {
+        q: "Match the Action to its Scientific Value!", items: [
+          { name: "Galileo pointing a tube at Jupiter", category: "Observation" },
+          { name: "Recording data in a structured chart", category: "Experimentation" },
+          { name: "Wondering why stars twinkle", category: "Curiosity" },
+          { name: "Creating cleaner filters for society", category: "Application" }
+        ]
+      }
+    ];
+
+    // ── GAME CONTROLLER STATE ──
+    let modes = ['mcq', 'lab', 'timeline', 'flaw', 'grid'];
+    let activeModeIdx = 0;
+    let qIdx = 0, score = 0, streak = 0, timer = 30, timerInterval, answered = false;
+    let selectedTimelineItems = [];
+
+    function getActiveMode() { return modes[activeModeIdx]; }
+
+    function updateStats() {
+      document.getElementById('score').textContent = score;
+      document.getElementById('streak').textContent = streak + '🔥';
+      document.getElementById('youScore').textContent = score;
+
+      let total = 1;
+      if (getActiveMode() === 'mcq') total = MCQ_QUESTIONS.length;
+      if (getActiveMode() === 'lab') total = DISCOVERY_LAB.length;
+      if (getActiveMode() === 'timeline') total = TIMELINE_DATA.length;
+      if (getActiveMode() === 'flaw') total = FLAW_QUESTIONS.length;
+      if (getActiveMode() === 'grid') total = GRID_CHALLENGES.length;
+
+      document.getElementById('qnum').textContent = (qIdx + 1) + '/' + total;
+      document.getElementById('prog').style.width = (((qIdx) / total) * 100) + '%';
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timer = 30;
+      document.getElementById('timer').textContent = timer;
+      timerInterval = setInterval(() => {
+        timer--;
+        document.getElementById('timer').textContent = timer;
+        if (timer <= 0) { clearInterval(timerInterval); if (!answered) timeOut(); }
+      }, 1000);
+    }
+
+    function timeOut() {
+      answered = true;
+      showFeedback(false, "⏰ Lab power lost! Time limit reached for this session.");
+      setTimeout(nextQ, 2000);
+    }
+
+    function showFeedback(ok, msg) {
+      const fb = document.getElementById('fb');
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
+    }
+
+    function showBurst(txt) {
+      const b = document.getElementById('burst');
+      b.textContent = txt;
+      b.classList.add('show');
+      setTimeout(() => b.classList.remove('show'), 800);
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'toast show ' + type;
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function addPoints(isCorrect) {
+      if (isCorrect) {
+        let add = streak >= 2 ? 15 : 10;
+        score += add; streak++; showBurst('+' + add); showToast('Research Approved! +' + add, 'correct');
+      } else {
+        streak = 0; showToast('Hypothesis Rejected. Read feedback!', 'wrong');
+      }
+      updateStats();
+    }
+
+    // ── RENDER ENGINE BY MODE ──
+    function renderQ() {
+      answered = false;
+      updateStats();
+      const currentMode = getActiveMode();
+      if (currentMode === 'mcq') renderMCQ();
+      else if (currentMode === 'lab') renderLab();
+      else if (currentMode === 'timeline') renderTimeline();
+      else if (currentMode === 'flaw') renderFlaw();
+      else if (currentMode === 'grid') renderGrid();
+      startTimer();
+    }
+
+    // MODE 1: MCQ BATTLE
+    function renderMCQ() {
+      const q = MCQ_QUESTIONS[qIdx % MCQ_QUESTIONS.length];
+      document.getElementById('gameArea').innerHTML = `
+        <div class="concept">🔬 <strong>Pillar Concept:</strong> Science is not just an archive of ancient facts; it is a systematic process of testing and logical exploration.</div>
+        <div class="question">${q.q}</div>
+        <div class="options" id="opts">${q.opts.map(o => `<div class="opt" onclick="checkMCQ(this,'${o}','${q.ans}','${q.exp}')">${o}</div>`).join('')}</div>
+        <div class="feedback" id="fb"></div>
+        <button class="btn next-btn" id="nxt" onclick="nextQ()">Advance Mission ▶</button>
+      `;
+    }
+
+    function checkMCQ(el, chosen, ans, exp) {
+      if (answered) return; answered = true; clearInterval(timerInterval);
+      document.querySelectorAll('.opt').forEach(o => o.classList.add('disabled'));
+      const correct = chosen === ans;
+      el.classList.add(correct ? 'correct' : 'wrong');
+      if (!correct) document.querySelectorAll('.opt').forEach(o => { if (o.textContent === ans) o.classList.add('correct') });
+      addPoints(correct);
+      showFeedback(correct, correct ? `✅ Approved! ${exp}` : `❌ Flawed Logic. ${exp}`);
+      document.getElementById('nxt').classList.add('show');
+    }
+
+    // MODE 2: DISCOVERY LAB
+    function renderLab() {
+      const q = DISCOVERY_LAB[qIdx % DISCOVERY_LAB.length];
+      document.getElementById('gameArea').innerHTML = `
+        <div class="concept">🧪 <strong>Discovery Phase:</strong> Think like an early researcher. How do we extract truths from nature?</div>
+        <div class="question">${q.q}</div>
+        <div class="inp-row">
+          <input class="inp" id="labAns" placeholder="Type what action to do... (e.g. Measure/Question/Experiment)" type="text">
+        </div>
+        <div style="color:var(--gold); font-size:13px; margin-bottom:12px;">💡 Scientific Protocol Hint: ${q.hint}</div>
+        <div class="feedback" id="fb"></div>
+        <button class="btn" id="labSub" onclick="checkLab('${q.expected}')">Log Data</button>
+        <button class="btn next-btn" id="nxt" onclick="nextQ()">Advance Mission ▶</button>
+      `;
+    }
+
+    function checkLab(expected) {
+      if (answered) return; answered = true; clearInterval(timerInterval);
+      document.getElementById('labAns').disabled = true;
+      addPoints(true); // Award for thought engagement
+      showFeedback(true, `📝 Scientific approach logged. Expected Strategy pattern looks like: "${expected}...". Excellent analytical effort!`);
+      document.getElementById('nxt').classList.add('show');
+    }
+
+    // MODE 3: TIMELINE BUILDER
+    function renderTimeline() {
+      const q = TIMELINE_DATA[qIdx % TIMELINE_DATA.length];
+      selectedTimelineItems = [];
+      // Shuffle display items
+      let shuffled = [...q.items].sort(() => Math.random() - 0.5);
+
+      document.getElementById('gameArea').innerHTML = `
+        <div class="concept">⏳ <strong>Chronology Lab:</strong> Measure how humankind refined its tools to measure celestial time cycles throughout history.</div>
+        <div class="question" style="font-size:16px;">Click the blocks in order from <strong>OLDEST (Primitive) to NEWEST (Modern Tech)</strong>:</div>
+        <div class="timeline-container" id="tlContainer">
+          ${shuffled.map((item, idx) => `<div class="timeline-item" data-order="${item.order}" onclick="selectTimelineItem(this)">${item.text}</div>`).join('')}
+        </div>
+        <div class="feedback" id="fb"></div>
+        <button class="btn" id="tlCheck" onclick="checkTimeline()">Lock Configuration</button>
+        <button class="btn next-btn" id="nxt" onclick="nextQ()">Advance Mission ▶</button>
+      `;
+    }
+
+    function selectTimelineItem(el) {
+      if (el.classList.contains('selected')) return;
+      el.classList.add('selected');
+      selectedTimelineItems.push(parseInt(el.getAttribute('data-order')));
+      el.innerHTML += ` <span style="color:var(--cyan); font-weight:900;">[Sequence #${selectedTimelineItems.length}]</span>`;
+    }
+
+    function checkTimeline() {
+      if (answered) return;
+      const q = TIMELINE_DATA[qIdx % TIMELINE_DATA.length];
+      if (selectedTimelineItems.length < q.items.length) {
+        showToast("Order all items first!", "wrong");
+        return;
+      }
+      answered = true; clearInterval(timerInterval);
+      let isPerfect = true;
+      for (let i = 0; i < selectedTimelineItems.length; i++) {
+        if (selectedTimelineItems[i] !== i + 1) isPerfect = false;
+      }
+      addPoints(isPerfect);
+      showFeedback(isPerfect, isPerfect ? "🏆 Superb chronological awareness! You understand how instrumentation evolves." : "❌ Inaccurate history sequence. Sundials came long before quartz crystals or atoms!");
+      document.getElementById('nxt').classList.add('show');
+    }
+
+    // MODE 4: SPOT THE FLAW
+    function renderFlaw() {
+      const q = FLAW_QUESTIONS[qIdx % FLAW_QUESTIONS.length];
+      document.getElementById('gameArea').innerHTML = `
+        <div class="concept">🔍 <strong>Peer Review:</strong> Spot fake scientific explanations or rigid mindsets. Find the error!</div>
+        <div class="question" style="font-size:16px; color:var(--red); font-family:monospace;">${q.expr}</div>
+        <div class="options" id="flawOpts"></div>
+        <div class="feedback" id="fb"></div>
+        <button class="btn next-btn" id="nxt" onclick="nextQ()">Advance Mission ▶</button>
+      `;
+      const optsDiv = document.getElementById('flawOpts');
+      q.opts.forEach(opt => {
+        const btn = document.createElement('div');
+        btn.className = 'opt';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (answered) return; answered = true; clearInterval(timerInterval);
+          const isCorrect = (opt === q.correct);
+          addPoints(isCorrect);
+          showFeedback(isCorrect, isCorrect ? '✅ Brilliant peer review! You filtered out non-science bias.' : `❌ Misleading review choice. Correct logic: ${q.correct}`);
+          btn.classList.add(isCorrect ? 'correct' : 'wrong');
+          document.querySelectorAll('#flawOpts .opt').forEach(el => { if (el.textContent === q.correct) el.classList.add('correct'); });
+          document.getElementById('nxt').classList.add('show');
+        };
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    // MODE 5: CONNECTION GRID
+    function renderGrid() {
+      const q = GRID_CHALLENGES[qIdx % GRID_CHALLENGES.length];
+      document.getElementById('gameArea').innerHTML = `
+        <div class="concept">⛓️ <strong>Interconnection Engine:</strong> Match the action to its proper discipline dimension.</div>
+        <div class="question" style="font-size:16px;">Review this linkage: <span class="hl">${q.items[0].name}</span> → <strong>${q.items[0].category}</strong></div>
+        <div class="options" id="gridOpts">
+          <div class="opt" onclick="verifyGrid(true)">True Linkage</div>
+          <div class="opt" onclick="verifyGrid(false)">False Linkage</div>
+        </div>
+        <div class="feedback" id="fb"></div>
+        <button class="btn next-btn" id="nxt" onclick="nextQ()">Finish Chapter Review ▶</button>
+      `;
+    }
+
+    function verifyGrid(isTrueChosen) {
+      if (answered) return; answered = true; clearInterval(timerInterval);
+      addPoints(isTrueChosen);
+      showFeedback(isTrueChosen, "✅ Correct connection! Galileo looking through a telescope is an exquisite real-world example of physical Observation.");
+      document.getElementById('nxt').classList.add('show');
+    }
+
+    // ── GAME NAVIGATION CORE ──
+    function nextQ() {
+      let total = 1;
+      if (getActiveMode() === 'mcq') total = MCQ_QUESTIONS.length;
+      if (getActiveMode() === 'lab') total = DISCOVERY_LAB.length;
+      if (getActiveMode() === 'timeline') total = TIMELINE_DATA.length;
+      if (getActiveMode() === 'flaw') total = FLAW_QUESTIONS.length;
+      if (getActiveMode() === 'grid') total = GRID_CHALLENGES.length;
+
+      qIdx++;
+      if (qIdx >= total) {
+        // Shift to next system mode tab
+        if (activeModeIdx < modes.length - 1) {
+          activeModeIdx++;
+          setModeTab(activeModeIdx);
+        } else {
+          endGame();
+        }
+      } else {
+        renderQ();
+      }
+    }
+
+    function setModeTab(idx) {
+      activeModeIdx = idx;
+      qIdx = 0;
+      document.querySelectorAll('.tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === idx);
+      });
+      renderQ();
+    }
+
+    function endGame() {
+      clearInterval(timerInterval);
+      const t = document.getElementById('trophy');
+      const msg = score >= 80 ? '🌌 Elite Scholar! Your curiosity is boundless!' : score >= 50 ? '🥈 Fantastic Lab Technician! Great scientific mind!' : '📖 Aspiring Researcher! Run the simulation again.';
+      t.textContent = score >= 80 ? '🏆' : score >= 50 ? '🥈' : '📖';
+      document.getElementById('endTitle').textContent = 'Simulation Completed!';
+      document.getElementById('endMsg').innerHTML = `Final Science Score: <b style="color:var(--gold)">${score} Nodes</b>!<br>${msg}`;
+      document.getElementById('endModal').classList.add('show');
+    }
+
+    function restartGame() {
+      qIdx = 0; score = 0; streak = 0; activeModeIdx = 0;
+      document.getElementById('endModal').classList.remove('show');
+      setModeTab(0);
+    }
+
+    // Bind structural layout triggers
+    document.querySelectorAll('.tab').forEach((tab, idx) => {
+      tab.onclick = () => setModeTab(idx);
+    });
+
+    // Boot Up Game
+    renderQ();
+  </script>
+</body>
+
+</html>

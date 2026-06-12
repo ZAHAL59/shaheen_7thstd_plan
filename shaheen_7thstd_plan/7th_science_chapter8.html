@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 8: Measurement of Time & Motion</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cyan: #00e5ff;
+      --green: #00ff88;
+      --blue: #1565ff;
+      --purple: #7c3aed;
+      --bg: #060810;
+      --card: #0d1117;
+      --card2: #111827;
+      --text: #e0f4ff;
+      --muted: #5a7a99;
+      --glow-c: 0 0 20px #00e5ff44;
+      --glow-g: 0 0 20px #00ff8844;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, #00e5ff04 60px, #00e5ff04 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, #00e5ff04 60px, #00e5ff04 61px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 56px 20px 36px;
+      position: relative;
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #000;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 22px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      letter-spacing: 3px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.8rem, 5vw, 3.4rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan) 0%, #fff 50%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    /* XP */
+    .xp-bar-wrap {
+      max-width: 400px;
+      margin: 0 auto 10px;
+    }
+
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .xp-track {
+      background: #0a1628;
+      border-radius: 2px;
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid #00e5ff22;
+    }
+
+    .xp-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transition: width 0.6s cubic-bezier(.34, 1.56, .64, 1);
+      width: 0%;
+      box-shadow: 0 0 10px #00e5ff88;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 18px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid #1e3a5f;
+      color: var(--muted);
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 10px 18px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: var(--glow-c);
+      background: #0a1628;
+    }
+
+    /* SECTIONS */
+    .section {
+      display: none;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 10px 20px 60px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* TOPIC CARDS */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--cyan), var(--blue));
+    }
+
+    .topic-card:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--glow-c);
+      transform: translateX(3px);
+    }
+
+    .topic-card .icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .topic-card h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .topic-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .learn-btn {
+      margin-top: 12px;
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 7px 16px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+
+    .learn-btn:hover {
+      background: #00e5ff15;
+      box-shadow: var(--glow-c);
+    }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000c;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card2);
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      animation: popIn 0.3s cubic-bezier(.34, 1.56, .64, 1);
+      box-shadow: 0 0 40px #00e5ff22;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #1e3a5f;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      width: 30px;
+      height: 30px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+
+    .modal h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.3rem;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .ai-response {
+      background: #060e1a;
+      border-left: 3px solid var(--cyan);
+      border-radius: 6px;
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .ai-loading {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* ===== SPEEDOMETER ===== */
+    .speedometer-game {
+      background: var(--card);
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #speed-canvas {
+      display: block;
+      margin: 0 auto;
+      max-width: 340px;
+      width: 100%;
+    }
+
+    .speed-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .spd-btn {
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 9px 20px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+
+    .spd-btn:hover {
+      background: #00e5ff15;
+      box-shadow: var(--glow-c);
+    }
+
+    /* ===== MOTION TYPES ===== */
+    .motion-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .motion-card {
+      background: var(--card);
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .motion-card:hover {
+      border-color: var(--green);
+      box-shadow: var(--glow-g);
+      transform: translateY(-3px);
+    }
+
+    .motion-card .m-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .motion-card h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .motion-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    canvas.motion-anim {
+      width: 100%;
+      height: 60px;
+      margin-top: 12px;
+      border-radius: 4px;
+      background: #060e1a;
+      display: block;
+    }
+
+    /* ===== DISTANCE-TIME GRAPH ===== */
+    .graph-section {
+      background: var(--card);
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    #graph-canvas {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      background: #060e1a;
+    }
+
+    .graph-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .graph-btn {
+      background: transparent;
+      border: 1px solid;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+
+    .graph-btn.uniform {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .graph-btn.accelerate {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .graph-btn.rest {
+      border-color: #f59e0b;
+      color: #f59e0b;
+    }
+
+    .graph-btn.mixed {
+      border-color: #f97316;
+      color: #f97316;
+    }
+
+    .graph-btn:hover {
+      opacity: 0.7;
+    }
+
+    /* ===== TIME DEVICES ===== */
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .device-card {
+      background: var(--card);
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .device-card:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--glow-c);
+      transform: translateY(-3px);
+    }
+
+    .device-card .d-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .device-card h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .device-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ===== QUIZ ===== */
+    .quiz-container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .quiz-topic-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .topic-pill {
+      background: var(--card);
+      border: 1px solid #1e3a5f;
+      color: var(--muted);
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 8px 16px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+
+    .topic-pill:hover,
+    .topic-pill.selected {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: #0a1628;
+    }
+
+    .start-quiz-btn {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      border: none;
+      color: #000;
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 14px 36px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: block;
+      margin: 18px auto;
+      transition: all 0.3s;
+      box-shadow: var(--glow-c);
+      letter-spacing: 2px;
+    }
+
+    .start-quiz-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 26px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .question-num {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      background: #060e1a;
+      border: 1px solid #1e3a5f;
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: #0a1628;
+    }
+
+    .option-btn.correct {
+      border-color: var(--green);
+      background: #001a0e;
+      color: #00ff88;
+    }
+
+    .option-btn.wrong {
+      border-color: #f43f5e;
+      background: #1a0008;
+      color: #fda4af;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 13px;
+      background: #060e1a;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 3px solid var(--green);
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      border: none;
+      color: #000;
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 11px 28px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .score-card {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      padding: 40px 24px;
+      animation: popIn 0.4s ease;
+      box-shadow: var(--glow-c);
+    }
+
+    .score-emoji {
+      font-size: 4rem;
+      margin-bottom: 14px;
+    }
+
+    .score-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 3rem;
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .score-label {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .ask-ai-btn {
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 8px 18px;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 1px;
+    }
+
+    .ask-ai-btn:hover {
+      background: #00e5ff15;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a5f;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="chapter-badge">CHAPTER 8 · CLASS 7</div>
+    <h1>MEASUREMENT OF<br>TIME & MOTION</h1>
+    <p class="hero-sub">Speed, distance, graphs — master motion like a scientist! 🚀</p>
+    <div class="xp-bar-wrap">
+      <div class="xp-label"><span>⚡ XP</span><span id="xp-text">0 / 100</span></div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xp-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('explore')">🔍 EXPLORE</button>
+    <button class="tab-btn" onclick="showTab('motion')">🔄 MOTION TYPES</button>
+    <button class="tab-btn" onclick="showTab('speed')">⚡ SPEEDOMETER</button>
+    <button class="tab-btn" onclick="showTab('graph')">📈 D-T GRAPH</button>
+    <button class="tab-btn" onclick="showTab('devices')">⏱ TIME DEVICES</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 QUIZ</button>
+  </div>
+
+  <!-- EXPLORE -->
+  <section id="sec-explore" class="section active">
+    <div class="section-header">
+      <h2>🔍 EXPLORE TOPICS</h2>
+      <p>Click any topic to get an AI explanation!</p>
+    </div>
+    <div class="topic-grid">
+      <div class="topic-card">
+        <div class="icon">🧍🚶</div>
+        <h3>Motion & Rest</h3>
+        <p>An object is in motion when its position changes with time. Rest means no change in position.</p>
+        <button class="learn-btn"
+          onclick="openModal('motionrest','Explain Motion and Rest for a 7th grade science student in India. Include reference point concept and examples. Under 150 words.')">▶
+          LEARN</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">🔄</div>
+        <h3>Types of Motion</h3>
+        <p>Linear, circular, periodic, random — motion comes in many forms!</p>
+        <button class="learn-btn"
+          onclick="openModal('typesmotion','Explain the different Types of Motion (linear, circular, periodic, random, oscillatory) for 7th grade students with examples. Under 150 words.')">▶
+          LEARN</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">📏</div>
+        <h3>Measuring Distance</h3>
+        <p>SI unit is metre. Tools like rulers, measuring tapes and odometers are used.</p>
+        <button class="learn-btn"
+          onclick="openModal('distance','Explain how distance is measured, SI units, and measuring tools for 7th grade students. Include what is displacement. Under 150 words.')">▶
+          LEARN</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">⚡</div>
+        <h3>Speed</h3>
+        <p>Speed = Distance ÷ Time. Tells us how fast an object is moving!</p>
+        <button class="learn-btn"
+          onclick="openModal('speed','Explain Speed (and uniform vs non-uniform motion) for 7th grade students with formula and daily examples. Under 150 words.')">▶
+          LEARN</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">⏱️</div>
+        <h3>Time Measurement</h3>
+        <p>From sundials to atomic clocks — how humans measure time!</p>
+        <button class="learn-btn"
+          onclick="openModal('timemeasure','Explain time measurement devices from ancient to modern for 7th grade students. Under 150 words.')">▶
+          LEARN</button>
+      </div>
+      <div class="topic-card">
+        <div class="icon">📈</div>
+        <h3>Distance-Time Graph</h3>
+        <p>A visual way to represent motion — the slope tells you the speed!</p>
+        <button class="learn-btn"
+          onclick="openModal('dtgraph','Explain Distance-Time graphs for 7th grade students. Explain what uniform speed, rest, and acceleration look like on a graph. Under 150 words.')">▶
+          LEARN</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTION TYPES -->
+  <section id="sec-motion" class="section">
+    <div class="section-header">
+      <h2>🔄 TYPES OF MOTION</h2>
+      <p>Watch each type animate — then click to learn more!</p>
+    </div>
+    <div class="motion-cards">
+      <div class="motion-card"
+        onclick="openModal('linear','Explain Linear Motion for 7th grade with 3 daily-life examples. Under 120 words.')">
+        <div class="m-icon">➡️</div>
+        <h3>LINEAR</h3>
+        <p>Object moves in a straight line. e.g. a car on a highway.</p>
+        <canvas class="motion-anim" id="anim-linear" width="200" height="60"></canvas>
+      </div>
+      <div class="motion-card"
+        onclick="openModal('circular','Explain Circular Motion for 7th grade with 3 daily-life examples. Under 120 words.')">
+        <div class="m-icon">⭕</div>
+        <h3>CIRCULAR</h3>
+        <p>Object moves in a circle. e.g. blades of a fan.</p>
+        <canvas class="motion-anim" id="anim-circular" width="200" height="60"></canvas>
+      </div>
+      <div class="motion-card"
+        onclick="openModal('periodic','Explain Periodic/Oscillatory Motion for 7th grade with 3 daily-life examples. Under 120 words.')">
+        <div class="m-icon">〰️</div>
+        <h3>PERIODIC</h3>
+        <p>Motion that repeats at regular intervals. e.g. a pendulum.</p>
+        <canvas class="motion-anim" id="anim-periodic" width="200" height="60"></canvas>
+      </div>
+      <div class="motion-card"
+        onclick="openModal('random','Explain Random Motion for 7th grade with 3 daily-life examples. Under 120 words.')">
+        <div class="m-icon">🎲</div>
+        <h3>RANDOM</h3>
+        <p>No fixed path or direction. e.g. a butterfly flying.</p>
+        <canvas class="motion-anim" id="anim-random" width="200" height="60"></canvas>
+      </div>
+    </div>
+    <button class="ask-ai-btn" style="margin-top:20px;"
+      onclick="openModal('typescompare','Compare all 4 types of motion (linear, circular, periodic, random) in a simple table format for 7th grade students. Give 2 examples for each. Under 200 words.')">🤖
+      COMPARE ALL TYPES</button>
+  </section>
+
+  <!-- SPEEDOMETER -->
+  <section id="sec-speed" class="section">
+    <div class="section-header">
+      <h2>⚡ INTERACTIVE SPEEDOMETER</h2>
+      <p>See how speed, distance and time relate to each other!</p>
+    </div>
+    <div class="speedometer-game">
+      <canvas id="speed-canvas" width="340" height="220"></canvas>
+      <div style="text-align:center;margin-top:10px;">
+        <span style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--muted);">Speed = Distance ÷ Time
+          &nbsp;|&nbsp; </span>
+        <span style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--cyan);" id="speed-formula">0
+          km/h</span>
+      </div>
+      <div class="speed-controls">
+        <button class="spd-btn" onclick="setSpeed(20)">🚶 WALK (20)</button>
+        <button class="spd-btn" onclick="setSpeed(60)">🚲 CYCLE (60)</button>
+        <button class="spd-btn" onclick="setSpeed(120)">🚗 CAR (120)</button>
+        <button class="spd-btn" onclick="setSpeed(200)">🚆 TRAIN (200)</button>
+        <button class="spd-btn" onclick="setSpeed(900)">✈️ PLANE (900)</button>
+      </div>
+      <!-- Speed calculator -->
+      <div style="background:#060e1a;border:1px solid #1e3a5f;border-radius:6px;padding:18px;margin-top:18px;">
+        <p style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--cyan);margin-bottom:12px;">⚡ SPEED
+          CALCULATOR</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;">
+          <div style="text-align:center;">
+            <label style="font-size:0.75rem;color:var(--muted);display:block;margin-bottom:4px;">DISTANCE (km)</label>
+            <input id="inp-dist" type="number" value="100"
+              style="background:#0a1628;border:1px solid var(--cyan);color:var(--cyan);font-family:'Orbitron',monospace;font-size:1rem;width:90px;padding:8px;border-radius:3px;text-align:center;">
+          </div>
+          <div style="font-family:'Orbitron',monospace;font-size:1.5rem;color:var(--muted);padding-top:16px;">÷</div>
+          <div style="text-align:center;">
+            <label style="font-size:0.75rem;color:var(--muted);display:block;margin-bottom:4px;">TIME (hr)</label>
+            <input id="inp-time" type="number" value="2"
+              style="background:#0a1628;border:1px solid var(--cyan);color:var(--cyan);font-family:'Orbitron',monospace;font-size:1rem;width:90px;padding:8px;border-radius:3px;text-align:center;">
+          </div>
+          <div style="padding-top:16px;">
+            <button class="spd-btn" onclick="calcSpeed()">= SPEED</button>
+          </div>
+          <div style="text-align:center;padding-top:16px;">
+            <span style="font-family:'Orbitron',monospace;font-size:1.3rem;color:var(--green);" id="calc-result">50
+              km/h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D-T GRAPH -->
+  <section id="sec-graph" class="section">
+    <div class="section-header">
+      <h2>📈 DISTANCE-TIME GRAPH</h2>
+      <p>Choose a motion type to see it plotted on the graph!</p>
+    </div>
+    <div class="graph-section">
+      <canvas id="graph-canvas" width="700" height="360"></canvas>
+      <div class="graph-controls">
+        <button class="graph-btn uniform" onclick="plotGraph('uniform')">— UNIFORM SPEED</button>
+        <button class="graph-btn accelerate" onclick="plotGraph('accelerate')">⤴ ACCELERATION</button>
+        <button class="graph-btn rest" onclick="plotGraph('rest')">⬛ AT REST</button>
+        <button class="graph-btn mixed" onclick="plotGraph('mixed')">⬡ MIXED MOTION</button>
+      </div>
+      <div id="graph-desc"
+        style="margin-top:14px;padding:13px;background:#060e1a;border-left:3px solid var(--cyan);border-radius:6px;font-size:0.88rem;color:var(--muted);line-height:1.7;">
+      </div>
+    </div>
+  </section>
+
+  <!-- TIME DEVICES -->
+  <section id="sec-devices" class="section">
+    <div class="section-header">
+      <h2>⏱ TIME MEASUREMENT DEVICES</h2>
+      <p>From ancient to modern — click a device to learn more!</p>
+    </div>
+    <div class="devices-grid">
+      <div class="device-card"
+        onclick="openModal('sundial','Explain sundial for 7th grade students — how it works, when was it used, its limitations. Under 120 words.')">
+        <div class="d-icon">☀️</div>
+        <h3>SUNDIAL</h3>
+        <p>Ancient shadow-based time device. Works only in daylight.</p>
+      </div>
+      <div class="device-card"
+        onclick="openModal('hourglass','Explain hourglass/sand clock for 7th grade — how it works and its use. Under 120 words.')">
+        <div class="d-icon">⏳</div>
+        <h3>SAND CLOCK</h3>
+        <p>Sand flows from top to bottom. Measures fixed time intervals.</p>
+      </div>
+      <div class="device-card"
+        onclick="openModal('pendulum','Explain pendulum clock for 7th grade — how it works and Galileo connection. Under 120 words.')">
+        <div class="d-icon">🕰️</div>
+        <h3>PENDULUM CLOCK</h3>
+        <p>Regular swing of pendulum keeps precise time.</p>
+      </div>
+      <div class="device-card"
+        onclick="openModal('digital','Explain quartz/digital clocks and watches for 7th grade. Under 120 words.')">
+        <div class="d-icon">⏱️</div>
+        <h3>DIGITAL CLOCK</h3>
+        <p>Quartz crystal vibrations measure time electronically.</p>
+      </div>
+      <div class="device-card"
+        onclick="openModal('atomic','Explain atomic clocks for 7th grade in a simple way. Under 120 words.')">
+        <div class="d-icon">⚛️</div>
+        <h3>ATOMIC CLOCK</h3>
+        <p>Most accurate — uses vibrations of atoms!</p>
+      </div>
+      <div class="device-card"
+        onclick="openModal('stopwatch','Explain stopwatch and its uses in science/sports for 7th grade. Under 120 words.')">
+        <div class="d-icon">🔴</div>
+        <h3>STOPWATCH</h3>
+        <p>Measures short time intervals accurately. Used in sports and labs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="sec-quiz" class="section">
+    <div class="section-header">
+      <h2>🎯 QUIZ TIME</h2>
+      <p>AI-generated questions. Pick topic and go!</p>
+    </div>
+    <div class="quiz-container">
+      <div id="quiz-setup">
+        <p style="color:var(--muted);margin-bottom:10px;font-size:0.8rem;font-family:'Orbitron',monospace;">SELECT
+          TOPIC:</p>
+        <div class="quiz-topic-select">
+          <div class="topic-pill selected" data-topic="Motion and rest in science">🧍 MOTION & REST</div>
+          <div class="topic-pill" data-topic="Types of motion linear circular periodic">🔄 TYPES</div>
+          <div class="topic-pill" data-topic="Speed distance time formula">⚡ SPEED</div>
+          <div class="topic-pill" data-topic="Distance time graph interpretation">📈 GRAPHS</div>
+          <div class="topic-pill" data-topic="Time measurement devices history">⏱ DEVICES</div>
+        </div>
+        <button class="start-quiz-btn" onclick="startQuiz()">▶ START QUIZ</button>
+      </div>
+      <div id="quiz-area" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modal-bg" onclick="closeModalBg(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    let xp = 0;
+    function addXP(n) { xp = Math.min(100, xp + n); document.getElementById('xp-fill').style.width = xp + '%'; document.getElementById('xp-text').textContent = xp + ' / 100'; }
+
+    function showTab(tab) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    const titleMap = {
+      motionrest: 'Motion & Rest', linear: 'Linear Motion', circular: 'Circular Motion',
+      periodic: 'Periodic Motion', random: 'Random Motion', typesmotion: 'Types of Motion',
+      distance: 'Measuring Distance', speed: 'Speed', timemeasure: 'Time Measurement',
+      dtgraph: 'Distance-Time Graph', typescompare: 'Comparing Motion Types',
+      sundial: 'Sundial', hourglass: 'Sand Clock', pendulum: 'Pendulum Clock',
+      digital: 'Digital Clock', atomic: 'Atomic Clock', stopwatch: 'Stopwatch',
+    };
+
+    async function openModal(key, prompt) {
+      document.getElementById('modal-bg').classList.add('open');
+      document.getElementById('modal-title').textContent = titleMap[key] || 'Learning...';
+      document.getElementById('modal-body').innerHTML = `<div class="ai-loading"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:8px;">AI is thinking...</span></div>`;
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514', max_tokens: 300,
+            system: 'You are an enthusiastic science teacher for 7th grade students in India. Explain topics with real-life Indian examples (trains, rickshaws, cricket). Keep it simple, fun and clear.',
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+        const data = await res.json();
+        document.getElementById('modal-body').innerHTML = `<div class="ai-response">${data.content?.[0]?.text || 'Error loading.'}</div>`;
+        addXP(10);
+      } catch (e) {
+        document.getElementById('modal-body').innerHTML = `<div class="ai-response">⚠️ Could not connect to AI.</div>`;
+      }
+    }
+    function closeModal() { document.getElementById('modal-bg').classList.remove('open'); }
+    function closeModalBg(e) { if (e.target === document.getElementById('modal-bg')) closeModal(); }
+
+    // ===== MOTION ANIMATIONS =====
+    function runMotionAnims() {
+      // Linear
+      (function () {
+        const c = document.getElementById('anim-linear');
+        if (!c) return;
+        const ctx = c.getContext('2d'); let x = 0; let raf;
+        function draw() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          ctx.fillStyle = '#060e1a'; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.fillStyle = '#00e5ff'; ctx.beginPath(); ctx.arc(x % c.width, c.height / 2, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#00e5ff33'; ctx.beginPath(); ctx.arc((x - 15 + c.width) % c.width, c.height / 2, 5, 0, Math.PI * 2); ctx.fill();
+          x += 1.5; raf = requestAnimationFrame(draw);
+        }
+        draw();
+      })();
+
+      // Circular
+      (function () {
+        const c = document.getElementById('anim-circular');
+        if (!c) return;
+        const ctx = c.getContext('2d'); let angle = 0;
+        function draw() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          ctx.fillStyle = '#060e1a'; ctx.fillRect(0, 0, c.width, c.height);
+          const cx = c.width / 2, cy = c.height / 2, r = 20;
+          ctx.strokeStyle = '#1e3a5f'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+          const px = cx + Math.cos(angle) * r, py = cy + Math.sin(angle) * r;
+          ctx.fillStyle = '#00ff88'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+          angle += 0.05; requestAnimationFrame(draw);
+        }
+        draw();
+      })();
+
+      // Periodic
+      (function () {
+        const c = document.getElementById('anim-periodic');
+        if (!c) return;
+        const ctx = c.getContext('2d'); let t = 0;
+        function draw() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          ctx.fillStyle = '#060e1a'; ctx.fillRect(0, 0, c.width, c.height);
+          const cx = c.width / 2 + Math.sin(t) * 70, cy = c.height / 2;
+          ctx.strokeStyle = '#1e3a5f'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, c.height); ctx.stroke();
+          ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+          t += 0.05; requestAnimationFrame(draw);
+        }
+        draw();
+      })();
+
+      // Random
+      (function () {
+        const c = document.getElementById('anim-random');
+        if (!c) return;
+        const ctx = c.getContext('2d'); let x = c.width / 2, y = c.height / 2, vx = 1, vy = 1;
+        function draw() {
+          ctx.fillStyle = 'rgba(6,14,26,0.3)'; ctx.fillRect(0, 0, c.width, c.height);
+          if (Math.random() < 0.05) { vx = (Math.random() - 0.5) * 4; vy = (Math.random() - 0.5) * 4; }
+          x += vx; y += vy;
+          if (x < 8 || x > c.width - 8) { vx *= -1; } if (y < 8 || y > c.height - 8) { vy *= -1; }
+          ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+          requestAnimationFrame(draw);
+        }
+        draw();
+      })();
+    }
+    setTimeout(runMotionAnims, 200);
+
+    // ===== SPEEDOMETER =====
+    let targetSpeed = 60, currentSpeed = 0;
+    const sc = document.getElementById('speed-canvas');
+    const sCtx = sc.getContext('2d');
+
+    function setSpeed(v) { targetSpeed = v; document.getElementById('speed-formula').textContent = v + ' km/h'; addXP(3); }
+    function calcSpeed() {
+      const d = parseFloat(document.getElementById('inp-dist').value) || 0;
+      const t = parseFloat(document.getElementById('inp-time').value) || 1;
+      const s = (d / t).toFixed(1);
+      document.getElementById('calc-result').textContent = s + ' km/h';
+      setSpeed(Math.min(900, parseFloat(s)));
+      addXP(5);
+    }
+
+    (function drawSpeedometer() {
+      currentSpeed += (targetSpeed - currentSpeed) * 0.04;
+      const W = sc.width, H = sc.height;
+      sCtx.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H * 0.62, r = Math.min(W, H) * 0.44;
+
+      // Outer ring
+      const grad = sCtx.createRadialGradient(cx, cy, r * 0.7, cx, cy, r);
+      grad.addColorStop(0, '#0a1628'); grad.addColorStop(1, '#060e1a');
+      sCtx.fillStyle = grad; sCtx.beginPath(); sCtx.arc(cx, cy, r, 0, Math.PI * 2); sCtx.fill();
+      sCtx.strokeStyle = '#1e3a5f'; sCtx.lineWidth = 2; sCtx.beginPath(); sCtx.arc(cx, cy, r, 0, Math.PI * 2); sCtx.stroke();
+
+      // Speed arc (0–1000 km/h)
+      const startA = Math.PI * 0.75, endA = Math.PI * 2.25;
+      const fraction = Math.min(currentSpeed / 1000, 1);
+      const arcEnd = startA + (endA - startA) * fraction;
+
+      sCtx.strokeStyle = '#1e3a5f'; sCtx.lineWidth = 12;
+      sCtx.beginPath(); sCtx.arc(cx, cy, r * 0.82, startA, endA); sCtx.stroke();
+
+      const arcGrad = sCtx.createLinearGradient(cx - r, cy, cx + r, cy);
+      arcGrad.addColorStop(0, '#0066ff'); arcGrad.addColorStop(0.5, '#00e5ff'); arcGrad.addColorStop(1, '#00ff88');
+      sCtx.strokeStyle = arcGrad; sCtx.lineWidth = 12;
+      sCtx.lineCap = 'round';
+      sCtx.beginPath(); sCtx.arc(cx, cy, r * 0.82, startA, arcEnd); sCtx.stroke();
+
+      // Tick marks
+      for (let i = 0; i <= 10; i++) {
+        const a = startA + (endA - startA) * (i / 10);
+        const x1 = cx + Math.cos(a) * r * 0.88, y1 = cy + Math.sin(a) * r * 0.88;
+        const x2 = cx + Math.cos(a) * r * 0.96, y2 = cy + Math.sin(a) * r * 0.96;
+        sCtx.strokeStyle = i <= fraction * 10 ? '#00e5ff' : '#1e3a5f'; sCtx.lineWidth = 2;
+        sCtx.beginPath(); sCtx.moveTo(x1, y1); sCtx.lineTo(x2, y2); sCtx.stroke();
+        sCtx.fillStyle = '#5a7a99'; sCtx.font = `bold ${r * 0.12}px Orbitron`;
+        sCtx.textAlign = 'center'; sCtx.textBaseline = 'middle';
+        const lx = cx + Math.cos(a) * r * 0.72, ly = cy + Math.sin(a) * r * 0.72;
+        sCtx.fillText(i * 100, lx, ly);
+      }
+
+      // Needle
+      const needleAngle = startA + (endA - startA) * fraction;
+      sCtx.save(); sCtx.translate(cx, cy); sCtx.rotate(needleAngle);
+      sCtx.strokeStyle = '#00e5ff'; sCtx.lineWidth = 3; sCtx.lineCap = 'round';
+      sCtx.shadowColor = '#00e5ff'; sCtx.shadowBlur = 10;
+      sCtx.beginPath(); sCtx.moveTo(-r * 0.1, 0); sCtx.lineTo(r * 0.7, 0); sCtx.stroke();
+      sCtx.restore();
+
+      // Center dot
+      sCtx.fillStyle = '#00e5ff'; sCtx.beginPath(); sCtx.arc(cx, cy, r * 0.06, 0, Math.PI * 2); sCtx.fill();
+
+      // Speed display
+      sCtx.fillStyle = '#00e5ff'; sCtx.font = `bold ${r * 0.28}px Orbitron`;
+      sCtx.textAlign = 'center'; sCtx.textBaseline = 'middle';
+      sCtx.shadowColor = '#00e5ff'; sCtx.shadowBlur = 15;
+      sCtx.fillText(Math.round(currentSpeed), cx, cy - r * 0.25);
+      sCtx.shadowBlur = 0;
+      sCtx.fillStyle = '#5a7a99'; sCtx.font = `${r * 0.12}px Orbitron`;
+      sCtx.fillText('km/h', cx, cy - r * 0.05);
+
+      requestAnimationFrame(drawSpeedometer);
+    })();
+
+    // ===== D-T GRAPH =====
+    const gc = document.getElementById('graph-canvas');
+    const gCtx = gc.getContext('2d');
+    let graphPoints = [];
+    let graphLabel = '';
+    let graphColor = '#00e5ff';
+    let graphAnim = 0;
+
+    const graphDescriptions = {
+      uniform: '📏 Uniform Speed: A straight diagonal line. Slope = Speed. Equal distances in equal time intervals.',
+      accelerate: '⚡ Acceleration: A curved line going up — distance increases faster over time.',
+      rest: '⬛ At Rest: A horizontal line. Distance does not change — object is stationary.',
+      mixed: '⬡ Mixed Motion: Object moves at uniform speed, then stops, then accelerates.'
+    };
+
+    function plotGraph(type) {
+      document.getElementById('graph-desc').textContent = graphDescriptions[type];
+      if (type === 'uniform') { graphPoints = Array.from({ length: 50 }, (_, i) => ({ x: i / 49, y: i / 49 })); graphColor = '#00e5ff'; }
+      else if (type === 'accelerate') { graphPoints = Array.from({ length: 50 }, (_, i) => ({ x: i / 49, y: (i / 49) ** 2 })); graphColor = '#00ff88'; }
+      else if (type === 'rest') { graphPoints = Array.from({ length: 50 }, (_, i) => ({ x: i / 49, y: 0.5 })); graphColor = '#fbbf24'; }
+      else { graphPoints = [...Array.from({ length: 17 }, (_, i) => ({ x: i / 49, y: i / 16 * 0.4 })), ...Array.from({ length: 10 }, (_, i) => ({ x: (17 + i) / 49, y: 0.4 })), ...Array.from({ length: 23 }, (_, i) => ({ x: (27 + i) / 49, y: 0.4 + (i / 22) ** 2 * 0.4 }))]; graphColor = '#f97316'; }
+      graphAnim = 0; addXP(5);
+    }
+
+    (function animGraph() {
+      const W = gc.width, H = gc.height;
+      const pad = { l: 55, r: 30, t: 30, b: 50 };
+      const gW = W - pad.l - pad.r, gH = H - pad.t - pad.b;
+
+      gCtx.clearRect(0, 0, W, H);
+      gCtx.fillStyle = '#060e1a'; gCtx.fillRect(0, 0, W, H);
+
+      // Grid
+      gCtx.strokeStyle = '#1e3a5f22'; gCtx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const x = pad.l + gW * i / 5, y = pad.t + gH * i / 5;
+        gCtx.beginPath(); gCtx.moveTo(x, pad.t); gCtx.lineTo(x, pad.t + gH); gCtx.stroke();
+        gCtx.beginPath(); gCtx.moveTo(pad.l, y); gCtx.lineTo(pad.l + gW, y); gCtx.stroke();
+      }
+
+      // Axes
+      gCtx.strokeStyle = '#1e3a5f'; gCtx.lineWidth = 2;
+      gCtx.beginPath(); gCtx.moveTo(pad.l, pad.t); gCtx.lineTo(pad.l, pad.t + gH); gCtx.lineTo(pad.l + gW, pad.t + gH); gCtx.stroke();
+
+      // Labels
+      gCtx.fillStyle = '#5a7a99'; gCtx.font = 'bold 13px Orbitron'; gCtx.textAlign = 'center';
+      gCtx.fillText('TIME (s)', pad.l + gW / 2, H - 8);
+      gCtx.save(); gCtx.translate(15, pad.t + gH / 2); gCtx.rotate(-Math.PI / 2);
+      gCtx.fillText('DISTANCE (m)', 0, 0); gCtx.restore();
+
+      // Axis ticks
+      for (let i = 0; i <= 5; i++) {
+        gCtx.fillStyle = '#5a7a99'; gCtx.font = '11px Exo 2'; gCtx.textAlign = 'center';
+        gCtx.fillText(i * 2 + 's', pad.l + gW * i / 5, pad.t + gH + 18);
+        gCtx.textAlign = 'right';
+        gCtx.fillText(i * 20 + 'm', pad.l - 6, pad.t + gH - gH * i / 5 + 4);
+      }
+
+      // Plot line (animated)
+      if (graphPoints.length > 0) {
+        graphAnim = Math.min(graphPoints.length, graphAnim + 0.8);
+        const pts = graphPoints.slice(0, Math.ceil(graphAnim));
+        gCtx.strokeStyle = graphColor; gCtx.lineWidth = 3; gCtx.lineCap = 'round'; gCtx.lineJoin = 'round';
+        gCtx.shadowColor = graphColor; gCtx.shadowBlur = 8;
+        gCtx.beginPath();
+        pts.forEach((p, i) => {
+          const x = pad.l + p.x * gW, y = pad.t + gH - p.y * gH * 0.9;
+          i === 0 ? gCtx.moveTo(x, y) : gCtx.lineTo(x, y);
+        });
+        gCtx.stroke();
+        gCtx.shadowBlur = 0;
+        // Moving dot
+        const last = pts[pts.length - 1];
+        if (last) { gCtx.fillStyle = graphColor; gCtx.beginPath(); gCtx.arc(pad.l + last.x * gW, pad.t + gH - last.y * gH * 0.9, 6, 0, Math.PI * 2); gCtx.fill(); }
+      } else {
+        gCtx.fillStyle = '#1e3a5f'; gCtx.font = '14px Orbitron'; gCtx.textAlign = 'center';
+        gCtx.fillText('← SELECT A MOTION TYPE BELOW', W / 2, H / 2);
+      }
+
+      requestAnimationFrame(animGraph);
+    })();
+
+    // ===== QUIZ =====
+    let selectedQuizTopic = 'Motion and rest in science';
+    let currentQuiz = { questions: [], index: 0, score: 0 };
+
+    document.querySelectorAll('.topic-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('.topic-pill').forEach(q => q.classList.remove('selected'));
+        p.classList.add('selected'); selectedQuizTopic = p.dataset.topic;
+      });
+    });
+
+    async function startQuiz() {
+      document.getElementById('quiz-setup').style.display = 'none';
+      const area = document.getElementById('quiz-area');
+      area.style.display = 'block';
+      area.innerHTML = `<div class="ai-loading"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:8px;">Generating questions...</span></div>`;
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514', max_tokens: 1000,
+            system: 'You are a quiz generator for 7th grade science students in India. Generate exactly 5 multiple choice questions. Return ONLY valid JSON. Format: {"questions":[{"q":"question","options":["A","B","C","D"],"answer":0,"explanation":"brief explanation"}]}. Answer index is 0-based.',
+            messages: [{ role: 'user', content: `Generate 5 MCQs about: ${selectedQuizTopic} for 7th grade students.` }]
+          })
+        });
+        const data = await res.json();
+        let text = (data.content?.[0]?.text || '{}').replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(text);
+        currentQuiz = { questions: parsed.questions, index: 0, score: 0 };
+        renderQuestion();
+      } catch (e) {
+        area.innerHTML = `<div class="question-card"><p style="color:#fda4af;">⚠️ Failed. Try again.</p><button class="next-btn" onclick="resetQuiz()">↩ BACK</button></div>`;
+      }
+    }
+    function renderQuestion() {
+      const area = document.getElementById('quiz-area');
+      const q = currentQuiz.questions[currentQuiz.index];
+      area.innerHTML = `<div class="question-card"><div class="question-num">Q ${currentQuiz.index + 1} / ${currentQuiz.questions.length}</div><div class="question-text">${q.q}</div><div class="options">${q.options.map((o, i) => `<button class="option-btn" onclick="selectAnswer(${i})">${o}</button>`).join('')}</div><div id="q-feedback"></div></div>`;
+    }
+    function selectAnswer(idx) {
+      const q = currentQuiz.questions[currentQuiz.index];
+      document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+      document.querySelectorAll('.option-btn')[idx].classList.add(idx === q.answer ? 'correct' : 'wrong');
+      document.querySelectorAll('.option-btn')[q.answer].classList.add('correct');
+      if (idx === q.answer) { currentQuiz.score++; addXP(15); }
+      document.getElementById('q-feedback').innerHTML = `<div class="explanation">💡 ${q.explanation}</div><button class="next-btn" onclick="nextQuestion()">${currentQuiz.index < currentQuiz.questions.length - 1 ? 'NEXT →' : 'FINISH'}</button>`;
+    }
+    function nextQuestion() { currentQuiz.index++; currentQuiz.index < currentQuiz.questions.length ? renderQuestion() : showScore(); }
+    function showScore() {
+      const p = (currentQuiz.score / currentQuiz.questions.length) * 100;
+      document.getElementById('quiz-area').innerHTML = `<div class="score-card"><div class="score-emoji">${p >= 80 ? '🏆' : p >= 60 ? '😊' : '💪'}</div><div class="score-num">${currentQuiz.score}/${currentQuiz.questions.length}</div><div class="score-label">${p >= 80 ? 'EXCELLENT! Motion Master!' : p >= 60 ? 'Good work! Keep going!' : 'Keep studying!'}</div><button class="start-quiz-btn" onclick="resetQuiz()">↩ TRY AGAIN</button></div>`;
+      addXP(20);
+    }
+    function resetQuiz() { document.getElementById('quiz-setup').style.display = 'block'; document.getElementById('quiz-area').style.display = 'none'; }
+  </script>
+</body>
+
+</html>
